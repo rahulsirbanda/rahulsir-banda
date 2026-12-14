@@ -6,185 +6,204 @@
     <title>Hindi & English Typing Tutor (Kruti Dev & Mangal) | Rahul Sir</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
-        body { background: #f4f4f4; color: #222; }
+        body { background: #ffffff; color: #111; overflow-x: hidden; }
 
-        /* Top Dark Bar */
-        .top-nav { background: #141414; padding: 8px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
-        .nav-left { display: flex; gap: 10px; align-items: center; }
-        .nav-left a { color: #fff; text-decoration: none; font-size: 0.9rem; font-weight: 600; padding: 6px 12px; border-radius: 4px; }
-        .nav-left a:hover, .nav-left a.active { background: #a3262a; }
+        /* Top Navigation Bar */
+        .top-bar { background: #141414; padding: 8px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+        .nav-links { display: flex; gap: 12px; }
+        .nav-links a { color: #fff; text-decoration: none; font-size: 0.9rem; font-weight: 600; padding: 5px 12px; border-radius: 4px; }
+        .nav-links a:hover, .nav-links a.active { background: #a3262a; }
         
-        .lang-group { display: flex; gap: 8px; }
-        .lang-btn { background: #2b2b2b; color: #fff; border: 1px solid #444; padding: 6px 14px; border-radius: 4px; font-weight: bold; font-size: 0.85rem; cursor: pointer; }
-        .lang-btn.active { background: #a3262a; border-color: #ff7b7b; }
+        .lang-tabs { display: flex; gap: 8px; }
+        .lang-btn { background: #2c2c2c; color: #fff; border: 1px solid #444; padding: 5px 14px; border-radius: 4px; font-weight: bold; font-size: 0.85rem; cursor: pointer; }
+        .lang-btn.active { background: #a3262a; border-color: #ff8080; }
 
         /* Main 2-Column Layout */
-        .container { max-width: 1200px; margin: 15px auto; padding: 0 15px; display: grid; grid-template-columns: 250px 1fr; gap: 18px; align-items: start; }
-        @media (max-width: 920px) { .container { grid-template-columns: 1fr; } }
+        .page-grid { max-width: 1220px; margin: 12px auto; padding: 0 15px; display: grid; grid-template-columns: 245px 1fr; gap: 18px; align-items: start; }
+        @media (max-width: 920px) { .page-grid { grid-template-columns: 1fr; } }
 
-        /* Left Sidebar: Exact Screenshot Black & Maroon Buttons */
+        /* Left Sidebar: Chapter-wise Lessons */
         .sidebar { background: #fff; border: 1px solid #dcdcdc; padding: 10px; border-radius: 4px; }
-        .mode-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
-        .mode-tab { padding: 9px 5px; border: none; border-radius: 4px; font-weight: bold; font-size: 0.82rem; cursor: pointer; background: #222222; color: #fff; text-transform: uppercase; }
-        .mode-tab.active { background: #a3262a; }
+        .mode-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px; }
+        .mode-btn { padding: 9px 5px; border: none; border-radius: 4px; font-weight: bold; font-size: 0.82rem; cursor: pointer; background: #222222; color: #fff; }
+        .mode-btn.active { background: #a3262a; }
         
         .chap-list { display: flex; flex-direction: column; gap: 6px; }
         .chap-btn { text-align: left; padding: 9px 12px; border: none; border-radius: 4px; background: #222222; color: #fff; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
-        .chap-btn:hover { background: #3a3a3a; }
+        .chap-btn:hover { background: #3b3b3b; }
         .chap-btn.active { background: #a3262a; }
 
-        /* Right Workspace */
-        .workspace { background: #fff; border: 1px solid #dcdcdc; padding: 15px 20px; border-radius: 4px; }
-        .title-heading { text-align: center; color: #a3262a; font-size: 1.65rem; font-weight: 500; margin-bottom: 10px; }
+        /* Right Main Area */
+        .main-panel { background: #fff; border: 1px solid #dcdcdc; padding: 12px 20px 20px; border-radius: 4px; position: relative; }
+        .heading { text-align: center; color: #a3262a; font-size: 1.65rem; font-weight: 500; margin-bottom: 8px; }
 
-        /* Compact Stats & Live Input Bar */
-        .status-bar { display: flex; justify-content: space-between; align-items: center; background: #f8f9fa; border: 1px solid #ddd; padding: 6px 14px; border-radius: 4px; margin-bottom: 8px; font-size: 0.9rem; font-weight: bold; flex-wrap: wrap; gap: 10px; }
-        .status-bar span { color: #a3262a; }
+        /* Slim Stats Bar */
+        .stats-bar { display: flex; justify-content: space-between; align-items: center; background: #f8f9fa; border: 1px solid #e0e0e0; padding: 5px 14px; border-radius: 4px; margin-bottom: 8px; font-size: 0.88rem; font-weight: bold; }
+        .stats-bar span { color: #a3262a; }
 
-        /* Text Display Box (Exact Screenshot Look) */
-        .text-box { background: #fff; border: 1px solid #ccc; padding: 12px 15px; height: 135px; overflow-y: auto; font-size: 1.6rem; line-height: 2.05; margin-bottom: 10px; user-select: none; color: #111; }
-        .w-span { padding: 0 4px; border-radius: 3px; margin-right: 4px; display: inline-block; }
-        .w-curr { background: #fde2e2; border-bottom: 3px solid #a3262a; }
-        .w-ok { color: #198754; }
-        .w-err { color: #dc3545; text-decoration: underline; }
+        /* Direct Typing Text Display Box (No Separate Textarea Needed!) */
+        .practice-box { background: #ffffff; border: 1px solid #cfcfcf; padding: 10px 15px; height: 115px; overflow-y: auto; font-size: 1.65rem; line-height: 1.95; margin-bottom: 14px; user-select: none; cursor: text; position: relative; }
+        .practice-box:focus { outline: 2px solid #a3262a; }
+        .w-span { padding: 0 3px; border-radius: 3px; margin-right: 4px; display: inline-block; }
+        .w-curr { background: #ffe4e6; border-bottom: 3px solid #a3262a; }
+        .w-ok { color: #16a34a; }
+        .w-err { color: #dc2626; text-decoration: underline; }
 
-        /* Typing Input Strip */
-        .typing-input { width: 100%; height: 48px; border: 2px solid #a3262a; border-radius: 4px; padding: 6px 12px; font-size: 1.35rem; outline: none; resize: none; margin-bottom: 12px; background: #fffdfd; }
+        /* Hidden Input that Captures Keystrokes Seamlessly */
+        #hiddenInput { position: fixed; opacity: 0; pointer-events: none; top: -100px; }
 
-        /* EXACT SCREENSHOT FULL KEYBOARD + REALISTIC ANATOMICAL HANDS */
-        .kb-outer-frame { position: relative; max-width: 790px; margin: 0 auto; background: #ededed; border: 2px solid #d4d4d4; border-radius: 14px; padding: 12px 12px 45px; overflow: hidden; box-shadow: inset 0 0 6px rgba(0,0,0,0.08); }
-        .kb-rows { display: flex; flex-direction: column; gap: 5px; position: relative; z-index: 1; }
-        .kb-row { display: flex; gap: 5px; justify-content: center; }
+        /* EXACT SCREENSHOT KEYBOARD OUTER SHELL */
+        .kb-stage { position: relative; max-width: 810px; margin: 0 auto; padding-bottom: 115px; }
+        .kb-chassis { background: #efefef; border: 2px solid #d6d6d6; border-radius: 16px; padding: 12px; box-shadow: 0 2px 6px rgba(0,0,0,0.08); position: relative; z-index: 1; }
+        .kb-rows { display: flex; flex-direction: column; gap: 6px; }
+        .kb-row { display: flex; gap: 6px; justify-content: center; }
 
-        .key { background: #000000; color: #ffffff; border-radius: 5px; width: 47px; height: 44px; padding: 3px 5px; position: relative; display: flex; flex-direction: column; justify-content: space-between; user-select: none; box-shadow: 0 2px 2px rgba(0,0,0,0.4); }
-        .k-del { width: 68px; justify-content: center; align-items: center; font-size: 0.78rem; }
-        .k-tab { width: 64px; justify-content: center; padding-left: 8px; font-size: 0.78rem; }
-        .k-caps { width: 78px; justify-content: center; padding-left: 8px; font-size: 0.76rem; }
-        .k-enter { width: 78px; justify-content: center; padding-left: 8px; font-size: 0.78rem; }
-        .k-shift-l { width: 98px; justify-content: center; padding-left: 10px; font-size: 0.8rem; }
-        .k-shift-r { width: 98px; justify-content: center; align-items: flex-end; padding-right: 10px; font-size: 0.8rem; }
-        .k-mod { width: 56px; justify-content: center; padding-left: 8px; font-size: 0.76rem; }
-        .k-cmd { width: 66px; justify-content: center; padding-left: 8px; font-size: 0.76rem; }
-        .k-space { width: 280px; justify-content: center; align-items: center; }
+        /* 4-Corner Key Styling (Exact Screenshot Match) */
+        .key { background: #000000; color: #ffffff; border-radius: 6px; width: 49px; height: 46px; padding: 3px 6px; position: relative; user-select: none; box-shadow: 0 2px 2px rgba(0,0,0,0.5); }
+        .k-tl { position: absolute; top: 3px; left: 6px; font-size: 0.72rem; color: #e5e7eb; }
+        .k-bl { position: absolute; bottom: 3px; left: 6px; font-size: 0.74rem; color: #ffffff; font-weight: 600; }
+        .k-tr { position: absolute; top: 3px; right: 6px; font-size: 0.78rem; color: #e5e7eb; }
+        .k-br { position: absolute; bottom: 3px; right: 6px; font-size: 0.88rem; color: #ffffff; font-weight: 500; }
+        .k-single { position: absolute; top: 4px; left: 7px; font-size: 0.85rem; color: #ffffff; font-weight: 600; }
 
-        .k-en { font-size: 0.75rem; color: #ffffff; font-weight: 600; }
-        .k-hi-top { font-size: 0.78rem; color: #e2e8f0; position: absolute; top: 3px; right: 5px; }
-        .k-hi-bot { font-size: 0.92rem; color: #ffffff; align-self: flex-end; font-weight: 500; }
+        /* Special Keys Widths */
+        .k-del { width: 74px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; }
+        .k-tab { width: 68px; display: flex; align-items: center; padding-left: 8px; font-size: 0.8rem; }
+        .k-caps { width: 82px; display: flex; align-items: center; padding-left: 8px; font-size: 0.76rem; }
+        .k-enter { width: 82px; display: flex; align-items: center; padding-left: 8px; font-size: 0.8rem; }
+        .k-shift-l { width: 104px; display: flex; align-items: center; padding-left: 10px; font-size: 0.82rem; }
+        .k-shift-r { width: 104px; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; font-size: 0.82rem; }
+        .k-ctrl { width: 58px; display: flex; align-items: center; padding-left: 8px; font-size: 0.78rem; }
+        .k-cmd { width: 68px; display: flex; align-items: center; padding-left: 8px; font-size: 0.78rem; }
+        .k-space { width: 290px; }
 
-        /* Red Active Key (Exact Screenshot Color) */
-        .key-active { background: #a3262a !important; box-shadow: 0 0 12px rgba(163, 38, 42, 0.95); }
+        /* Red Active Key Highlight */
+        .key-active { background: #a8282b !important; box-shadow: 0 0 12px rgba(168, 40, 43, 0.95); }
         .key-shift-active { background: #d97706 !important; box-shadow: 0 0 12px rgba(217, 119, 6, 0.95); }
 
-        /* Realistic Transparent Anatomical Hands Overlay */
-        .hands-svg { position: absolute; bottom: -25px; left: 50%; transform: translateX(-50%); width: 760px; height: 245px; pointer-events: none; z-index: 10; }
-        .hand-base { fill: rgba(198, 162, 146, 0.48); stroke: rgba(120, 88, 76, 0.55); stroke-width: 1.4; stroke-linejoin: round; }
-        .finger-nail { fill: rgba(245, 225, 218, 0.45); stroke: rgba(120, 88, 76, 0.35); stroke-width: 0.8; }
+        /* REALISTIC ANATOMICAL HANDS OVERLAY (Exact Screenshot Style) */
+        .hands-overlay { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 780px; height: 290px; pointer-events: none; z-index: 10; }
+        .skin-fill { fill: rgba(188, 152, 138, 0.56); stroke: rgba(125, 92, 80, 0.5); stroke-width: 1.4; stroke-linejoin: round; }
+        .nail-fill { fill: rgba(235, 212, 204, 0.55); stroke: rgba(125, 92, 80, 0.35); stroke-width: 0.8; }
         
-        /* Glowing Finger Overlay Path (Cyan Ray Moving to Key) */
-        .finger-ray { fill: rgba(56, 189, 248, 0.58); stroke: rgba(14, 165, 233, 0.85); stroke-width: 2; transition: all 0.12s ease; display: none; filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.8)); }
-        .shift-ray { fill: rgba(245, 158, 11, 0.62); stroke: rgba(217, 119, 6, 0.9); stroke-width: 2; transition: all 0.12s ease; display: none; filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.8)); }
+        /* Glowing Cyan Finger Overlay (Matches Screenshot Cyan Gradient on D Key) */
+        .cyan-finger { fill: url(#cyanGrad); stroke: rgba(34, 211, 238, 0.85); stroke-width: 2; transition: all 0.12s ease; display: none; }
+        .orange-finger { fill: url(#orangeGrad); stroke: rgba(245, 158, 11, 0.9); stroke-width: 2; transition: all 0.12s ease; display: none; }
 
-        .bottom-btns { display: flex; justify-content: center; gap: 12px; margin-top: 12px; }
-        .btn { padding: 8px 20px; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; color: #fff; font-size: 0.9rem; }
-        .btn-submit { background: #198754; }
-        .btn-reset { background: #a3262a; }
+        .footer-actions { display: flex; justify-content: center; gap: 12px; margin-top: 8px; }
+        .btn { padding: 7px 18px; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; color: #fff; font-size: 0.88rem; }
+        .btn-sub { background: #198754; }
+        .btn-rst { background: #a3262a; }
     </style>
 </head>
-<body>
+<body onclick="focusTyping()">
 
-<div class="top-nav">
-    <div class="nav-left">
+<div class="top-bar">
+    <div class="nav-links">
         <a href="index.html">Home</a>
         <a href="typing.html" class="active">Typing Test</a>
     </div>
-    <div class="lang-group">
+    <div class="lang-tabs">
         <button class="lang-btn active" id="btn-krutidev" onclick="setLanguage('krutidev')">Kruti Dev 010</button>
         <button class="lang-btn" id="btn-mangal" onclick="setLanguage('mangal')">Mangal Inscript</button>
         <button class="lang-btn" id="btn-english" onclick="setLanguage('english')">English Typing</button>
     </div>
 </div>
 
-<div class="container">
-    <!-- Left Sidebar (Exact Screenshot Chapters) -->
+<div class="page-grid">
+    <!-- Left Sidebar -->
     <div class="sidebar">
-        <div class="mode-tabs">
-            <button class="mode-tab active" id="tab-beginner" onclick="setMode('beginner')">BEGINNER</button>
-            <button class="mode-tab" id="tab-advance" onclick="setMode('advance')">ADVANCE</button>
+        <div class="mode-row">
+            <button class="mode-btn active" id="tab-beginner" onclick="setMode('beginner')">BEGINNER</button>
+            <button class="mode-btn" id="tab-advance" onclick="setMode('advance')">ADVANCE</button>
         </div>
         <div class="chap-list" id="chapterList"></div>
     </div>
 
     <!-- Right Workspace -->
-    <div class="workspace">
-        <h2 class="title-heading" id="lessonHeading">हिन्दी कृति देव टाइपिंग सीखने हेतु अध्याय</h2>
+    <div class="main-panel">
+        <h2 class="heading" id="lessonHeading">हिन्दी कृति देव टाइपिंग सीखने हेतु अध्याय</h2>
 
-        <div class="status-bar">
+        <div class="stats-bar">
             <div>Time: <select id="timeSelect" onchange="resetLesson()"><option value="60">1 Min</option><option value="300" selected>5 Min</option><option value="600">10 Min</option></select> <span id="timerDisplay">05:00</span></div>
-            <div>Net Speed: <span id="liveWpm">0</span> WPM</div>
+            <div>Speed: <span id="liveWpm">0</span> WPM</div>
             <div>Accuracy: <span id="liveAcc">100</span>%</div>
-            <div>Errors: <span id="liveErr">0</span></div>
+            <div style="color:#555; font-size:0.8rem;">(सीधा कीबोर्ड से टाइप करना शुरू करें)</div>
         </div>
 
-        <div class="text-box" id="textDisplay"></div>
+        <!-- Direct Practice Matter Box -->
+        <div class="practice-box" id="textDisplay" tabindex="0"></div>
+        <textarea id="hiddenInput" spellcheck="false"></textarea>
 
-        <textarea class="typing-input" id="typingInput" placeholder="यहाँ क्लिक करें और टाइप करना शुरू करें... (Keep Keyboard: English US)" spellcheck="false"></textarea>
+        <!-- Full Keyboard + Realistic Hands Overlay -->
+        <div class="kb-stage" id="kbStage">
+            <div class="kb-chassis">
+                <div class="kb-rows" id="visualKeyboard"></div>
+            </div>
 
-        <!-- Full Keyboard + Realistic Anatomical Hands Overlay -->
-        <div class="kb-outer-frame" id="kbFrame">
-            <div class="kb-rows" id="visualKeyboard"></div>
+            <!-- Realistic Anatomical SVG Hands Extending Below Keyboard (Exact Screenshot Match) -->
+            <svg class="hands-overlay" id="handsSvg" viewBox="0 0 780 290">
+                <defs>
+                    <linearGradient id="cyanGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                        <stop offset="0%" stop-color="rgba(56, 189, 248, 0.25)" />
+                        <stop offset="100%" stop-color="rgba(34, 211, 238, 0.85)" />
+                    </linearGradient>
+                    <linearGradient id="orangeGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                        <stop offset="0%" stop-color="rgba(245, 158, 11, 0.25)" />
+                        <stop offset="100%" stop-color="rgba(245, 158, 11, 0.85)" />
+                    </linearGradient>
+                </defs>
 
-            <!-- Realistic Anatomical SVG Hands (Resting on ASDF & JKL;) -->
-            <svg class="hands-svg" id="handsSvg" viewBox="0 0 760 245">
-                <!-- LEFT HAND REALISTIC SILHOUETTE (Resting on A, S, D, F) -->
-                <g id="left-hand-base">
+                <!-- LEFT HAND ANATOMICAL SVG (Resting on A, S, D, F) -->
+                <g id="leftHand">
                     <!-- Forearm & Palm -->
-                    <path class="hand-base" d="M 115,245 L 118,175 Q 116,142 132,126 L 238,122 Q 256,128 260,152 L 268,185 L 252,245 Z" />
-                    <!-- Left Pinky (Resting on A) -->
-                    <path class="hand-base" d="M 124,138 L 118,92 Q 118,80 128,80 Q 138,80 139,92 L 143,132 Z" />
-                    <rect class="finger-nail" x="123" y="83" width="10" height="9" rx="4" />
-                    <!-- Left Ring (Resting on S) -->
-                    <path class="hand-base" d="M 145,130 L 147,74 Q 148,61 159,61 Q 170,61 170,74 L 169,128 Z" />
-                    <rect class="finger-nail" x="153" y="64" width="11" height="10" rx="4" />
-                    <!-- Left Middle (Resting on D) -->
-                    <path class="hand-base" d="M 172,128 L 178,66 Q 180,53 191,53 Q 202,53 202,66 L 197,128 Z" />
-                    <rect class="finger-nail" x="184" y="56" width="11" height="10" rx="4" />
-                    <!-- Left Index (Resting on F) -->
-                    <path class="hand-base" d="M 201,128 L 214,74 Q 217,62 228,63 Q 239,64 237,77 L 226,132 Z" />
-                    <rect class="finger-nail" x="221" y="66" width="11" height="10" rx="4" />
-                    <!-- Left Thumb (Resting near Spacebar) -->
-                    <path class="hand-base" d="M 252,144 L 296,158 Q 310,164 306,176 Q 300,186 286,180 L 248,166 Z" />
+                    <path class="skin-fill" d="M 105,290 L 122,205 Q 114,170 128,142 L 245,134 Q 268,140 274,168 L 288,195 L 265,290 Z" />
+                    <!-- Left Little Finger (A) -->
+                    <path class="skin-fill" d="M 124,155 L 118,108 Q 118,95 129,95 Q 140,95 141,108 L 146,148 Z" />
+                    <rect class="nail-fill" x="123" y="98" width="11" height="10" rx="5" />
+                    <!-- Left Ring Finger (S) -->
+                    <path class="skin-fill" d="M 148,146 L 152,88 Q 154,74 166,74 Q 178,74 177,88 L 174,144 Z" />
+                    <rect class="nail-fill" x="159" y="77" width="12" height="11" rx="5" />
+                    <!-- Left Middle Finger (D) -->
+                    <path class="skin-fill" d="M 177,144 L 188,78 Q 191,64 203,64 Q 215,64 214,79 L 204,144 Z" />
+                    <rect class="nail-fill" x="195" y="67" width="12" height="11" rx="5" />
+                    <!-- Left Index Finger (F) -->
+                    <path class="skin-fill" d="M 208,144 L 228,86 Q 232,73 244,74 Q 256,75 253,89 L 235,148 Z" />
+                    <rect class="nail-fill" x="235" y="77" width="12" height="11" rx="5" />
+                    <!-- Left Thumb (Near Spacebar) -->
+                    <path class="skin-fill" d="M 268,162 L 315,176 Q 332,182 327,196 Q 320,208 304,201 L 260,185 Z" />
                 </g>
 
-                <!-- RIGHT HAND REALISTIC SILHOUETTE (Resting on J, K, L, ;) -->
-                <g id="right-hand-base">
+                <!-- RIGHT HAND ANATOMICAL SVG (Resting on J, K, L, ;) -->
+                <g id="rightHand">
                     <!-- Forearm & Palm -->
-                    <path class="hand-base" d="M 508,245 L 492,185 L 500,152 Q 504,128 522,122 L 628,126 Q 644,142 642,175 L 645,245 Z" />
-                    <!-- Right Thumb (Resting on Spacebar) -->
-                    <path class="hand-base" d="M 508,144 L 464,158 Q 450,164 454,176 Q 460,186 474,180 L 512,166 Z" />
-                    <!-- Right Index (Resting on J) -->
-                    <path class="hand-base" d="M 534,132 L 523,77 Q 521,64 532,63 Q 543,62 546,74 L 559,128 Z" />
-                    <rect class="finger-nail" x="528" y="66" width="11" height="10" rx="4" />
-                    <!-- Right Middle (Resting on K) -->
-                    <path class="hand-base" d="M 563,128 L 558,66 Q 558,53 569,53 Q 580,53 582,66 L 588,128 Z" />
-                    <rect class="finger-nail" x="565" y="56" width="11" height="10" rx="4" />
-                    <!-- Right Ring (Resting on L) -->
-                    <path class="hand-base" d="M 591,128 L 590,74 Q 590,61 601,61 Q 612,61 613,74 L 615,130 Z" />
-                    <rect class="finger-nail" x="596" y="64" width="11" height="10" rx="4" />
-                    <!-- Right Pinky (Resting on ;) -->
-                    <path class="hand-base" d="M 617,132 L 621,92 Q 622,80 632,80 Q 642,80 642,92 L 636,138 Z" />
-                    <rect class="finger-nail" x="627" y="83" width="10" height="9" rx="4" />
+                    <path class="skin-fill" d="M 515,290 L 492,195 L 506,168 Q 512,140 535,134 L 652,142 Q 666,170 658,205 L 675,290 Z" />
+                    <!-- Right Thumb (On Spacebar) -->
+                    <path class="skin-fill" d="M 512,162 L 465,176 Q 448,182 453,196 Q 460,208 476,201 L 520,185 Z" />
+                    <!-- Right Index Finger (J) -->
+                    <path class="skin-fill" d="M 545,148 L 527,89 Q 524,75 536,74 Q 548,73 552,86 L 572,144 Z" />
+                    <rect class="nail-fill" x="533" y="77" width="12" height="11" rx="5" />
+                    <!-- Right Middle Finger (K) -->
+                    <path class="skin-fill" d="M 576,144 L 566,79 Q 565,64 577,64 Q 589,64 592,78 L 603,144 Z" />
+                    <rect class="nail-fill" x="573" y="67" width="12" height="11" rx="5" />
+                    <!-- Right Ring Finger (L) -->
+                    <path class="skin-fill" d="M 606,144 L 603,88 Q 602,74 614,74 Q 626,74 628,88 L 632,146 Z" />
+                    <rect class="nail-fill" x="609" y="77" width="12" height="11" rx="5" />
+                    <!-- Right Little Finger (;) -->
+                    <path class="skin-fill" d="M 634,148 L 639,108 Q 640,95 651,95 Q 662,95 662,108 L 656,155 Z" />
+                    <rect class="nail-fill" x="646" y="98" width="11" height="10" rx="5" />
                 </g>
 
-                <!-- Dynamic Cyan Finger Pointer (Moves & Stretches to Exact Target Key!) -->
-                <path id="activeFingerRay" class="finger-ray" d="" />
-                <!-- Dynamic Orange Shift Finger Pointer (Appears when Shift is needed!) -->
-                <path id="activeShiftRay" class="shift-ray" d="" />
+                <!-- Glowing Cyan Finger Highlight Overlay -->
+                <path id="cyanFingerRay" class="cyan-finger" d="" />
+                <!-- Glowing Orange Shift Finger Highlight Overlay -->
+                <path id="orangeFingerRay" class="orange-finger" d="" />
             </svg>
         </div>
 
-        <div class="bottom-btns">
-            <button class="btn btn-submit" onclick="finishTest()">Submit Test & Result</button>
-            <button class="btn btn-reset" onclick="resetLesson()">Restart Lesson</button>
+        <div class="footer-actions">
+            <button class="btn btn-sub" onclick="finishTest()">Submit Test</button>
+            <button class="btn btn-rst" onclick="resetLesson()">Restart Lesson</button>
         </div>
     </div>
 </div>
@@ -193,7 +212,6 @@
     let currentLang = 'krutidev', currentMode = 'beginner', currentChapter = 0;
     let timer = null, timeLeft = 300, totalTime = 300, isRunning = false, targetWords = [];
 
-    // Exact 11 Chapters from Screenshot
     const chapters = {
         krutidev: [
             { title: "सीखने हेतु पाठ 1", text: "कस कस कस कस कर कर कर कर यस यस यस यस हस हस हस हस कह कह कह कह हक हक हक हक यह यह यह यह कार कार कार कार कास कास कास कास यार यार यार यार हाय हाय हाय हाय राय राय राय राय हाक हाक हाक हाक यहा यहा यहा यहा कहा कहा कहा कहा सीक सीक सीक सीक हीर हीर हीर हीर हीस" },
@@ -225,92 +243,91 @@
         ]
     };
 
-    // Exact Full Keyboard Structure from Screenshot
+    // Exact 4-Corner Keys Structure Matching Screenshot
     const kbRows = [
         [
-            { en:'`', kN:'`', kS:'~', mN:'़', mS:'ँ', f:'l-pinky' },
-            { en:'1', kN:'1', kS:'!', mN:'1', mS:'!', f:'l-pinky' },
-            { en:'2', kN:'2', kS:'/', mN:'2', mS:'@', f:'l-ring' },
-            { en:'3', kN:'3', kS:'रु', mN:'3', mS:'#', f:'l-mid' },
-            { en:'4', kN:'4', kS:'+', mN:'4', mS:'$', f:'l-index' },
-            { en:'5', kN:'5', kS:':', mN:'5', mS:'%', f:'l-index' },
-            { en:'6', kN:'6', kS:'‘', mN:'6', mS:'^', f:'r-index' },
-            { en:'7', kN:'7', kS:'-', mN:'7', mS:'&', f:'r-index' },
-            { en:'8', kN:'8', kS:'’', mN:'8', mS:'*', f:'r-mid' },
-            { en:'9', kN:'9', kS:';', mN:'9', mS:'(', f:'r-ring' },
-            { en:'0', kN:'0', kS:'द्ध', mN:'0', mS:')', f:'r-pinky' },
-            { en:'-', kN:'.', kS:'ऋ', mN:'-', mS:'ः', f:'r-pinky' },
-            { en:'=', kN:'त्र', kS:'़', mN:'ृ', mS:'ऋ', f:'r-pinky' },
+            { en:'`', tl:'~', bl:'`', kTr:'ृ', kBr:'्', mTr:'ँ', mBr:'़', f:'l-pinky' },
+            { en:'1', tl:'!', bl:'1', kTr:'!', kBr:'१', mTr:'!', mBr:'1', f:'l-pinky' },
+            { en:'2', tl:'@', bl:'2', kTr:'/', kBr:'२', mTr:'@', mBr:'2', f:'l-ring' },
+            { en:'3', tl:'#', bl:'3', kTr:'रु', kBr:'३', mTr:'#', mBr:'3', f:'l-mid' },
+            { en:'4', tl:'$', bl:'4', kTr:'+', kBr:'४', mTr:'$', mBr:'4', f:'l-index' },
+            { en:'5', tl:'%', bl:'5', kTr:':', kBr:'५', mTr:'%', mBr:'5', f:'l-index' },
+            { en:'6', tl:'^', bl:'6', kTr:'‘', kBr:'६', mTr:'^', mBr:'6', f:'r-index' },
+            { en:'7', tl:'&', bl:'7', kTr:'-', kBr:'७', mTr:'&', mBr:'7', f:'r-index' },
+            { en:'8', tl:'*', bl:'8', kTr:'’', kBr:'८', mTr:'*', mBr:'8', f:'r-mid' },
+            { en:'9', tl:'(', bl:'9', kTr:';', kBr:'९', mTr:'(', mBr:'9', f:'r-ring' },
+            { en:'0', tl:')', bl:'0', kTr:'द्ध', kBr:'०', mTr:')', mBr:'0', f:'r-pinky' },
+            { en:'-', tl:'_', bl:'-', kTr:'ऋ', kBr:'.', mTr:'ः', mBr:'-', f:'r-pinky' },
+            { en:'=', tl:'+', bl:'=', kTr:'़', kBr:'त्र', mTr:'ऋ', mBr:'ृ', f:'r-pinky' },
             { en:'del', label:'del ⌫', cls:'k-del', f:'r-pinky' }
         ],
         [
             { en:'tab', label:'tab ⇥', cls:'k-tab', f:'l-pinky' },
-            { en:'q', kN:'ु', kS:'फ', mN:'ौ', mS:'औ', f:'l-pinky' },
-            { en:'w', kN:'ू', kS:'ॅ', mN:'ै', mS:'ऐ', f:'l-ring' },
-            { en:'e', kN:'म', kS:'म्', mN:'ा', mS:'आ', f:'l-mid' },
-            { en:'r', kN:'त', kS:'त्', mN:'ी', mS:'ई', f:'l-index' },
-            { en:'t', kN:'ज', kS:'ज्', mN:'ू', mS:'ऊ', f:'l-index' },
-            { en:'y', kN:'ल', kS:'ल्', mN:'ब', mS:'भ', f:'r-index' },
-            { en:'u', kN:'न', kS:'न्', mN:'ह', mS:'ङ', f:'r-index' },
-            { en:'i', kN:'प', kS:'प्', mN:'ग', mS:'घ', f:'r-mid' },
-            { en:'o', kN:'व', kS:'व्', mN:'द', mS:'ध', f:'r-ring' },
-            { en:'p', kN:'च', kS:'च्', mN:'ज', mS:'झ', f:'r-pinky' },
-            { en:'[', kN:'ख', kS:'क्ष', mN:'ड', mS:'ढ', f:'r-pinky' },
-            { en:']', kN:',', kS:'द्व', mN:'़', mS:'ञ', f:'r-pinky' },
-            { en:'\\', kN:'?', kS:'घ', mN:'ॉ', mS:'ऑ', f:'r-pinky' }
+            { en:'q', single:'Q', kTr:'फ', kBr:'ु', mTr:'औ', mBr:'ौ', f:'l-pinky' },
+            { en:'w', single:'W', kTr:'ॅ', kBr:'ू', mTr:'ऐ', mBr:'ै', f:'l-ring' },
+            { en:'e', single:'E', kTr:'म्', kBr:'म', mTr:'आ', mBr:'ा', f:'l-mid' },
+            { en:'r', single:'R', kTr:'त्', kBr:'त', mTr:'ई', mBr:'ी', f:'l-index' },
+            { en:'t', single:'T', kTr:'ज्', kBr:'ज', mTr:'ऊ', mBr:'ू', f:'l-index' },
+            { en:'y', single:'Y', kTr:'ल्', kBr:'ल', mTr:'भ', mBr:'ब', f:'r-index' },
+            { en:'u', single:'U', kTr:'न्', kBr:'न', mTr:'ङ', mBr:'ह', f:'r-index' },
+            { en:'i', single:'I', kTr:'प्', kBr:'प', mTr:'घ', mBr:'ग', f:'r-mid' },
+            { en:'o', single:'O', kTr:'व्', kBr:'व', mTr:'ध', mBr:'द', f:'r-ring' },
+            { en:'p', single:'P', kTr:'च्', kBr:'च', mTr:'झ', mBr:'ज', f:'r-pinky' },
+            { en:'[', tl:'{', bl:'[', kTr:'क्ष', kBr:'ख्', mTr:'ढ', mBr:'ड', f:'r-pinky' },
+            { en:']', tl:'}', bl:']', kTr:'द्व', kBr:',', mTr:'ञ', mBr:'़', f:'r-pinky' },
+            { en:'\\', tl:'|', bl:'\\', kTr:'द्य', kBr:'?', mTr:'ऑ', mBr:'ॉ', f:'r-pinky' }
         ],
         [
             { en:'caps', label:'caps lock ⇪', cls:'k-caps', f:'l-pinky' },
-            { en:'a', kN:'ं', kS:'।', mN:'ो', mS:'ओ', f:'l-pinky' },
-            { en:'s', kN:'े', kS:'ै', mN:'े', mS:'ए', f:'l-ring' },
-            { en:'d', kN:'क', kS:'क्', mN:'्', mS:'अ', f:'l-mid' },
-            { en:'f', kN:'ि', kS:'थ', mN:'ि', mS:'इ', f:'l-index' },
-            { en:'g', kN:'ह', kS:'ळ', mN:'ु', mS:'उ', f:'l-index' },
-            { en:'h', kN:'ी', kS:'भ', mN:'प', mS:'फ', f:'r-index' },
-            { en:'j', kN:'र', kS:'श्र', mN:'र', mS:'ऱ', f:'r-index' },
-            { en:'k', kN:'ा', kS:'ज्ञ', mN:'क', mS:'ख', f:'r-mid' },
-            { en:'l', kN:'स', kS:'स्', mN:'त', mS:'थ', f:'r-ring' },
-            { en:';', kN:'य', kS:'रू', mN:'च', mS:'छ', f:'r-pinky' },
-            { en:"'", kN:'श', kS:'ष', mN:'ट', mS:'ठ', f:'r-pinky' },
+            { en:'a', single:'A', kTr:'।', kBr:'ं', mTr:'ओ', mBr:'ो', f:'l-pinky' },
+            { en:'s', single:'S', kTr:'ै', kBr:'े', mTr:'ए', mBr:'े', f:'l-ring' },
+            { en:'d', single:'D', kTr:'क्', kBr:'क', mTr:'अ', mBr:'्', f:'l-mid' },
+            { en:'f', single:'F', kTr:'थ्', kBr:'ि', mTr:'इ', mBr:'ि', f:'l-index' },
+            { en:'g', single:'G', kTr:'ळ', kBr:'ह', mTr:'उ', mBr:'ु', f:'l-index' },
+            { en:'h', single:'H', kTr:'भ्', kBr:'ी', mTr:'फ', mBr:'प', f:'r-index' },
+            { en:'j', single:'J', kTr:'श्र', kBr:'र', mTr:'ऱ', mBr:'र', f:'r-index' },
+            { en:'k', single:'K', kTr:'ज्ञ', kBr:'ा', mTr:'ख', mBr:'क', f:'r-mid' },
+            { en:'l', single:'L', kTr:'स्', kBr:'स', mTr:'थ', mBr:'त', f:'r-ring' },
+            { en:';', tl:':', bl:';', kTr:'रू', kBr:'य', mTr:'छ', mBr:'च', f:'r-pinky' },
+            { en:"'", tl:'"', bl:"'", kTr:'ष्', kBr:'श्', mTr:'ठ', mBr:'ट', f:'r-pinky' },
             { en:'enter', label:'enter ⏎', cls:'k-enter', f:'r-pinky' }
         ],
         [
             { en:'shift-l', label:'shift ⇧', cls:'k-shift-l', id:'shift-l', f:'l-pinky' },
-            { en:'z', kN:'्र', kS:'र्', mN:'्र', mS:'र्', f:'l-pinky' },
-            { en:'x', kN:'ग', kS:'ग्', mN:'ं', mS:'ँ', f:'l-ring' },
-            { en:'c', kN:'ब', kS:'ब्', mN:'म', mS:'ण', f:'l-mid' },
-            { en:'v', kN:'अ', kS:'ट', mN:'न', mS:'ऩ', f:'l-index' },
-            { en:'b', kN:'इ', kS:'ठ', mN:'व', mS:'ऴ', f:'l-index' },
-            { en:'n', kN:'द', kS:'छ', mN:'ल', mS:'ळ', f:'r-index' },
-            { en:'m', kN:'उ', kS:'ड', mN:'स', mS:'श', f:'r-index' },
-            { en:',', kN:'ए', kS:'ढ', mN:',', mS:'ष', f:'r-mid' },
-            { en:'.', kN:'ण', kS:'झ', mN:'.', mS:'।', f:'r-ring' },
-            { en:'/', kN:'ध', kS:'घ', mN:'य', mS:'?', f:'r-pinky' },
+            { en:'z', single:'Z', kTr:'र्', kBr:'्र', mTr:'र्', mBr:'्र', f:'l-pinky' },
+            { en:'x', single:'X', kTr:'ग्', kBr:'ग', mTr:'ँ', mBr:'ं', f:'l-ring' },
+            { en:'c', single:'C', kTr:'ब्', kBr:'ब', mTr:'ण', mBr:'म', f:'l-mid' },
+            { en:'v', single:'V', kTr:'ट', kBr:'अ', mTr:'ऩ', mBr:'न', f:'l-index' },
+            { en:'b', single:'B', kTr:'ठ', kBr:'इ', mTr:'ऴ', mBr:'व', f:'l-index' },
+            { en:'n', single:'N', kTr:'छ', kBr:'द', mTr:'ळ', mBr:'ल', f:'r-index' },
+            { en:'m', single:'M', kTr:'ड', kBr:'उ', mTr:'श', mBr:'स', f:'r-index' },
+            { en:',', tl:'<', bl:',', kTr:'ढ', kBr:'ए', mTr:'ष', mBr:',', f:'r-mid' },
+            { en:'.', tl:'>', bl:'.', kTr:'झ', kBr:'ण्', mTr:'।', mBr:'.', f:'r-ring' },
+            { en:'/', tl:'?', bl:'/', kTr:'घ्', kBr:'ध्', mTr:'?', mBr:'य', f:'r-pinky' },
             { en:'shift-r', label:'⇧ shift', cls:'k-shift-r', id:'shift-r', f:'r-pinky' }
         ],
         [
-            { en:'ctrl-l', label:'ctrl', cls:'k-mod', f:'l-pinky' },
-            { en:'alt-l', label:'alt', cls:'k-mod', f:'l-thumb' },
+            { en:'ctrl-l', label:'ctrl', cls:'k-ctrl', f:'l-pinky' },
+            { en:'alt-l', label:'alt', cls:'k-ctrl', f:'l-thumb' },
             { en:'cmd-l', label:'cmd', cls:'k-cmd', f:'l-thumb' },
             { en:' ', label:'', cls:'k-space', f:'r-thumb' },
             { en:'cmd-r', label:'cmd', cls:'k-cmd', f:'r-thumb' },
-            { en:'alt-r', label:'alt', cls:'k-mod', f:'r-thumb' },
-            { en:'ctrl-r', label:'ctrl', cls:'k-mod', f:'r-pinky' }
+            { en:'alt-r', label:'alt', cls:'k-ctrl', f:'r-thumb' },
+            { en:'ctrl-r', label:'ctrl', cls:'k-ctrl', f:'r-pinky' }
         ]
     ];
 
-    // Knuckle Base Coordinates inside SVG (760x245) for Dynamic Finger Stretching
-    const fingerBases = {
-        'l-pinky': { x: 132, y: 145 },
-        'l-ring':  { x: 158, y: 138 },
-        'l-mid':   { x: 185, y: 135 },
-        'l-index': { x: 215, y: 138 },
-        'l-thumb': { x: 265, y: 155 },
-        'r-thumb': { x: 495, y: 155 },
-        'r-index': { x: 545, y: 138 },
-        'r-mid':   { x: 575, y: 135 },
-        'r-ring':  { x: 602, y: 138 },
-        'r-pinky': { x: 628, y: 145 }
+    const fingerOrigins = {
+        'l-pinky': { x: 132, y: 175 },
+        'l-ring':  { x: 160, y: 168 },
+        'l-mid':   { x: 188, y: 165 },
+        'l-index': { x: 218, y: 168 },
+        'l-thumb': { x: 275, y: 185 },
+        'r-thumb': { x: 505, y: 185 },
+        'r-index': { x: 562, y: 168 },
+        'r-mid':   { x: 592, y: 165 },
+        'r-ring':  { x: 620, y: 168 },
+        'r-pinky': { x: 648, y: 175 }
     };
 
     const krutiToUnicode = {
@@ -336,7 +353,9 @@
     };
 
     const textDisplay = document.getElementById('textDisplay');
-    const typingInput = document.getElementById('typingInput');
+    const hiddenInput = document.getElementById('hiddenInput');
+
+    function focusTyping() { hiddenInput.focus(); }
 
     function setLanguage(lang) {
         currentLang = lang;
@@ -359,7 +378,7 @@
         currentMode = mode;
         document.getElementById('tab-beginner').classList.toggle('active', mode === 'beginner');
         document.getElementById('tab-advance').classList.toggle('active', mode === 'advance');
-        document.getElementById('kbFrame').style.display = (mode === 'advance') ? 'none' : 'block';
+        document.getElementById('kbStage').style.display = (mode === 'advance') ? 'none' : 'block';
         resetLesson();
     }
 
@@ -370,7 +389,7 @@
             const btn = document.createElement('button');
             btn.className = `chap-btn ${idx === currentChapter ? 'active' : ''}`;
             btn.innerText = ch.title;
-            btn.onclick = () => { currentChapter = idx; renderChapters(); resetLesson(); };
+            btn.onclick = (e) => { e.stopPropagation(); currentChapter = idx; renderChapters(); resetLesson(); };
             list.appendChild(btn);
         });
     }
@@ -390,13 +409,22 @@
                 if (k.cls) {
                     kDiv.innerText = k.label;
                 } else {
-                    const norm = currentLang === 'krutidev' ? k.kN : (currentLang === 'mangal' ? k.mN : '');
-                    const shft = currentLang === 'krutidev' ? k.kS : (currentLang === 'mangal' ? k.mS : '');
-                    kDiv.innerHTML = `
-                        <span class="k-en">${k.en.toUpperCase()}</span>
-                        <span class="k-hi-top">${shft}</span>
-                        <span class="k-hi-bot">${norm}</span>
-                    `;
+                    const tr = currentLang === 'krutidev' ? k.kTr : (currentLang === 'mangal' ? k.mTr : '');
+                    const br = currentLang === 'krutidev' ? k.kBr : (currentLang === 'mangal' ? k.mBr : '');
+                    if (k.single) {
+                        kDiv.innerHTML = `
+                            <span class="k-single">${k.single}</span>
+                            <span class="k-tr">${tr}</span>
+                            <span class="k-br">${br}</span>
+                        `;
+                    } else {
+                        kDiv.innerHTML = `
+                            <span class="k-tl">${k.tl}</span>
+                            <span class="k-bl">${k.bl}</span>
+                            <span class="k-tr">${tr}</span>
+                            <span class="k-br">${br}</span>
+                        `;
+                    }
                 }
                 rDiv.appendChild(kDiv);
             });
@@ -417,13 +445,11 @@
             `<span id="w-${i}" class="w-span ${i === 0 ? 'w-curr' : ''}">${w}</span>`
         ).join(' ');
 
-        typingInput.value = '';
-        typingInput.disabled = false;
+        hiddenInput.value = '';
         document.getElementById('liveWpm').innerText = '0';
         document.getElementById('liveAcc').innerText = '100';
-        document.getElementById('liveErr').innerText = '0';
-        setTimeout(highlightNextKey, 50);
-        typingInput.focus();
+        setTimeout(highlightNextKey, 60);
+        focusTyping();
     }
 
     function updateTimerUI() {
@@ -432,29 +458,26 @@
         document.getElementById('timerDisplay').innerText = `${m}:${s}`;
     }
 
-    typingInput.addEventListener('keypress', function(e) {
+    hiddenInput.addEventListener('keypress', function(e) {
         if (currentLang === 'english') return;
         const map = currentLang === 'krutidev' ? krutiToUnicode : mangalToUnicode;
         if (map[e.key]) {
             e.preventDefault();
             let charToInsert = map[e.key];
-            const start = this.selectionStart, end = this.selectionEnd;
             let val = this.value;
-
             if (currentLang === 'krutidev' && val.endsWith('ि') && charToInsert !== 'ि') {
                 this.value = val.slice(0, -1) + charToInsert + 'ि';
             } else {
-                this.value = val.substring(0, start) + charToInsert + val.substring(end);
-                this.selectionStart = this.selectionEnd = start + charToInsert.length;
+                this.value += charToInsert;
             }
             handleInput();
         }
     });
 
-    typingInput.addEventListener('input', handleInput);
+    hiddenInput.addEventListener('input', handleInput);
 
     function handleInput() {
-        if (!isRunning && typingInput.value.length > 0) {
+        if (!isRunning && hiddenInput.value.length > 0) {
             isRunning = true;
             timer = setInterval(() => {
                 timeLeft--;
@@ -469,7 +492,7 @@
     }
 
     function updateHighlights() {
-        const val = typingInput.value;
+        const val = hiddenInput.value;
         const isSpace = val.endsWith(' ');
         const arr = val.trim() ? val.trim().split(/\s+/) : [];
         const curr = isSpace ? arr.length : Math.max(0, arr.length - 1);
@@ -486,44 +509,40 @@
         });
     }
 
-    // Draw Smooth Cyan Finger Capsule from Hand Knuckle to Target Key Center!
-    function drawFingerRay(rayId, fingerName, keyElement) {
+    function drawCyanFinger(rayId, fingerName, keyEl) {
         const ray = document.getElementById(rayId);
         const svg = document.getElementById('handsSvg');
-        if (!keyElement || !fingerBases[fingerName]) {
-            ray.style.display = 'none';
-            return;
-        }
-        const svgRect = svg.getBoundingClientRect();
-        const keyRect = keyElement.getBoundingClientRect();
-        if (svgRect.width === 0) return;
+        if (!keyEl || !fingerOrigins[fingerName]) { ray.style.display = 'none'; return; }
 
-        // Convert Key center screen coords to SVG 760x245 coords
-        const scaleX = 760 / svgRect.width;
-        const scaleY = 245 / svgRect.height;
-        const tx = ((keyRect.left + keyRect.width / 2) - svgRect.left) * scaleX;
-        const ty = ((keyRect.top + keyRect.height / 2) - svgRect.top) * scaleY;
+        const sRect = svg.getBoundingClientRect();
+        const kRect = keyEl.getBoundingClientRect();
+        if (sRect.width === 0) return;
 
-        const base = fingerBases[fingerName];
+        const scaleX = 780 / sRect.width;
+        const scaleY = 290 / sRect.height;
+        const tx = ((kRect.left + kRect.width / 2) - sRect.left) * scaleX;
+        const ty = ((kRect.top + kRect.height / 2) - sRect.top) * scaleY;
+
+        const base = fingerOrigins[fingerName];
         const angle = Math.atan2(ty - base.y, tx - base.x);
-        const perpX = Math.sin(angle) * 11;
-        const perpY = -Math.cos(angle) * 11;
+        const px = Math.sin(angle) * 14;
+        const py = -Math.cos(angle) * 14;
 
-        const d = `M ${base.x - perpX},${base.y - perpY} 
-                   L ${tx - perpX * 0.85},${ty - perpY * 0.85} 
-                   A 10,10 0 1,1 ${tx + perpX * 0.85},${ty + perpY * 0.85} 
-                   L ${base.x + perpX},${base.y + perpY} Z`;
+        const d = `M ${base.x - px},${base.y - py} 
+                   L ${tx - px * 0.85},${ty - py * 0.85} 
+                   A 12,12 0 1,1 ${tx + px * 0.85},${ty + py * 0.85} 
+                   L ${base.x + px},${base.y + py} Z`;
         ray.setAttribute('d', d);
         ray.style.display = 'block';
     }
 
     function highlightNextKey() {
         document.querySelectorAll('.key').forEach(k => k.classList.remove('key-active', 'key-shift-active'));
-        document.getElementById('activeFingerRay').style.display = 'none';
-        document.getElementById('activeShiftRay').style.display = 'none';
+        document.getElementById('cyanFingerRay').style.display = 'none';
+        document.getElementById('orangeFingerRay').style.display = 'none';
 
         const fullStr = targetWords.join(' ');
-        const typed = typingInput.value;
+        const typed = hiddenInput.value;
         let nextChar = fullStr[typed.length];
         if (!nextChar) return;
 
@@ -561,23 +580,22 @@
             const kEl = document.querySelector(`.key[data-en="${CSS.escape(found.en)}"]`);
             if (kEl) {
                 kEl.classList.add('key-active');
-                drawFingerRay('activeFingerRay', found.f, kEl);
+                drawCyanFinger('cyanFingerRay', found.f, kEl);
             }
-
             if (needShift) {
-                const isLeftKey = found.f.startsWith('l-');
-                const shiftKeyEl = document.getElementById(isLeftKey ? 'shift-r' : 'shift-l');
-                const shiftFinger = isLeftKey ? 'r-pinky' : 'l-pinky';
-                if (shiftKeyEl) {
-                    shiftKeyEl.classList.add('key-shift-active');
-                    drawFingerRay('activeShiftRay', shiftFinger, shiftKeyEl);
+                const isLeft = found.f.startsWith('l-');
+                const shiftEl = document.getElementById(isLeft ? 'shift-r' : 'shift-l');
+                const shiftFinger = isLeft ? 'r-pinky' : 'l-pinky';
+                if (shiftEl) {
+                    shiftEl.classList.add('key-shift-active');
+                    drawCyanFinger('orangeFingerRay', shiftFinger, shiftEl);
                 }
             }
         }
     }
 
     function calcStats() {
-        const val = typingInput.value;
+        const val = hiddenInput.value;
         const mins = Math.max((totalTime - timeLeft) / 60, 1 / 60);
         const arr = val.trim() ? val.trim().split(/\s+/) : [];
         const done = val.endsWith(' ') ? arr.length : Math.max(0, arr.length - 1);
@@ -592,14 +610,12 @@
 
         document.getElementById('liveWpm').innerText = net;
         document.getElementById('liveAcc').innerText = acc;
-        document.getElementById('liveErr').innerText = err;
     }
 
     function finishTest() {
         clearInterval(timer);
         isRunning = false;
-        typingInput.disabled = true;
-        alert(`🎉 टेस्ट पूरा हुआ!\nNet Speed: ${document.getElementById('liveWpm').innerText} WPM\nAccuracy: ${document.getElementById('liveAcc').innerText}%\nErrors: ${document.getElementById('liveErr').innerText}`);
+        alert(`🎉 टेस्ट पूरा हुआ!\nNet Speed: ${document.getElementById('liveWpm').innerText} WPM\nAccuracy: ${document.getElementById('liveAcc').innerText}%`);
     }
 
     window.addEventListener('resize', highlightNextKey);
