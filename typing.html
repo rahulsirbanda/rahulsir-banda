@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Test (English, Mangal & Kruti Dev) | Rahul Sir</title>
+    <!-- Kruti Dev Web Font Support -->
+    <link href="https://fonts.cdnfonts.com/css/kruti-dev-010" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        body { background: #f0f4f8; color: #222; }
+        header { background: linear-gradient(135deg, #1e3c72, #2a5298); color: white; padding: 20px; text-align: center; }
+        nav { background: #162b52; padding: 10px; text-align: center; }
+        nav a { color: white; text-decoration: none; margin: 0 15px; font-weight: bold; }
+        nav a:hover { color: #ffd700; }
+        .container { max-width: 950px; margin: 25px auto; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .controls { display: flex; flex-wrap: wrap; gap: 15px; justify-content: space-between; background: #eef3f9; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+        .control-group { display: flex; flex-direction: column; gap: 5px; flex: 1; min-width: 180px; }
+        label { font-weight: bold; font-size: 0.9rem; color: #1e3c72; }
+        select, button { padding: 10px; border-radius: 6px; border: 1px solid #ccc; font-size: 1rem; }
+        .stats-bar { display: flex; justify-content: space-around; background: #1e3c72; color: white; padding: 12px; border-radius: 8px; margin-bottom: 20px; font-size: 1.1rem; font-weight: bold; }
+        .text-display { background: #fafafa; border: 2px solid #d0d7de; border-radius: 8px; padding: 20px; min-height: 140px; max-height: 200px; overflow-y: auto; margin-bottom: 15px; line-height: 1.8; font-size: 1.3rem; user-select: none; }
+        .typing-input { width: 100%; height: 140px; padding: 15px; border: 2px solid #2a5298; border-radius: 8px; font-size: 1.3rem; resize: none; outline: none; line-height: 1.8; }
+        .typing-input:focus { box-shadow: 0 0 8px rgba(42, 82, 152, 0.4); }
+        .krutidev-font { font-family: 'Kruti Dev 010', sans-serif !important; font-size: 1.65rem !important; }
+        .btn-group { margin-top: 15px; display: flex; gap: 15px; justify-content: center; }
+        .btn-primary { background: #28a745; color: white; border: none; padding: 12px 25px; font-weight: bold; cursor: pointer; }
+        .btn-primary:hover { background: #218838; }
+        .btn-reset { background: #dc3545; color: white; border: none; padding: 12px 25px; font-weight: bold; cursor: pointer; }
+        .btn-reset:hover { background: #c82333; }
+        .result-modal { display: none; margin-top: 20px; background: #e8f5e9; border: 2px solid #28a745; padding: 20px; border-radius: 10px; text-align: center; }
+        .result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-top: 15px; }
+        .result-box { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.08); }
+        .result-box h3 { color: #1e3c72; font-size: 1.6rem; }
+        .note-tip { margin-top: 15px; font-size: 0.85rem; color: #555; background: #fff8e1; padding: 10px; border-left: 4px solid #ffc107; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Rahul Sir Typing Master</h1>
+    <p>English, Hindi Mangal (Inscript) & Kruti Dev 010 Practice Portal</p>
+</header>
+
+<nav>
+    <a href="index.html">Home (Notes & Courses)</a>
+    <a href="typing.html">Typing Test</a>
+</nav>
+
+<div class="container">
+    <div class="controls">
+        <div class="control-group">
+            <label for="langSelect">1. Language / Font Chunein:</label>
+            <select id="langSelect" onchange="setupTest()">
+                <option value="english">English Typing</option>
+                <option value="mangal">Hindi Typing (Mangal Inscript)</option>
+                <option value="krutidev">Hindi Typing (Kruti Dev 010)</option>
+            </select>
+        </div>
+
+        <div class="control-group">
+            <label for="levelSelect">2. Level Chunein:</label>
+            <select id="levelSelect" onchange="setupTest()">
+                <option value="beginner">Beginner (Home Row & Basic Words)</option>
+                <option value="intermediate">Intermediate (Sentences)</option>
+                <option value="advance">Advance (Exam Paragraph)</option>
+            </select>
+        </div>
+
+        <div class="control-group">
+            <label for="timeSelect">3. Time Chunein:</label>
+            <select id="timeSelect" onchange="setupTest()">
+                <option value="60">1 Minute</option>
+                <option value="120">2 Minutes</option>
+                <option value="300" selected>5 Minutes</option>
+                <option value="600">10 Minutes</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="stats-bar">
+        <div>Time Left: <span id="timerDisplay">05:00</span></div>
+        <div>Live WPM: <span id="liveWpm">0</span></div>
+        <div>Errors: <span id="liveErrors">0</span></div>
+    </div>
+
+    <div id="textDisplay" class="text-display"></div>
+
+    <textarea id="typingInput" class="typing-input" placeholder="Yahan click karein aur type karna shuru karein... (Pehla akshar dabate hi timer start ho jayega)" spellcheck="false"></textarea>
+
+    <div class="btn-group">
+        <button class="btn-primary" onclick="finishTest()">Submit Test</button>
+        <button class="btn-reset" onclick="setupTest()">Reset / Naya Paragraph</button>
+    </div>
+
+    <div id="resultModal" class="result-modal">
+        <h2>Typing Test Result</h2>
+        <div class="result-grid">
+            <div class="result-box"><h3 id="resNetWpm">0</h3><p>Net Speed (WPM)</p></div>
+            <div class="result-box"><h3 id="resGrossWpm">0</h3><p>Gross Speed (WPM)</p></div>
+            <div class="result-box"><h3 id="resAccuracy">0%</h3><p>Accuracy</p></div>
+            <div class="result-box"><h3 id="resErrors">0</h3><p>Total Errors</p></div>
+        </div>
+    </div>
+
+    <div class="note-tip">
+        <strong>Tip:</strong> Mangal Inscript aur Kruti Dev 010 ke liye aapko computer mein alag se keyboard badalne ki zaroorat nahi hai—apne keyboard ko <b>English (US)</b> par rakhein, website apne aap Hindi type karegi!
+    </div>
+</div>
+
+<script>
+    const passages = {
+        english: {
+            beginner: "asdf jkl; asdf jkl; dad sad lad ask all fall salad flask add jkl; asdf fad glass hall shall",
+            intermediate: "Practice makes a person perfect in computer typing. Keep your fingers on the home row keys and do not look at the keyboard while typing.",
+            advance: "Information technology has transformed modern education and office administration across India. Students preparing for competitive examinations such as UPPSC, SSC, and High Court must develop both speed and accuracy in English and Hindi typing to qualify the skill test."
+        },
+        mangal: {
+            beginner: "ोे्ि ुप्र कतचट ोे्ि ुप्र कर पर तर चर नर मन जल कल फल हर घर चल अब तक",
+            intermediate: "कंप्यूटर पर हिंदी टाइपिंग सीखने के लिए नियमित अभ्यास बहुत आवश्यक है। अपनी उंगलियों को होम रो पर रखें और बिना कीबोर्ड देखे टाइप करें।",
+            advance: "वर्तमान समय में सरकारी कार्यालयों और प्रतियोगी परीक्षाओं में हिंदी टाइपिंग का विशेष महत्व है। उत्तर प्रदेश लोक सेवा आयोग तथा उच्च न्यायालय की परीक्षाओं में सफल होने के लिए अभ्यर्थियों को मंगल इनस्क्रिप्ट और कृतिदेव फोंट पर अच्छी गति और शुद्धता बनानी होती है।"
+        },
+        krutidev: {
+            beginner: "asdf jkl; d k g j l s a d k g j l s dj ij lj gj uj eu ty dy Qy",
+            intermediate: "dEI;wVj ij fgUnh VkbZfiax lh[kus ds fy, fu;fer vH;kl cgqr vko';d gSA viuh maxfy;ksa dks gkse jks ij j[ksaA",
+            advance: "orZeku le; esa ljdkjh dk;kZy;ksa vkSj izfr;ksxh ijh{kkvksa esa fgUnh VkbZfiax dk fo'ks\"k egRo gSA mRrj izns'k yksd lsok vk;ksx rFkk mPp U;k;ky; dh ijh{kkvksa esa lQy gksus ds fy, vH;fFkZ;ksa dks vPNh xfr vkSj 'kq)rk cukuh gksrh gSA"
+        }
+    };
+
+    // Mangal Inscript Mapping (English Key -> Hindi Unicode)
+    const inscriptMap = {
+        'a':'ो', 'b':'व', 'c':'म', 'd':'्', 'e':'ा', 'f':'ि', 'g':'ु', 'h':'प', 'i':'ग', 'j':'र',
+        'k':'क', 'l':'त', 'm':'स', 'n':'ल', 'o':'द', 'p':'ज', 'q':'ौ', 'r':'ी', 's':'े', 't':'ू',
+        'u':'ह', 'v':'न', 'w':'ै', 'x':'ं', 'y':'ब', 'z':'्र', ';':'च', "'":'ट', ',':',', '.':'.',
+        'A':'ओ', 'B':'झ', 'C':'ण', 'D':'अ', 'E':'आ', 'F':'इ', 'G':'उ', 'H':'फ', 'I':'घ', 'J':'ऱ',
+        'K':'ख', 'L':'थ', 'M':'श', 'N':'ळ', 'O':'ध', 'P':'झ', 'Q':'औ', 'R':'ई', 'S':'ए', 'T':'ऊ',
+        'U':'ङ', 'V':'ऩ', 'W':'ऐ', 'X':'ँ', 'Y':'भ', 'Z':'र्', ':':'छ', '"':'ठ', '<':'ष', '>':'।'
+    };
+
+    // Kruti Dev 010 Key Mapping (Standard Remington)
+    const krutiMap = {
+        'd':'d', 'k':'k', 'g':'g', 'j':'j', 'l':'l', 's':'s', 'a':'a', 'f':'f', 'h':'h', 'e':'e',
+        'r':'r', 't':'t', 'y':'y', 'u':'u', 'i':'i', 'o':'o', 'p':'p', 'z':'z', 'x':'x', 'c':'c',
+        'v':'v', 'b':'b', 'n':'n', 'm':'m', 'q':'q', 'w':'w', ';':';', "'":"'", ',':',', '.':'.'
+    };
+
+    let timer = null;
+    let timeLeft = 300;
+    let totalTime = 300;
+    let isRunning = false;
+
+    const textDisplay = document.getElementById('textDisplay');
+    const typingInput = document.getElementById('typingInput');
+
+    function setupTest() {
+        clearInterval(timer);
+        isRunning = false;
+        const lang = document.getElementById('langSelect').value;
+        const level = document.getElementById('levelSelect').value;
+        totalTime = parseInt(document.getElementById('timeSelect').value);
+        timeLeft = totalTime;
+
+        textDisplay.innerText = passages[lang][level];
+        typingInput.value = '';
+        typingInput.disabled = false;
+        document.getElementById('resultModal').style.display = 'none';
+        document.getElementById('liveWpm').innerText = '0';
+        document.getElementById('liveErrors').innerText = '0';
+
+        if (lang === 'krutidev') {
+            textDisplay.classList.add('krutidev-font');
+            typingInput.classList.add('krutidev-font');
+        } else {
+            textDisplay.classList.remove('krutidev-font');
+            typingInput.classList.remove('krutidev-font');
+        }
+        updateTimerUI();
+    }
+
+    function updateTimerUI() {
+        const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+        const secs = String(timeLeft % 60).padStart(2, '0');
+        document.getElementById('timerDisplay').innerText = `${mins}:${secs}`;
+    }
+
+    // Intercept keystrokes for Mangal Inscript
+    typingInput.addEventListener('keypress', function(e) {
+        const lang = document.getElementById('langSelect').value;
+        if (lang === 'mangal' && inscriptMap[e.key]) {
+            e.preventDefault();
+            const start = this.selectionStart;
+            const end = this.selectionEnd;
+            this.value = this.value.substring(0, start) + inscriptMap[e.key] + this.value.substring(end);
+            this.selectionStart = this.selectionEnd = start + 1;
+            handleInput();
+        }
+    });
+
+    typingInput.addEventListener('input', handleInput);
+
+    function handleInput() {
+        if (!isRunning && typingInput.value.length > 0) {
+            isRunning = true;
+            timer = setInterval(() => {
+                timeLeft--;
+                updateTimerUI();
+                calculateLiveStats();
+                if (timeLeft <= 0) {
+                    finishTest();
+                }
+            }, 1000);
+        }
+        calculateLiveStats();
+    }
+
+    function calculateLiveStats() {
+        const targetText = textDisplay.innerText;
+        const typedText = typingInput.value;
+        const elapsedMinutes = (totalTime - timeLeft) / 60 || (1 / 60);
+
+        let errors = 0;
+        const typedWords = typedText.trim().split(/\s+/);
+        const targetWords = targetText.trim().split(/\s+/);
+
+        if (typedText.trim().length > 0) {
+            for (let i = 0; i < typedWords.length; i++) {
+                if (typedWords[i] !== targetWords[i]) errors++;
+            }
+        }
+
+        const grossWpm = Math.round((typedText.length / 5) / elapsedMinutes);
+        const netWpm = Math.max(0, Math.round(grossWpm - (errors / elapsedMinutes)));
+
+        document.getElementById('liveWpm').innerText = netWpm;
+        document.getElementById('liveErrors').innerText = errors;
+    }
+
+    function finishTest() {
+        clearInterval(timer);
+        isRunning = false;
+        typingInput.disabled = true;
+
+        const targetText = textDisplay.innerText;
+        const typedText = typingInput.value;
+        const timeSpentMins = Math.max((totalTime - timeLeft) / 60, 1 / 60);
+
+        const typedWords = typedText.trim() ? typedText.trim().split(/\s+/) : [];
+        const targetWords = targetText.trim().split(/\s+/);
+
+        let errors = 0;
+        let correctWords = 0;
+        for (let i = 0; i < typedWords.length; i++) {
+            if (typedWords[i] === targetWords[i]) correctWords++;
+            else errors++;
+        }
+
+        const grossWpm = Math.round((typedText.length / 5) / timeSpentMins);
+        const netWpm = Math.max(0, Math.round(grossWpm - (errors / timeSpentMins)));
+        const accuracy = typedWords.length > 0 ? Math.round((correctWords / typedWords.length) * 100) : 0;
+
+        document.getElementById('resNetWpm').innerText = netWpm;
+        document.getElementById('resGrossWpm').innerText = grossWpm;
+        document.getElementById('resAccuracy').innerText = accuracy + '%';
+        document.getElementById('resErrors').innerText = errors;
+        document.getElementById('resultModal').style.display = 'block';
+    }
+
+    // Initialize on load
+    setupTest();
+</script>
+
+</body>
+</html>
