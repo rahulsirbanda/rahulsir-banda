@@ -109,6 +109,3 @@ window.M4_CH2_IMP = {
         { q: "100. UART और USART के क्रमशः सही पूरे नाम हैं:", opts: ["Universal Asynchronous Receiver/Transmitter और Universal Synchronous/Asynchronous Receiver/Transmitter", "Unified Access Router Tool और Unified Serial Router", "Universal Analog Receive Transfer और Universal Signal Transfer", "None of these"], ans: 0 }
     ]
 };
-```[cite: 31, 32, 33, 34]
-
-Commit karne ke baad **"Done"** likh dijiye—turant **Chapter 3: Sensors, Actuators & Microcontrollers (`m4-ch3.js` — 100 MCQs)** dunga!
