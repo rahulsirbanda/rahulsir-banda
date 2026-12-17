@@ -141,6 +141,17 @@
     <p>&copy; 2026 Rahul Yadav | IT Computer Education Institute of Technology, Banda</p>
 </footer>
 
+<!-- Modular M1-R5 Chapter Files (100 MCQs Each) -->
+<script src="m1-ch1.js"></script>
+<script src="m1-ch2.js"></script>
+<script src="m1-ch3.js"></script>
+<script src="m1-ch4.js"></script>
+<script src="m1-ch5.js"></script>
+<script src="m1-ch6.js"></script>
+<script src="m1-ch7.js"></script>
+<script src="m1-ch8.js"></script>
+<script src="m1-ch9.js"></script>
+
 <!-- Modular M3-R5 Chapter Files (100 MCQs Each) -->
 <script src="m3-ch1.js"></script>
 <script src="m3-ch2.js"></script>
@@ -175,6 +186,17 @@
 
 <script>
     const expectedFiles = {
+        M1: [
+            { key: 'M1_CH1', file: 'm1-ch1.js' },
+            { key: 'M1_CH2', file: 'm1-ch2.js' },
+            { key: 'M1_CH3', file: 'm1-ch3.js' },
+            { key: 'M1_CH4', file: 'm1-ch4.js' },
+            { key: 'M1_CH5', file: 'm1-ch5.js' },
+            { key: 'M1_CH6', file: 'm1-ch6.js' },
+            { key: 'M1_CH7', file: 'm1-ch7.js' },
+            { key: 'M1_CH8', file: 'm1-ch8.js' },
+            { key: 'M1_CH9', file: 'm1-ch9.js' }
+        ],
         M4: [
             { key: 'M4_CH1', file: 'm4-ch1.js' },
             { key: 'M4_CH2', file: 'm4-ch2.js' },
@@ -196,16 +218,16 @@
             title: "M1-R5: IT Tools & Network Basics",
             fullHeading: "🔥 Full Paper Mock Tests (100 MCQs Each)",
             chapters: [
-                {
-                    id: "m1_ch1",
-                    name: "Chapter 1: Introduction to Computer (Demo)",
-                    timeMin: 10,
-                    questions: [
-                        { q: "1. कंप्यूटर का मस्तिष्क (Brain of Computer) किसे कहा जाता है?", opts: ["RAM", "CPU", "ROM", "Hard Disk"], ans: 1 },
-                        { q: "2. निम्नलिखित में से कौन-सा एक इनपुट डिवाइस है?", opts: ["Monitor", "Printer", "Keyboard", "Speaker"], ans: 2 }
-                    ]
-                }
-            ],
+                window.M1_CH1,
+                window.M1_CH2,
+                window.M1_CH3,
+                window.M1_CH4,
+                window.M1_CH5,
+                window.M1_CH6,
+                window.M1_CH7,
+                window.M1_CH8,
+                window.M1_CH9
+            ].filter(Boolean),
             fullPapers: []
         },
         M2: {
@@ -281,7 +303,7 @@
         document.getElementById('selectedPaperTitle').innerText = pData.title + " — Mock Tests";
         document.getElementById('fullSectionHeading').innerText = pData.fullHeading;
 
-        // Check if any expected M4 file is missing or failed to load
+        // Check if any expected M1 or M4 file is missing or failed to load
         const warnBox = document.getElementById('missingFilesWarn');
         if (expectedFiles[paperKey]) {
             const missing = expectedFiles[paperKey].filter(item => !window[item.key]).map(item => item.file);
