@@ -113,6 +113,3 @@ window.M4_CH3 = {
         { q: "100. 8051 IC में पिन नंबर 40 किसके लिए होता है?", opts: ["VCC (Power Supply)", "GND (Ground)", "RST (Reset)", "Clock"], ans: 0 }
     ]
 };
-```[cite: 7, 8, 43, 44, 45, 46]
-
-Commit karne ke baad **"Done"** likh dijiye—turant **Chapter 3: Important Points Set (`m4-ch3-imp.js` — 100 MCQs)** dunga!
