@@ -86,23 +86,23 @@
                 <h3>M2-R5</h3>
                 <p>Web Designing & Publishing</p>
             </div>
-            <div class="paper-card active" onclick="selectPaper('M3')">
+            <div class="paper-card" onclick="selectPaper('M3')">
                 <h3>M3-R5</h3>
                 <p>Programming through Python</p>
             </div>
-            <div class="paper-card" onclick="selectPaper('M4')">
+            <div class="paper-card active" onclick="selectPaper('M4')">
                 <h3>M4-R5</h3>
                 <p>Internet of Things (IoT)</p>
             </div>
         </div>
 
         <div class="panel">
-            <h2 class="section-heading" id="selectedPaperTitle">M3-R5: Programming through Python — Mock Tests</h2>
+            <h2 class="section-heading" id="selectedPaperTitle">M4-R5: Internet of Things (IoT) — Mock Tests</h2>
 
             <h3 style="margin-bottom:10px; color:#334155;">📚 Chapter-wise Practice Tests (100 MCQs Each)</h3>
             <div class="test-grid" id="chapterTestGrid"></div>
 
-            <h3 style="margin-bottom:10px; color:#b91c1c;">🔥 Full Paper Mock Tests (100 MCQs Each)</h3>
+            <h3 style="margin-bottom:10px; color:#b91c1c;">🔥 Full Paper / Important Points Sets (100 MCQs Each)</h3>
             <div class="test-grid" id="fullTestGrid"></div>
         </div>
     </div>
@@ -153,6 +153,22 @@
 <script src="m3-aug22.js"></script>
 <script src="m3-jan23.js"></script>
 <script src="m3-rahulsir100.js"></script>
+
+<!-- Modular M4-R5 IoT Chapter Files (100 MCQs Each) -->
+<script src="m4-ch1.js"></script>
+<script src="m4-ch2.js"></script>
+<script src="m4-ch3.js"></script>
+<script src="m4-ch4.js"></script>
+<script src="m4-ch5.js"></script>
+<script src="m4-ch6.js"></script>
+
+<!-- Modular M4-R5 IoT Important Points & PYQ Files (100 MCQs Each) -->
+<script src="m4-ch1-imp.js"></script>
+<script src="m4-ch2-imp.js"></script>
+<script src="m4-ch3-imp.js"></script>
+<script src="m4-ch4-imp.js"></script>
+<script src="m4-ch5-imp.js"></script>
+<script src="m4-ch6-imp.js"></script>
 
 <script>
     const testDatabase = {
@@ -208,21 +224,25 @@
         M4: {
             title: "M4-R5: Internet of Things (IoT)",
             chapters: [
-                {
-                    id: "m4_ch1",
-                    name: "Chapter 1: Introduction to IoT (Demo)",
-                    timeMin: 10,
-                    questions: [
-                        { q: "1. IoT का पूरा नाम क्या है?", opts: ["Internet of Tools", "Internet of Things", "Input of Things", "Internal of Technology"], ans: 1 },
-                        { q: "2. Arduino UNO में कौन-सा माइक्रोकंट्रोलर उपयोग होता है?", opts: ["ATmega328P", "8051", "ESP8266", "ARM7"], ans: 0 }
-                    ]
-                }
-            ],
-            fullPapers: []
+                window.M4_CH1,
+                window.M4_CH2,
+                window.M4_CH3,
+                window.M4_CH4,
+                window.M4_CH5,
+                window.M4_CH6
+            ].filter(Boolean),
+            fullPapers: [
+                window.M4_CH1_IMP,
+                window.M4_CH2_IMP,
+                window.M4_CH3_IMP,
+                window.M4_CH4_IMP,
+                window.M4_CH5_IMP,
+                window.M4_CH6_IMP
+            ].filter(Boolean)
         }
     };
 
-    let currentPaper = 'M3';
+    let currentPaper = 'M4';
     let activeTest = null;
     let timer = null;
     let timeLeft = 0;
@@ -254,7 +274,7 @@
                     <h4>${t.name}</h4>
                     <p class="test-meta">${t.questions.length} Questions &bull; ${t.timeMin} Minutes</p>
                 </div>
-                <button class="btn-start btn-full" onclick="startTest('fullPapers', ${idx})">Start Full Test</button>
+                <button class="btn-start btn-full" onclick="startTest('fullPapers', ${idx})">Start Test</button>
             </div>
         `).join('') : `<p style="color:#64748b;">जल्द ही जोड़ा जा रहा है...</p>`;
     }
@@ -328,7 +348,7 @@
         document.getElementById('menuScreen').style.display = 'block';
     }
 
-    selectPaper('M3');
+    selectPaper('M4');
 </script>
 
 </body>
