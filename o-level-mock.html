@@ -8,18 +8,16 @@
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
         body { background: #f1f5f9; color: #1e293b; }
 
-        /* Top Bar */
         header { background: linear-gradient(135deg, #1e3a8a, #0f172a); color: #fff; padding: 18px 20px; text-align: center; }
-        header h1 { font-size: 1.8rem; margin-bottom: 4px; }
-        header p { color: #cbd5e1; font-size: 0.95rem; }
+        header h1 { font-size: 1.75rem; margin-bottom: 4px; }
+        header p { color: #cbd5e1; font-size: 0.92rem; }
 
         nav { background: #0f172a; padding: 10px; text-align: center; border-top: 1px solid #334155; }
         nav a { color: #f8fafc; text-decoration: none; margin: 0 14px; font-weight: 600; font-size: 0.92rem; }
         nav a:hover, nav a.active { color: #facc15; }
 
-        .container { max-width: 1050px; margin: 20px auto; padding: 0 15px; }
+        .container { max-width: 1080px; margin: 20px auto; padding: 0 15px; }
 
-        /* Paper Selection Cards */
         .paper-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 20px; }
         .paper-card { background: #fff; border: 2px solid #cbd5e1; border-radius: 10px; padding: 14px; text-align: center; cursor: pointer; transition: 0.2s; }
         .paper-card:hover { border-color: #2563eb; transform: translateY(-2px); }
@@ -27,28 +25,26 @@
         .paper-card h3 { font-size: 1.1rem; margin-bottom: 4px; }
         .paper-card p { font-size: 0.82rem; opacity: 0.85; }
 
-        /* Test List Area */
         .panel { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); border: 1px solid #e2e8f0; margin-bottom: 20px; }
         .section-heading { color: #1e3a8a; font-size: 1.25rem; margin-bottom: 12px; border-bottom: 2px solid #e2e8f0; padding-bottom: 6px; }
 
-        .test-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin-bottom: 18px; }
+        .test-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 12px; margin-bottom: 18px; }
         .test-item { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
-        .test-item h4 { color: #0f172a; font-size: 1rem; }
+        .test-item h4 { color: #0f172a; font-size: 0.98rem; }
         .test-meta { font-size: 0.82rem; color: #64748b; }
         .btn-start { background: #2563eb; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; font-weight: bold; cursor: pointer; }
         .btn-start:hover { background: #1d4ed8; }
         .btn-full { background: #b91c1c; }
         .btn-full:hover { background: #991b1b; }
 
-        /* Active Quiz Screen */
         #quizScreen { display: none; }
         .quiz-header { display: flex; justify-content: space-between; align-items: center; background: #1e3a8a; color: #fff; padding: 12px 18px; border-radius: 8px; margin-bottom: 15px; flex-wrap: wrap; gap: 10px; }
         .timer-pill { background: #facc15; color: #0f172a; padding: 4px 12px; border-radius: 20px; font-weight: bold; font-size: 1rem; }
 
         .question-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 16px; margin-bottom: 14px; }
-        .q-text { font-size: 1.05rem; font-weight: 600; margin-bottom: 12px; color: #0f172a; line-height: 1.5; }
+        .q-text { font-size: 1.02rem; font-weight: 600; margin-bottom: 12px; color: #0f172a; line-height: 1.55; white-space: pre-line; }
         .options { display: flex; flex-direction: column; gap: 8px; }
-        .opt-label { background: #fff; border: 1.5px solid #cbd5e1; padding: 10px 14px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: 0.15s; }
+        .opt-label { background: #fff; border: 1.5px solid #cbd5e1; padding: 9px 14px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: 0.15s; }
         .opt-label:hover { background: #eff6ff; border-color: #2563eb; }
         .opt-correct { background: #dcfce7 !important; border-color: #16a34a !important; font-weight: bold; }
         .opt-wrong { background: #fee2e2 !important; border-color: #dc2626 !important; }
@@ -57,7 +53,6 @@
         .btn-submit { background: #16a34a; color: #fff; border: none; padding: 12px 26px; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; }
         .btn-back { background: #64748b; color: #fff; border: none; padding: 12px 22px; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; }
 
-        /* Result Card */
         #resultBox { display: none; background: #ecfdf5; border: 2px solid #16a34a; border-radius: 10px; padding: 20px; text-align: center; margin-bottom: 18px; }
         .res-stats { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 12px; }
         .res-pill { background: #fff; padding: 10px 18px; border-radius: 8px; border: 1px solid #bbf7d0; }
@@ -70,7 +65,7 @@
 
 <header>
     <h1>NIELIT O-Level Online Mock Test Portal</h1>
-    <p>Chapter-wise Practice & Full Paper Mock Tests (Hindi + English) | By Rahul Yadav</p>
+    <p>Chapter-wise Practice & Previous Year Full Papers (Hindi + English) | By Rahul Yadav</p>
 </header>
 
 <nav>
@@ -81,10 +76,9 @@
 
 <div class="container">
 
-    <!-- Paper Selection Menu -->
     <div id="menuScreen">
         <div class="paper-tabs">
-            <div class="paper-card active" onclick="selectPaper('M1')">
+            <div class="paper-card" onclick="selectPaper('M1')">
                 <h3>M1-R5</h3>
                 <p>IT Tools & Network Basics</p>
             </div>
@@ -92,7 +86,7 @@
                 <h3>M2-R5</h3>
                 <p>Web Designing & Publishing</p>
             </div>
-            <div class="paper-card" onclick="selectPaper('M3')">
+            <div class="paper-card active" onclick="selectPaper('M3')">
                 <h3>M3-R5</h3>
                 <p>Programming through Python</p>
             </div>
@@ -103,17 +97,16 @@
         </div>
 
         <div class="panel">
-            <h2 class="section-heading" id="selectedPaperTitle">M1-R5: IT Tools & Network Basics — Mock Tests</h2>
+            <h2 class="section-heading" id="selectedPaperTitle">M3-R5: Programming through Python — Mock Tests</h2>
 
             <h3 style="margin-bottom:10px; color:#334155;">📚 Chapter-wise Practice Tests</h3>
             <div class="test-grid" id="chapterTestGrid"></div>
 
-            <h3 style="margin-bottom:10px; color:#b91c1c;">🔥 Full Paper Mock Tests (Exam Pattern)</h3>
+            <h3 style="margin-bottom:10px; color:#b91c1c;">🔥 Full Paper Mock Tests (100 MCQs Each)</h3>
             <div class="test-grid" id="fullTestGrid"></div>
         </div>
     </div>
 
-    <!-- Active Quiz Screen -->
     <div id="quizScreen" class="panel">
         <div class="quiz-header">
             <div id="quizTitle" style="font-weight:bold; font-size:1.1rem;">Mock Test</div>
@@ -142,112 +135,63 @@
 </div>
 
 <footer>
-    <p>&copy; 2026 Rahul Yadav | O-Level Mock Test Portal | All Rights Reserved</p>
+    <p>&copy; 2026 Rahul Yadav | IT Computer Education Institute of Technology, Banda</p>
 </footer>
 
+<!-- Modular M3-R5 Question Data Files -->
+<script src="m3-chapters.js"></script>
+<script src="m3-aug22.js"></script>
+<script src="m3-jan23.js"></script>
+<script src="m3-rahulsir100.js"></script>
+
 <script>
-    // YAHAN SE AAP NAYE CHAPTERS AUR QUESTIONS AASANI SE ADD KAR SAKTE HAIN!
+    // Dynamically assemble full database from modular JS files
     const testDatabase = {
         M1: {
             title: "M1-R5: IT Tools & Network Basics",
             chapters: [
                 {
                     id: "m1_ch1",
-                    name: "Chapter 1: Introduction to Computer",
+                    name: "Chapter 1: Introduction to Computer (Demo)",
                     timeMin: 10,
                     questions: [
                         { q: "1. कंप्यूटर का मस्तिष्क (Brain of Computer) किसे कहा जाता है?", opts: ["RAM", "CPU", "ROM", "Hard Disk"], ans: 1 },
-                        { q: "2. निम्नलिखित में से कौन-सा एक इनपुट डिवाइस है?", opts: ["Monitor", "Printer", "Keyboard", "Speaker"], ans: 2 },
-                        { q: "3. RAM किस प्रकार की मेमोरी है?", opts: ["Non-Volatile", "Volatile", "Secondary", "Permanent"], ans: 1 },
-                        { q: "4. 1 Byte कितने Bits के बराबर होता है?", opts: ["4 Bits", "8 Bits", "16 Bits", "32 Bits"], ans: 1 },
-                        { q: "5. ALU का पूरा नाम क्या है?", opts: ["Arithmetic Logic Unit", "Array Logic Unit", "Application Logic Unit", "Auto Logic Unit"], ans: 0 }
-                    ]
-                },
-                {
-                    id: "m1_ch2",
-                    name: "Chapter 2: LibreOffice Writer",
-                    timeMin: 10,
-                    questions: [
-                        { q: "1. LibreOffice Writer का डिफ़ॉल्ट फाइल एक्सटेंशन क्या है?", opts: [".docx", ".odt", ".ods", ".odp"], ans: 1 },
-                        { q: "2. Writer में New Document खोलने की शॉर्टकट कुंजी क्या है?", opts: ["Ctrl + N", "Ctrl + O", "Ctrl + S", "Ctrl + P"], ans: 0 },
-                        { q: "3. LibreOffice Writer में प्रिंट प्रीव्यू के लिए शॉर्टकट कुंजी क्या है?", opts: ["Ctrl + P", "Ctrl + Shift + O", "Ctrl + F2", "Ctrl + Shift + P"], ans: 1 }
+                        { q: "2. निम्नलिखित में से कौन-सा एक इनपुट डिवाइस है?", opts: ["Monitor", "Printer", "Keyboard", "Speaker"], ans: 2 }
                     ]
                 }
             ],
-            fullPapers: [
-                {
-                    id: "m1_full1",
-                    name: "Full Paper Mock Test - 1 (Demo Set)",
-                    timeMin: 120,
-                    questions: [
-                        { q: "1. CPU का कौन-सा भाग गणितीय और तार्किक गणनाएं करता है?", opts: ["CU", "ALU", "MU", "Register"], ans: 1 },
-                        { q: "2. LibreOffice Calc में कुल कितनी Columns होती हैं (नवीनतम संस्करण)?", opts: ["1024", "16384", "1048576", "256"], ans: 1 },
-                        { q: "3. UPI का पूरा नाम क्या है?", opts: ["Unified Payments Interface", "Universal Payment Interface", "Unique Payment India", "Unified Process India"], ans: 0 },
-                        { q: "4. Email में BCC का अर्थ क्या है?", opts: ["Blind Carbon Copy", "Basic Carbon Copy", "Black Carbon Copy", "Bulk Carbon Copy"], ans: 0 },
-                        { q: "5. Impress में स्लाइड शो शुरू करने की शॉर्टकट कुंजी क्या है?", opts: ["F2", "F5", "F7", "F12"], ans: 1 }
-                    ]
-                }
-            ]
+            fullPapers: []
         },
         M2: {
             title: "M2-R5: Web Designing & Publishing",
             chapters: [
                 {
                     id: "m2_ch1",
-                    name: "Chapter 1: HTML Basics",
+                    name: "Chapter 1: HTML Basics (Demo)",
                     timeMin: 10,
                     questions: [
                         { q: "1. HTML का पूरा नाम क्या है?", opts: ["Hyper Text Markup Language", "High Text Machine Language", "Hyper Tool Markup Language", "Hyper Transfer Markup Language"], ans: 0 },
-                        { q: "2. सबसे बड़ी Heading के लिए किस HTML टैग का उपयोग होता है?", opts: ["<h6>", "<h1>", "<head>", "<heading>"], ans: 1 },
-                        { q: "3. Hyperlink बनाने के लिए कौन-सा टैग उपयोग होता है?", opts: ["<link>", "<href>", "<a>", "<url>"], ans: 2 }
+                        { q: "2. सबसे बड़ी Heading के लिए किस HTML टैग का उपयोग होता है?", opts: ["<h6>", "<h1>", "<head>", "<heading>"], ans: 1 }
                     ]
                 }
             ],
-            fullPapers: [
-                {
-                    id: "m2_full1",
-                    name: "M2-R5 Full Paper Mock Test - 1 (Demo)",
-                    timeMin: 120,
-                    questions: [
-                        { q: "1. CSS का पूरा नाम क्या है?", opts: ["Cascading Style Sheets", "Creative Style System", "Color Style Sheets", "Computer Style Sheets"], ans: 0 },
-                        { q: "2. Image डालने के लिए HTML में किस टैग का प्रयोग होता है?", opts: ["<pic>", "<img>", "<image>", "<src>"], ans: 1 },
-                        { q: "3. JavaScript में variable घोषित करने के लिए किसकीवर्ड का प्रयोग होता है?", opts: ["var", "let", "const", "उपरोक्त सभी"], ans: 3 }
-                    ]
-                }
-            ]
+            fullPapers: []
         },
         M3: {
             title: "M3-R5: Programming through Python",
-            chapters: [
-                {
-                    id: "m3_ch1",
-                    name: "Chapter 1: Python Basics & Operators",
-                    timeMin: 10,
-                    questions: [
-                        { q: "1. Python फाइल का सही एक्सटेंशन क्या है?", opts: [".pt", ".py", ".pyt", ".python"], ans: 1 },
-                        { q: "2. Python में print(2 ** 3) का आउटपुट क्या होगा?", opts: ["6", "8", "9", "5"], ans: 1 },
-                        { q: "3. निम्नलिखित में से कौन-सा डेटा टाइप Mutable है?", opts: ["Tuple", "String", "List", "Int"], ans: 2 }
-                    ]
-                }
-            ],
+            chapters: window.M3_CHAPTERS || [],
             fullPapers: [
-                {
-                    id: "m3_full1",
-                    name: "M3-R5 Full Paper Mock Test - 1 (Demo)",
-                    timeMin: 120,
-                    questions: [
-                        { q: "1. Python में function बनाने के लिए किसकीवर्ड का उपयोग होता है?", opts: ["func", "def", "function", "define"], ans: 1 },
-                        { q: "2. NumPy का उपयोग मुख्यतः किसलिए होता है?", opts: ["Web design", "Numerical Computing", "Networking", "Photo Editing"], ans: 1 }
-                    ]
-                }
-            ]
+                window.M3_AUG22,
+                window.M3_JAN23,
+                window.M3_RAHULSIR100
+            ].filter(Boolean)
         },
         M4: {
             title: "M4-R5: Internet of Things (IoT)",
             chapters: [
                 {
                     id: "m4_ch1",
-                    name: "Chapter 1: Introduction to IoT",
+                    name: "Chapter 1: Introduction to IoT (Demo)",
                     timeMin: 10,
                     questions: [
                         { q: "1. IoT का पूरा नाम क्या है?", opts: ["Internet of Tools", "Internet of Things", "Input of Things", "Internal of Technology"], ans: 1 },
@@ -255,21 +199,11 @@
                     ]
                 }
             ],
-            fullPapers: [
-                {
-                    id: "m4_full1",
-                    name: "M4-R5 Full Paper Mock Test - 1 (Demo)",
-                    timeMin: 120,
-                    questions: [
-                        { q: "1. MQTT का पूरा नाम क्या है?", opts: ["Message Queuing Telemetry Transport", "Message Quick Transfer Tool", "Multi Queue Transport", "None"], ans: 0 },
-                        { q: "2. Arduino sketch में दो मुख्य फंक्शन कौन-से होते हैं?", opts: ["main() & end()", "setup() & loop()", "start() & stop()", "in() & out()"], ans: 1 }
-                    ]
-                }
-            ]
+            fullPapers: []
         }
     };
 
-    let currentPaper = 'M1';
+    let currentPaper = 'M3';
     let activeTest = null;
     let timer = null;
     let timeLeft = 0;
@@ -284,7 +218,7 @@
         document.getElementById('selectedPaperTitle').innerText = pData.title + " — Mock Tests";
 
         const chGrid = document.getElementById('chapterTestGrid');
-        chGrid.innerHTML = pData.chapters.map((t, idx) => `
+        chGrid.innerHTML = pData.chapters.length ? pData.chapters.map((t, idx) => `
             <div class="test-item">
                 <div>
                     <h4>${t.name}</h4>
@@ -292,10 +226,10 @@
                 </div>
                 <button class="btn-start" onclick="startTest('chapters', ${idx})">Start Test</button>
             </div>
-        `).join('');
+        `).join('') : `<p style="color:#64748b;">जल्द ही जोड़ा जा रहा है...</p>`;
 
-        const fGrid = document.getElementById('fullTestGrid');
-        fGrid.innerHTML = pData.fullPapers.map((t, idx) => `
+        const fullGrid = document.getElementById('fullTestGrid');
+        fullGrid.innerHTML = pData.fullPapers.length ? pData.fullPapers.map((t, idx) => `
             <div class="test-item">
                 <div>
                     <h4>${t.name}</h4>
@@ -303,7 +237,7 @@
                 </div>
                 <button class="btn-start btn-full" onclick="startTest('fullPapers', ${idx})">Start Full Test</button>
             </div>
-        `).join('');
+        `).join('') : `<p style="color:#64748b;">जल्द ही जोड़ा जा रहा है...</p>`;
     }
 
     function startTest(type, idx) {
@@ -314,9 +248,8 @@
         document.getElementById('submitBtn').style.display = 'inline-block';
         document.getElementById('quizTitle').innerText = activeTest.name;
 
-        const qContainer = document.getElementById('questionsContainer');
-        qContainer.innerHTML = activeTest.questions.map((item, qIdx) => `
-            <div class="question-card" id="qcard-${qIdx}">
+        document.getElementById('questionsContainer').innerHTML = activeTest.questions.map((item, qIdx) => `
+            <div class="question-card">
                 <div class="q-text">${item.q}</div>
                 <div class="options">
                     ${item.opts.map((opt, oIdx) => `
@@ -355,23 +288,16 @@
             const chosenVal = selected ? parseInt(selected.value) : -1;
 
             document.getElementById(`opt-${qIdx}-${item.ans}`).classList.add('opt-correct');
-            if (chosenVal === item.ans) {
-                correct++;
-            } else if (chosenVal !== -1) {
-                document.getElementById(`opt-${qIdx}-${chosenVal}`).classList.add('opt-wrong');
-            }
+            if (chosenVal === item.ans) correct++;
+            else if (chosenVal !== -1) document.getElementById(`opt-${qIdx}-${chosenVal}`).classList.add('opt-wrong');
 
-            // Disable inputs after submit
             document.querySelectorAll(`input[name="q${qIdx}"]`).forEach(inp => inp.disabled = true);
         });
 
-        const wrong = total - correct;
-        const pct = Math.round((correct / total) * 100);
-
         document.getElementById('resScore').innerText = `${correct}/${total}`;
-        document.getElementById('resPercent').innerText = `${pct}%`;
+        document.getElementById('resPercent').innerText = `${Math.round((correct / total) * 100)}%`;
         document.getElementById('resCorrect').innerText = correct;
-        document.getElementById('resWrong').innerText = wrong;
+        document.getElementById('resWrong').innerText = total - correct;
         document.getElementById('resultBox').style.display = 'block';
         document.getElementById('submitBtn').style.display = 'none';
         window.scrollTo(0, 0);
@@ -383,7 +309,7 @@
         document.getElementById('menuScreen').style.display = 'block';
     }
 
-    selectPaper('M1');
+    selectPaper('M3');
 </script>
 
 </body>
