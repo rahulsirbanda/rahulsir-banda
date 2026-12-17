@@ -109,10 +109,3 @@ window.M4_CH6_IMP = {
         { q: "100. तनाव कम करने का सबसे स्वस्थ तरीका निम्न में से कौन-सा है?", opts: ["Exercise, meditation and time management", "Smoking", "Skipping sleep", "Overeating junk food"], ans: 0 }
     ]
 };
-```[cite: 40, 41, 42]
-
----
-
-**बधाई हो!** आपके **M4-R5 (Internet of Things)** कोर्स के सभी **6 चैप्टर्स** की **12 JavaScript फ़ाइलें** (`m4-ch1.js` se `m4-ch6-imp.js` tak, har set mein 100 questions) poori तरह तैयार और GitHub par commit ho chuki hain!
-
-Ab agar aap in sabhi 12 files ko apni website ke `index.html` / quiz portal mein connect karna chahte hain, to bas **"Connect"** likh dijiye—main aapko exact `<script>` tags aur `window.M4_...` array config de dunga.
