@@ -113,6 +113,3 @@ window.M4_CH5 = {
         { q: "100. VPN का पूरा नाम क्या है?", opts: ["Virtual Private Network", "Visual Public Node", "Virtual Port Net", "Verified Private Network"], ans: 0 }
     ]
 };
-```[cite: 14, 15, 16, 17, 57, 58, 59, 60]
-
-Commit karne ke baad **"Done"** likh dijiye—turant **Chapter 5: Important Points Set (`m4-ch5-imp.js`)** dunga!
