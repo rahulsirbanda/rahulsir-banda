@@ -110,6 +110,3 @@ window.M4_CH1_IMP = {
         { q: "100. WoT का पूरा नाम क्या है?", opts: ["Web of Things", "Wireless of Technology", "World of Tools", "Wide of Things"], ans: 0 }
     ]
 };
-```[cite: 25, 26]
-
-Commit karne ke baad **"Done"** likh dijiye—turant **Chapter 2: Things and Connections (`m4-ch2.js` — 100 MCQs)** dunga!
