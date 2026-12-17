@@ -113,6 +113,3 @@ window.M4_CH2 = {
         { q: "100. DNS का पूरा नाम क्या है?", opts: ["Domain Name System", "Digital Network Service", "Data Name Server", "Dynamic Node System"], ans: 0 }
     ]
 };
-```[cite: 3, 4, 5, 35, 36, 37]
-
-Commit karne ke baad **"Done"** likh dijiye—turant **Chapter 2: Important Points & Abbreviations Set (`m4-ch2-imp.js` — 100 MCQs)** dunga!
