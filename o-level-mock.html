@@ -99,7 +99,7 @@
         <div class="panel">
             <h2 class="section-heading" id="selectedPaperTitle">M3-R5: Programming through Python — Mock Tests</h2>
 
-            <h3 style="margin-bottom:10px; color:#334155;">📚 Chapter-wise Practice Tests</h3>
+            <h3 style="margin-bottom:10px; color:#334155;">📚 Chapter-wise Practice Tests (100 MCQs Each)</h3>
             <div class="test-grid" id="chapterTestGrid"></div>
 
             <h3 style="margin-bottom:10px; color:#b91c1c;">🔥 Full Paper Mock Tests (100 MCQs Each)</h3>
@@ -110,7 +110,7 @@
     <div id="quizScreen" class="panel">
         <div class="quiz-header">
             <div id="quizTitle" style="font-weight:bold; font-size:1.1rem;">Mock Test</div>
-            <div class="timer-pill">⏱️ <span id="timerText">10:00</span></div>
+            <div class="timer-pill">⏱️ <span id="timerText">90:00</span></div>
         </div>
 
         <div id="resultBox">
@@ -138,14 +138,23 @@
     <p>&copy; 2026 Rahul Yadav | IT Computer Education Institute of Technology, Banda</p>
 </footer>
 
-<!-- Modular M3-R5 Question Data Files -->
-<script src="m3-chapters.js"></script>
+<!-- Modular M3-R5 Chapter Files (100 MCQs Each) -->
+<script src="m3-ch1.js"></script>
+<script src="m3-ch2.js"></script>
+<script src="m3-ch3.js"></script>
+<script src="m3-ch4.js"></script>
+<script src="m3-ch5.js"></script>
+<script src="m3-ch6.js"></script>
+<script src="m3-ch7.js"></script>
+<script src="m3-ch8.js"></script>
+<script src="m3-ch9.js"></script>
+
+<!-- Modular M3-R5 Full Paper Files (100 MCQs Each) -->
 <script src="m3-aug22.js"></script>
 <script src="m3-jan23.js"></script>
 <script src="m3-rahulsir100.js"></script>
 
 <script>
-    // Dynamically assemble full database from modular JS files
     const testDatabase = {
         M1: {
             title: "M1-R5: IT Tools & Network Basics",
@@ -179,7 +188,17 @@
         },
         M3: {
             title: "M3-R5: Programming through Python",
-            chapters: window.M3_CHAPTERS || [],
+            chapters: [
+                window.M3_CH1,
+                window.M3_CH2,
+                window.M3_CH3,
+                window.M3_CH4,
+                window.M3_CH5,
+                window.M3_CH6,
+                window.M3_CH7,
+                window.M3_CH8,
+                window.M3_CH9
+            ].filter(Boolean),
             fullPapers: [
                 window.M3_AUG22,
                 window.M3_JAN23,
