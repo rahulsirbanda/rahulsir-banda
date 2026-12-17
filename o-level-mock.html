@@ -80,7 +80,7 @@
 
     <div id="menuScreen">
         <div class="paper-tabs">
-            <div class="paper-card" onclick="selectPaper('M1')">
+            <div class="paper-card active" onclick="selectPaper('M1')">
                 <h3>M1-R5</h3>
                 <p>IT Tools & Network Basics</p>
             </div>
@@ -88,7 +88,7 @@
                 <h3>M2-R5</h3>
                 <p>Web Designing & Publishing</p>
             </div>
-            <div class="paper-card active" onclick="selectPaper('M3')">
+            <div class="paper-card" onclick="selectPaper('M3')">
                 <h3>M3-R5</h3>
                 <p>Programming through Python</p>
             </div>
@@ -99,7 +99,7 @@
         </div>
 
         <div class="panel">
-            <h2 class="section-heading" id="selectedPaperTitle">M3-R5: Programming through Python — Mock Tests</h2>
+            <h2 class="section-heading" id="selectedPaperTitle">M1-R5: IT Tools & Network Basics — Mock Tests</h2>
             <div id="missingFilesWarn" class="warn-box"></div>
 
             <h3 style="margin-bottom:10px; color:#334155;">📚 Chapter-wise Practice Tests (100 MCQs Each)</h3>
@@ -310,7 +310,7 @@
         }
     };
 
-    let currentPaper = 'M3';
+    let currentPaper = 'M1';
     let activeTest = null;
     let timer = null;
     let timeLeft = 0;
@@ -325,7 +325,6 @@
         document.getElementById('selectedPaperTitle').innerText = pData.title + " — Mock Tests";
         document.getElementById('fullSectionHeading').innerText = pData.fullHeading;
 
-        // Check if any expected M1, M2, or M4 file is missing or failed to load
         const warnBox = document.getElementById('missingFilesWarn');
         if (expectedFiles[paperKey]) {
             const missing = expectedFiles[paperKey].filter(item => !window[item.key]).map(item => item.file);
@@ -431,7 +430,7 @@
         document.getElementById('menuScreen').style.display = 'block';
     }
 
-    selectPaper('M3');
+    selectPaper('M1');
 </script>
 
 </body>
