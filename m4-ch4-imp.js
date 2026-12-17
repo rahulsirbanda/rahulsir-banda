@@ -107,6 +107,3 @@ window.M4_CH4_IMP = {
         { q: "100. DC मोटर के घूमने की दिशा तय करने के लिए किस नियम का प्रयोग होता है?", opts: ["Fleming's Left-hand Rule", "Ohm's Law", "Boyle's Law", "Pascal's Law"], ans: 0 }
     ]
 };
-```[cite: 47, 48, 49, 50, 51, 52, 53]
-
-Commit karne ke baad **"Done"** likh dijiye—turant **Chapter 5: Security and Future of IoT Ecosystem (`m4-ch5.js` — 100 MCQs)** dunga!
