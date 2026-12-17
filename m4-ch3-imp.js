@@ -107,6 +107,3 @@ window.M4_CH3_IMP = {
         { q: "100. स्टेपर मोटर (Stepper Motor) का उपयोग किस लिए होता है?", opts: ["Precise angular positioning (Actuator)", "Measuring heat", "Detecting smoke", "Sensing light"], ans: 0 }
     ]
 };
-```[cite: 38, 39, 40, 41, 42, 43]
-
-Commit karne ke baad **"Done"** likh dijiye—turant **Chapter 4: Building IoT Applications (`m4-ch4.js` — 100 MCQs)** dunga!
