@@ -109,6 +109,3 @@ window.M4_CH6 = {
         { q: "100. हार्ड स्किल्स (Hard skills) का उदाहरण क्या है?", opts: ["Coding / Typing / Technical knowledge", "Empathy", "Positive attitude", "Active listening"], ans: 0 }
     ]
 };
-```[cite: 42, 43, 44, 45]
-
-Commit karne ke baad **"Done"** likh dijiye—turant is series ka aakhiri file **Chapter 6: Important Points Set (`m4-ch6-imp.js` — 100 MCQs)** dunga!
