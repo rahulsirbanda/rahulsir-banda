@@ -12,11 +12,12 @@
         header h1 { font-size: 1.75rem; margin-bottom: 4px; }
         header p { color: #cbd5e1; font-size: 0.92rem; }
 
-        nav { background: #0f172a; padding: 10px; text-align: center; border-top: 1px solid #334155; }
-        nav a { color: #f8fafc; text-decoration: none; margin: 0 14px; font-weight: 600; font-size: 0.92rem; }
-        nav a:hover, nav a.active { color: #facc15; }
+        nav { background: #0f172a; padding: 10px; text-align: center; border-top: 1px solid #334155; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 10px; }
+        nav a, .nav-btn { color: #f8fafc; text-decoration: none; margin: 0 8px; font-weight: 600; font-size: 0.92rem; background: none; border: none; cursor: pointer; }
+        nav a:hover, nav a.active, .nav-btn:hover { color: #facc15; }
+        .nav-admin { background: #1e3a8a; padding: 5px 12px; border-radius: 6px; border: 1px solid #60a5fa; }
 
-        .container { max-width: 1080px; margin: 20px auto; padding: 0 15px; }
+        .container { max-width: 1140px; margin: 20px auto; padding: 0 15px; }
 
         .paper-tabs { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-bottom: 20px; }
         .paper-card { background: #fff; border: 2px solid #cbd5e1; border-radius: 10px; padding: 14px; text-align: center; cursor: pointer; transition: 0.2s; }
@@ -39,8 +40,9 @@
 
         .warn-box { background: #fef2f2; border: 1px solid #ef4444; color: #b91c1c; padding: 10px 14px; border-radius: 8px; margin-bottom: 14px; font-size: 0.9rem; display: none; }
 
-        #quizScreen { display: none; }
+        #quizScreen, #adminScreen { display: none; }
         .quiz-header { display: flex; justify-content: space-between; align-items: center; background: #1e3a8a; color: #fff; padding: 12px 18px; border-radius: 8px; margin-bottom: 15px; flex-wrap: wrap; gap: 10px; }
+        .student-badge { background: rgba(255,255,255,0.16); padding: 4px 12px; border-radius: 20px; font-size: 0.92rem; }
         .timer-pill { background: #facc15; color: #0f172a; padding: 4px 12px; border-radius: 20px; font-weight: bold; font-size: 1rem; }
 
         .question-card {
@@ -105,11 +107,30 @@
         .quiz-actions { display: flex; gap: 12px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
         .btn-submit { background: #16a34a; color: #fff; border: none; padding: 12px 26px; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; }
         .btn-back { background: #64748b; color: #fff; border: none; padding: 12px 22px; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; }
+        .btn-export { background: #0f766e; color: #fff; border: none; padding: 9px 16px; border-radius: 7px; font-weight: 600; cursor: pointer; }
+        .btn-clear { background: #dc2626; color: #fff; border: none; padding: 9px 16px; border-radius: 7px; font-weight: 600; cursor: pointer; }
 
         #resultBox { display: none; background: #ecfdf5; border: 2px solid #16a34a; border-radius: 10px; padding: 20px; text-align: center; margin-bottom: 18px; }
-        .res-stats { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 12px; }
-        .res-pill { background: #fff; padding: 10px 18px; border-radius: 8px; border: 1px solid #bbf7d0; }
+        .res-stats { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-top: 12px; }
+        .res-pill { background: #fff; padding: 10px 18px; border-radius: 8px; border: 1px solid #bbf7d0; min-width: 130px; }
         .res-pill h3 { font-size: 1.5rem; color: #15803d; }
+
+        .modal-backdrop { position: fixed; inset: 0; background: rgba(15,23,42,0.65); display: none; align-items: center; justify-content: center; z-index: 999; padding: 16px; }
+        .modal-card { background: #fff; width: 100%; max-width: 430px; border-radius: 12px; padding: 22px; box-shadow: 0 12px 30px rgba(0,0,0,0.25); }
+        .modal-card h3 { color: #1e3a8a; margin-bottom: 8px; }
+        .modal-card p { font-size: 0.88rem; color: #475569; margin-bottom: 14px; }
+        .modal-input { width: 100%; padding: 11px 12px; border: 1.5px solid #cbd5e1; border-radius: 8px; font-size: 1rem; margin-bottom: 8px; }
+        .modal-input:focus { outline: none; border-color: #2563eb; }
+        .modal-error { color: #dc2626; font-size: 0.85rem; min-height: 20px; margin-bottom: 10px; }
+        .modal-actions { display: flex; gap: 10px; justify-content: flex-end; }
+
+        .admin-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+        .sync-note { font-size: 0.86rem; color: #475569; margin-bottom: 12px; }
+        .table-wrap { overflow-x: auto; border: 1px solid #cbd5e1; border-radius: 8px; }
+        table.report-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        table.report-table th, table.report-table td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+        table.report-table th { background: #1e3a8a; color: #fff; white-space: nowrap; }
+        table.report-table tr:nth-child(even) { background: #f8fafc; }
 
         footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 15px; margin-top: 30px; font-size: 0.88rem; }
     </style>
@@ -125,6 +146,7 @@
     <a href="index.html">Home</a>
     <a href="typing.html">Typing Test</a>
     <a href="o-level-mock.html" class="active">O-Level Mock Tests</a>
+    <button type="button" class="nav-btn nav-admin" onclick="openAdminModal()">🔐 Faculty Report</button>
 </nav>
 
 <div class="container">
@@ -164,6 +186,7 @@
     <div id="quizScreen" class="panel">
         <div class="quiz-header">
             <div id="quizTitle" style="font-weight:bold; font-size:1.1rem;">Mock Test</div>
+            <div class="student-badge">👤 Student: <span id="activeStudentLabel">-</span></div>
             <div class="timer-pill">⏱️ <span id="timerText">90:00</span></div>
         </div>
 
@@ -172,10 +195,12 @@
             <div class="res-stats">
                 <div class="res-pill"><h3 id="resScore">0/0</h3><p>Total Score</p></div>
                 <div class="res-pill"><h3 id="resPercent">0%</h3><p>Percentage</p></div>
+                <div class="res-pill"><h3 id="resAttempted">0/0</h3><p>Attempted</p></div>
                 <div class="res-pill"><h3 id="resCorrect">0</h3><p>Correct</p></div>
-                <div class="res-pill"><h3 id="resWrong" style="color:#dc2626;">0</h3><p>Wrong / Unattempted</p></div>
+                <div class="res-pill"><h3 id="resWrong" style="color:#dc2626;">0</h3><p>Wrong</p></div>
+                <div class="res-pill"><h3 id="resUnattempted" style="color:#d97706;">0</h3><p>Unattempted</p></div>
             </div>
-            <p style="margin-top:10px; font-size:0.9rem; color:#334155;">नीचे सभी प्रश्नों के सही उत्तर हरे रंग में दिखाए गए हैं।</p>
+            <p id="syncStatusText" style="margin-top:10px; font-size:0.9rem; color:#334155;">नीचे सभी प्रश्नों के सही उत्तर हरे रंग में दिखाए गए हैं।</p>
         </div>
 
         <div id="questionsContainer"></div>
@@ -186,6 +211,65 @@
         </div>
     </div>
 
+    <div id="adminScreen" class="panel">
+        <div class="admin-toolbar">
+            <h2 class="section-heading" style="margin-bottom:0; border:none;">📊 Student Test Records (Faculty View)</h2>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="button" class="btn-export" onclick="refreshAdminRecords()">🔄 Refresh Cloud</button>
+                <button type="button" class="btn-export" onclick="exportRecordsCSV()">⬇️ Export CSV</button>
+                <button type="button" class="btn-clear" onclick="clearRecords()">🗑️ Clear Local</button>
+                <button type="button" class="btn-back" style="padding:9px 16px; font-size:0.92rem;" onclick="closeAdminScreen()">← Back</button>
+            </div>
+        </div>
+        <p id="adminSyncInfo" class="sync-note"></p>
+        <div class="table-wrap">
+            <table class="report-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Student Name</th>
+                        <th>Date & Time</th>
+                        <th>Paper / Test</th>
+                        <th>Attempted</th>
+                        <th>Marks (Correct)</th>
+                        <th>Wrong</th>
+                        <th>Unattempted</th>
+                        <th>%</th>
+                    </tr>
+                </thead>
+                <tbody id="adminTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<!-- Student Name Modal -->
+<div id="nameModal" class="modal-backdrop">
+    <div class="modal-card">
+        <h3>📝 Student Name Required</h3>
+        <p>Test start karne se pehle apna poora naam likhein (sirf alphabets/characters allowed, numbers nahi).</p>
+        <input type="text" id="studentNameInput" class="modal-input" placeholder="e.g. Rahul Yadav" maxlength="60" oninput="sanitizeNameHint()">
+        <div id="nameError" class="modal-error"></div>
+        <div class="modal-actions">
+            <button type="button" class="btn-back" style="padding:9px 16px; font-size:0.92rem;" onclick="closeNameModal()">Cancel</button>
+            <button type="button" class="btn-start" style="padding:9px 18px;" onclick="confirmStudentAndStart()">Start Test →</button>
+        </div>
+    </div>
+</div>
+
+<!-- Faculty Passcode Modal -->
+<div id="adminModal" class="modal-backdrop">
+    <div class="modal-card">
+        <h3>🔐 Faculty Access Code</h3>
+        <p>Students ke test records dekhne ke liye code/password dalein.</p>
+        <input type="password" id="adminPassInput" class="modal-input" placeholder="Enter faculty code">
+        <div id="adminError" class="modal-error"></div>
+        <div class="modal-actions">
+            <button type="button" class="btn-back" style="padding:9px 16px; font-size:0.92rem;" onclick="closeAdminModal()">Cancel</button>
+            <button type="button" class="btn-start" style="padding:9px 18px;" onclick="verifyAdminCode()">Unlock Report</button>
+        </div>
+    </div>
 </div>
 
 <footer>
@@ -250,6 +334,10 @@
 <script src="m4-ch6-imp.js"></script>
 
 <script>
+    const FACULTY_PASSCODE = "RAHUL@2026";
+    const STORAGE_KEY = "olevel_mock_student_records_v1";
+    const RESULT_SYNC_URL = "https://script.google.com/macros/s/AKfycbxpuuXG64AlgKOy80OLjjidbpbP6BWYgGUDi5J_pCUuJvBma2zJd1cW1c_GGJFe8W9zuQ/exec";
+
     function escapeHtml(str) {
         return String(str ?? '')
             .replace(/&/g, '&amp;')
@@ -385,9 +473,14 @@
     };
 
     let currentPaper = 'M1';
+    let pendingTest = null;
+    let activeStudentName = '';
     let activeTest = null;
+    let activeTestMeta = { paper: '', type: '', idx: 0 };
     let timer = null;
     let timeLeft = 0;
+    let hasSubmittedCurrent = false;
+    let adminRecordsCache = [];
 
     function selectPaper(paperKey) {
         currentPaper = paperKey;
@@ -419,7 +512,7 @@
                     <h4>${escapeHtml(t.name)}</h4>
                     <p class="test-meta">${Array.isArray(t.questions) ? t.questions.length : 0} Questions &bull; ${Number(t.timeMin) || 90} Minutes</p>
                 </div>
-                <button class="btn-start" onclick="startTest('chapters', ${idx})">Start Test</button>
+                <button class="btn-start" onclick="requestStartTest('chapters', ${idx})">Start Test</button>
             </div>
         `).join('') : `<p style="color:#64748b;">जल्द ही जोड़ा जा रहा है...</p>`;
 
@@ -430,20 +523,80 @@
                     <h4>${escapeHtml(t.name)}</h4>
                     <p class="test-meta">${Array.isArray(t.questions) ? t.questions.length : 0} Questions &bull; ${Number(t.timeMin) || 90} Minutes</p>
                 </div>
-                <button class="btn-start btn-full" onclick="startTest('fullPapers', ${idx})">Start Test</button>
+                <button class="btn-start btn-full" onclick="requestStartTest('fullPapers', ${idx})">Start Test</button>
             </div>
         `).join('') : `<p style="color:#64748b;">जल्द ही जोड़ा जा रहा है...</p>`;
     }
 
-    function startTest(type, idx) {
-        activeTest = testDatabase[currentPaper][type][idx];
-        if (!activeTest || !Array.isArray(activeTest.questions)) return;
+    function requestStartTest(type, idx) {
+        const candidate = testDatabase[currentPaper]?.[type]?.[idx];
+        if (!candidate || !Array.isArray(candidate.questions)) return;
+        pendingTest = { paper: currentPaper, type, idx, test: candidate };
+        document.getElementById('nameError').innerText = '';
+        const input = document.getElementById('studentNameInput');
+        input.value = '';
+        document.getElementById('nameModal').style.display = 'flex';
+        input.focus();
+    }
 
+    function closeNameModal() {
+        pendingTest = null;
+        document.getElementById('nameModal').style.display = 'none';
+    }
+
+    function sanitizeNameHint() {
+        const input = document.getElementById('studentNameInput');
+        const err = document.getElementById('nameError');
+        if (/[0-9]/.test(input.value)) {
+            err.innerText = 'Naam mein numbers allowed nahi hain, sirf characters likhein.';
+        } else {
+            err.innerText = '';
+        }
+    }
+
+    function validateStudentName(raw) {
+        const cleaned = String(raw || '').trim().replace(/\s+/g, ' ');
+        if (cleaned.length < 2) {
+            return { ok: false, msg: 'Kam se kam 2 characters ka naam dalein.' };
+        }
+        if (/[0-9]/.test(cleaned)) {
+            return { ok: false, msg: 'Naam mein numbers (0-9) allowed nahi hain.' };
+        }
+        const valid = /^[\p{L}.]+(?: [\p{L}.]+)*$/u.test(cleaned);
+        if (!valid) {
+            return { ok: false, msg: 'Sirf characters/alphabets ka naam dalein (special symbols nahi).' };
+        }
+        return { ok: true, name: cleaned };
+    }
+
+    function confirmStudentAndStart() {
+        const input = document.getElementById('studentNameInput');
+        const check = validateStudentName(input.value);
+        if (!check.ok) {
+            document.getElementById('nameError').innerText = check.msg;
+            input.focus();
+            return;
+        }
+        if (!pendingTest) return;
+
+        activeStudentName = check.name;
+        activeTest = pendingTest.test;
+        activeTestMeta = { paper: pendingTest.paper, type: pendingTest.type, idx: pendingTest.idx };
+        pendingTest = null;
+        document.getElementById('nameModal').style.display = 'none';
+
+        launchQuizScreen();
+    }
+
+    function launchQuizScreen() {
+        hasSubmittedCurrent = false;
         document.getElementById('menuScreen').style.display = 'none';
+        document.getElementById('adminScreen').style.display = 'none';
         document.getElementById('quizScreen').style.display = 'block';
         document.getElementById('resultBox').style.display = 'none';
         document.getElementById('submitBtn').style.display = 'inline-block';
         document.getElementById('quizTitle').innerText = activeTest.name || 'Mock Test';
+        document.getElementById('activeStudentLabel').innerText = activeStudentName;
 
         const labels = ['A', 'B', 'C', 'D'];
         document.getElementById('questionsContainer').innerHTML = activeTest.questions.map((item, qIdx) => {
@@ -482,11 +635,14 @@
         document.getElementById('timerText').innerText = `${m}:${s}`;
     }
 
-    function submitQuiz() {
+    async function submitQuiz() {
         clearInterval(timer);
         if (!activeTest || !Array.isArray(activeTest.questions)) return;
 
         let correct = 0;
+        let wrong = 0;
+        let unattempted = 0;
+        let attempted = 0;
         const total = activeTest.questions.length;
 
         activeTest.questions.forEach((item, qIdx) => {
@@ -500,23 +656,192 @@
                 if (ansEl) ansEl.classList.add('opt-correct');
             }
 
-            if (validAns !== -1 && chosenVal === validAns) {
-                correct++;
-            } else if (chosenVal !== -1) {
-                const wrongEl = document.getElementById(`opt-${qIdx}-${chosenVal}`);
-                if (wrongEl) wrongEl.classList.add('opt-wrong');
+            if (chosenVal === -1) {
+                unattempted++;
+            } else {
+                attempted++;
+                if (validAns !== -1 && chosenVal === validAns) {
+                    correct++;
+                } else {
+                    wrong++;
+                    const wrongEl = document.getElementById(`opt-${qIdx}-${chosenVal}`);
+                    if (wrongEl) wrongEl.classList.add('opt-wrong');
+                }
             }
 
             document.querySelectorAll(`input[name="q${qIdx}"]`).forEach(inp => { inp.disabled = true; });
         });
 
+        const percent = total ? Math.round((correct / total) * 100) : 0;
+
         document.getElementById('resScore').innerText = `${correct}/${total}`;
-        document.getElementById('resPercent').innerText = total ? `${Math.round((correct / total) * 100)}%` : '0%';
+        document.getElementById('resPercent').innerText = `${percent}%`;
+        document.getElementById('resAttempted').innerText = `${attempted}/${total}`;
         document.getElementById('resCorrect').innerText = correct;
-        document.getElementById('resWrong').innerText = Math.max(0, total - correct);
+        document.getElementById('resWrong').innerText = wrong;
+        document.getElementById('resUnattempted').innerText = unattempted;
         document.getElementById('resultBox').style.display = 'block';
         document.getElementById('submitBtn').style.display = 'none';
+
+        if (!hasSubmittedCurrent) {
+            const record = {
+                id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+                studentName: activeStudentName,
+                timestamp: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
+                paper: activeTestMeta.paper,
+                testName: activeTest.name || 'Mock Test',
+                attempted,
+                total,
+                correct,
+                wrong,
+                unattempted,
+                percent
+            };
+            saveLocalRecord(record);
+            hasSubmittedCurrent = true;
+
+            if (RESULT_SYNC_URL) {
+                document.getElementById('syncStatusText').innerText = 'Result cloud par save ho raha hai...';
+                try {
+                    await fetch(RESULT_SYNC_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({ action: 'save', record })
+                    });
+                    document.getElementById('syncStatusText').innerText = 'Result local aur cloud dono jagah save ho gaya hai.';
+                } catch {
+                    document.getElementById('syncStatusText').innerText = 'Cloud sync nahi ho saka; result is device par save hai.';
+                }
+            } else {
+                document.getElementById('syncStatusText').innerText = 'Result is device par save hai.';
+            }
+        }
         window.scrollTo(0, 0);
+    }
+
+    function getLocalRecords() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            const parsed = JSON.parse(raw || '[]');
+            return Array.isArray(parsed) ? parsed : [];
+        } catch {
+            return [];
+        }
+    }
+
+    function saveLocalRecord(record) {
+        const list = getLocalRecords();
+        list.unshift(record);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function openAdminModal() {
+        document.getElementById('adminError').innerText = '';
+        const input = document.getElementById('adminPassInput');
+        input.value = '';
+        document.getElementById('adminModal').style.display = 'flex';
+        input.focus();
+    }
+
+    function closeAdminModal() {
+        document.getElementById('adminModal').style.display = 'none';
+    }
+
+    function verifyAdminCode() {
+        const entered = document.getElementById('adminPassInput').value;
+        if (entered !== FACULTY_PASSCODE) {
+            document.getElementById('adminError').innerText = 'Galat code/password! Dobara try karein.';
+            return;
+        }
+        document.getElementById('adminModal').style.display = 'none';
+        clearInterval(timer);
+        document.getElementById('menuScreen').style.display = 'none';
+        document.getElementById('quizScreen').style.display = 'none';
+        document.getElementById('adminScreen').style.display = 'block';
+        refreshAdminRecords();
+        window.scrollTo(0, 0);
+    }
+
+    function closeAdminScreen() {
+        document.getElementById('adminScreen').style.display = 'none';
+        document.getElementById('menuScreen').style.display = 'block';
+    }
+
+    async function refreshAdminRecords() {
+        const localList = getLocalRecords();
+        adminRecordsCache = [...localList];
+
+        if (!RESULT_SYNC_URL) {
+            document.getElementById('adminSyncInfo').innerText = 'Mode: Device Local Storage';
+            renderAdminTable(adminRecordsCache);
+            return;
+        }
+
+        document.getElementById('adminSyncInfo').innerText = 'Cloud records load ho rahe hain...';
+        try {
+            const res = await fetch(`${RESULT_SYNC_URL}?action=list`);
+            const data = await res.json();
+            const cloudList = Array.isArray(data?.records) ? data.records : [];
+            const seen = new Set();
+            const merged = [];
+            [...cloudList, ...localList].forEach(r => {
+                const key = r.id || `${r.studentName}|${r.timestamp}|${r.testName}|${r.correct}`;
+                if (!seen.has(key)) {
+                    seen.add(key);
+                    merged.push(r);
+                }
+            });
+            adminRecordsCache = merged;
+            document.getElementById('adminSyncInfo').innerText = 'Mode: Cloud + Local Sync Active (Sabhi devices ke records).';
+        } catch {
+            document.getElementById('adminSyncInfo').innerText = 'Cloud fetch fail hua; abhi local records dikh rahe hain.';
+        }
+        renderAdminTable(adminRecordsCache);
+    }
+
+    function renderAdminTable(list) {
+        const tbody = document.getElementById('adminTableBody');
+        if (!list.length) {
+            tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:#64748b; padding:18px;">Abhi tak koi test record save nahi hua hai.</td></tr>`;
+            return;
+        }
+        tbody.innerHTML = list.map((r, i) => `
+            <tr>
+                <td>${i + 1}</td>
+                <td><strong>${escapeHtml(r.studentName)}</strong></td>
+                <td>${escapeHtml(r.timestamp)}</td>
+                <td>${escapeHtml(r.paper)} - ${escapeHtml(r.testName)}</td>
+                <td>${Number(r.attempted) || 0} / ${Number(r.total) || 0}</td>
+                <td style="color:#15803d; font-weight:700;">${Number(r.correct) || 0}</td>
+                <td style="color:#dc2626; font-weight:600;">${Number(r.wrong) || 0}</td>
+                <td style="color:#d97706; font-weight:600;">${Number(r.unattempted) || 0}</td>
+                <td>${Number(r.percent) || 0}%</td>
+            </tr>
+        `).join('');
+    }
+
+    function exportRecordsCSV() {
+        const list = adminRecordsCache.length ? adminRecordsCache : getLocalRecords();
+        if (!list.length) return;
+        const headers = ['S.No', 'Student Name', 'Date & Time', 'Paper', 'Test Name', 'Attempted', 'Total', 'Correct', 'Wrong', 'Unattempted', 'Percentage'];
+        const rows = list.map((r, i) => [
+            i + 1, r.studentName, r.timestamp, r.paper, r.testName,
+            r.attempted, r.total, r.correct, r.wrong, r.unattempted, `${r.percent}%`
+        ].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
+        const blob = new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'o-level-student-results.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    function clearRecords() {
+        if (!confirm('Kya aap is device ke local student test records delete karna chahte hain?')) return;
+        localStorage.removeItem(STORAGE_KEY);
+        refreshAdminRecords();
     }
 
     function goBack() {
