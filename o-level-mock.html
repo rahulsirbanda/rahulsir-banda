@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NIELIT O-Level Mock Test Portal | Rahul Yadav</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
         body { background: #f1f5f9; color: #1e293b; }
 
         header { background: linear-gradient(135deg, #1e3a8a, #0f172a); color: #fff; padding: 18px 20px; text-align: center; }
@@ -196,6 +196,15 @@
 <script src="m4-ch6-imp.js"></script>
 
 <script>
+    function escapeHtml(str) {
+        return String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
     const expectedFiles = {
         M1: [
             { key: 'M1_CH1', file: 'm1-ch1.js' },
@@ -240,15 +249,8 @@
             title: "M1-R5: IT Tools & Network Basics",
             fullHeading: "🔥 Full Paper Mock Tests (100 MCQs Each)",
             chapters: [
-                window.M1_CH1,
-                window.M1_CH2,
-                window.M1_CH3,
-                window.M1_CH4,
-                window.M1_CH5,
-                window.M1_CH6,
-                window.M1_CH7,
-                window.M1_CH8,
-                window.M1_CH9
+                window.M1_CH1, window.M1_CH2, window.M1_CH3, window.M1_CH4, window.M1_CH5,
+                window.M1_CH6, window.M1_CH7, window.M1_CH8, window.M1_CH9
             ].filter(Boolean),
             fullPapers: []
         },
@@ -256,15 +258,9 @@
             title: "M2-R5: Web Designing & Publishing",
             fullHeading: "🔥 Full Paper Mock Tests (100 MCQs Each)",
             chapters: [
-                window.M2_CHAPTER_1,
-                window.M2_CHAPTER_2_P1,
-                window.M2_CHAPTER_2_P2,
-                window.M2_CHAPTER_3,
-                window.M2_CHAPTER_4,
-                window.M2_CHAPTER_5_P1,
-                window.M2_CHAPTER_5_P2,
-                window.M2_CHAPTER_6,
-                window.M2_CHAPTER_7
+                window.M2_CHAPTER_1, window.M2_CHAPTER_2_P1, window.M2_CHAPTER_2_P2,
+                window.M2_CHAPTER_3, window.M2_CHAPTER_4, window.M2_CHAPTER_5_P1,
+                window.M2_CHAPTER_5_P2, window.M2_CHAPTER_6, window.M2_CHAPTER_7
             ].filter(Boolean),
             fullPapers: []
         },
@@ -272,40 +268,22 @@
             title: "M3-R5: Programming through Python",
             fullHeading: "🔥 Full Paper Mock Tests (100 MCQs Each)",
             chapters: [
-                window.M3_CH1,
-                window.M3_CH2,
-                window.M3_CH3,
-                window.M3_CH4,
-                window.M3_CH5,
-                window.M3_CH6,
-                window.M3_CH7,
-                window.M3_CH8,
-                window.M3_CH9
+                window.M3_CH1, window.M3_CH2, window.M3_CH3, window.M3_CH4, window.M3_CH5,
+                window.M3_CH6, window.M3_CH7, window.M3_CH8, window.M3_CH9
             ].filter(Boolean),
             fullPapers: [
-                window.M3_AUG22,
-                window.M3_JAN23,
-                window.M3_RAHULSIR100
+                window.M3_AUG22, window.M3_JAN23, window.M3_RAHULSIR100
             ].filter(Boolean)
         },
         M4: {
             title: "M4-R5: Internet of Things (IoT)",
             fullHeading: "🔥 Important Points & PYQ Sets (100 MCQs Each)",
             chapters: [
-                window.M4_CH1,
-                window.M4_CH2,
-                window.M4_CH3,
-                window.M4_CH4,
-                window.M4_CH5,
-                window.M4_CH6
+                window.M4_CH1, window.M4_CH2, window.M4_CH3, window.M4_CH4, window.M4_CH5, window.M4_CH6
             ].filter(Boolean),
             fullPapers: [
-                window.M4_CH1_IMP,
-                window.M4_CH2_IMP,
-                window.M4_CH3_IMP,
-                window.M4_CH4_IMP,
-                window.M4_CH5_IMP,
-                window.M4_CH6_IMP
+                window.M4_CH1_IMP, window.M4_CH2_IMP, window.M4_CH3_IMP,
+                window.M4_CH4_IMP, window.M4_CH5_IMP, window.M4_CH6_IMP
             ].filter(Boolean)
         }
     };
@@ -330,7 +308,7 @@
             const missing = expectedFiles[paperKey].filter(item => !window[item.key]).map(item => item.file);
             if (missing.length > 0) {
                 warnBox.style.display = 'block';
-                warnBox.innerHTML = `<strong>⚠️ Ye files load nahi hui hain (Naam ya code check karein):</strong> ${missing.join(', ')}`;
+                warnBox.innerHTML = `<strong>⚠️ Ye files load nahi hui hain (Naam ya code check karein):</strong> ${escapeHtml(missing.join(', '))}`;
             } else {
                 warnBox.style.display = 'none';
             }
@@ -342,8 +320,8 @@
         chGrid.innerHTML = pData.chapters.length ? pData.chapters.map((t, idx) => `
             <div class="test-item">
                 <div>
-                    <h4>${t.name}</h4>
-                    <p class="test-meta">${t.questions.length} Questions &bull; ${t.timeMin} Minutes</p>
+                    <h4>${escapeHtml(t.name)}</h4>
+                    <p class="test-meta">${Array.isArray(t.questions) ? t.questions.length : 0} Questions &bull; ${Number(t.timeMin) || 90} Minutes</p>
                 </div>
                 <button class="btn-start" onclick="startTest('chapters', ${idx})">Start Test</button>
             </div>
@@ -353,8 +331,8 @@
         fullGrid.innerHTML = pData.fullPapers.length ? pData.fullPapers.map((t, idx) => `
             <div class="test-item">
                 <div>
-                    <h4>${t.name}</h4>
-                    <p class="test-meta">${t.questions.length} Questions &bull; ${t.timeMin} Minutes</p>
+                    <h4>${escapeHtml(t.name)}</h4>
+                    <p class="test-meta">${Array.isArray(t.questions) ? t.questions.length : 0} Questions &bull; ${Number(t.timeMin) || 90} Minutes</p>
                 </div>
                 <button class="btn-start btn-full" onclick="startTest('fullPapers', ${idx})">Start Test</button>
             </div>
@@ -363,26 +341,32 @@
 
     function startTest(type, idx) {
         activeTest = testDatabase[currentPaper][type][idx];
+        if (!activeTest || !Array.isArray(activeTest.questions)) return;
+
         document.getElementById('menuScreen').style.display = 'none';
         document.getElementById('quizScreen').style.display = 'block';
         document.getElementById('resultBox').style.display = 'none';
         document.getElementById('submitBtn').style.display = 'inline-block';
-        document.getElementById('quizTitle').innerText = activeTest.name;
+        document.getElementById('quizTitle').innerText = activeTest.name || 'Mock Test';
 
-        document.getElementById('questionsContainer').innerHTML = activeTest.questions.map((item, qIdx) => `
-            <div class="question-card">
-                <div class="q-text">${item.q}</div>
-                <div class="options">
-                    ${item.opts.map((opt, oIdx) => `
-                        <label class="opt-label" id="opt-${qIdx}-${oIdx}">
-                            <input type="radio" name="q${qIdx}" value="${oIdx}"> ${opt}
-                        </label>
-                    `).join('')}
+        document.getElementById('questionsContainer').innerHTML = activeTest.questions.map((item, qIdx) => {
+            const opts = Array.isArray(item.opts) && item.opts.length ? item.opts : ['(Option missing)'];
+            return `
+                <div class="question-card">
+                    <div class="q-text">${escapeHtml(item.q)}</div>
+                    <div class="options">
+                        ${opts.map((opt, oIdx) => `
+                            <label class="opt-label" id="opt-${qIdx}-${oIdx}">
+                                <input type="radio" name="q${qIdx}" value="${oIdx}">
+                                <span>${escapeHtml(opt)}</span>
+                            </label>
+                        `).join('')}
+                    </div>
                 </div>
-            </div>
-        `).join('');
+            `;
+        }).join('');
 
-        timeLeft = activeTest.timeMin * 60;
+        timeLeft = (Number(activeTest.timeMin) || 90) * 60;
         updateTimer();
         clearInterval(timer);
         timer = setInterval(() => {
@@ -394,31 +378,44 @@
     }
 
     function updateTimer() {
-        const m = String(Math.floor(timeLeft / 60)).padStart(2, '0');
-        const s = String(timeLeft % 60).padStart(2, '0');
+        const safeTime = Math.max(0, timeLeft);
+        const m = String(Math.floor(safeTime / 60)).padStart(2, '0');
+        const s = String(safeTime % 60).padStart(2, '0');
         document.getElementById('timerText').innerText = `${m}:${s}`;
     }
 
     function submitQuiz() {
         clearInterval(timer);
+        if (!activeTest || !Array.isArray(activeTest.questions)) return;
+
         let correct = 0;
         const total = activeTest.questions.length;
 
         activeTest.questions.forEach((item, qIdx) => {
             const selected = document.querySelector(`input[name="q${qIdx}"]:checked`);
-            const chosenVal = selected ? parseInt(selected.value) : -1;
+            const chosenVal = selected ? parseInt(selected.value, 10) : -1;
+            const optsLen = Array.isArray(item.opts) ? item.opts.length : 0;
+            const validAns = Number.isInteger(item.ans) && item.ans >= 0 && item.ans < optsLen ? item.ans : -1;
 
-            document.getElementById(`opt-${qIdx}-${item.ans}`).classList.add('opt-correct');
-            if (chosenVal === item.ans) correct++;
-            else if (chosenVal !== -1) document.getElementById(`opt-${qIdx}-${chosenVal}`).classList.add('opt-wrong');
+            if (validAns !== -1) {
+                const ansEl = document.getElementById(`opt-${qIdx}-${validAns}`);
+                if (ansEl) ansEl.classList.add('opt-correct');
+            }
 
-            document.querySelectorAll(`input[name="q${qIdx}"]`).forEach(inp => inp.disabled = true);
+            if (validAns !== -1 && chosenVal === validAns) {
+                correct++;
+            } else if (chosenVal !== -1) {
+                const wrongEl = document.getElementById(`opt-${qIdx}-${chosenVal}`);
+                if (wrongEl) wrongEl.classList.add('opt-wrong');
+            }
+
+            document.querySelectorAll(`input[name="q${qIdx}"]`).forEach(inp => { inp.disabled = true; });
         });
 
         document.getElementById('resScore').innerText = `${correct}/${total}`;
-        document.getElementById('resPercent').innerText = `${Math.round((correct / total) * 100)}%`;
+        document.getElementById('resPercent').innerText = total ? `${Math.round((correct / total) * 100)}%` : '0%';
         document.getElementById('resCorrect').innerText = correct;
-        document.getElementById('resWrong').innerText = total - correct;
+        document.getElementById('resWrong').innerText = Math.max(0, total - correct);
         document.getElementById('resultBox').style.display = 'block';
         document.getElementById('submitBtn').style.display = 'none';
         window.scrollTo(0, 0);
