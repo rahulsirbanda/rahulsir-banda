@@ -138,7 +138,7 @@ window.CHAR_GUIDE = {
         'ो': { en:'a', shift:false, f:'l-pinky' }, 'ौ': { en:'q', shift:false, f:'l-pinky' },
         'ऑ': { en:'\\', shift:true, f:'r-pinky' }, 'ॅ': { en:'w', shift:true, f:'l-ring' },
         'ं': { en:'x', shift:false, f:'l-ring' }, 'ः': { en:'-', shift:true, f:'r-pinky' },
-        '।': { en:'.', shift:true, f:'r-ring' }
+        '़': { en:']', shift:false, f:'r-pinky' }, '।': { en:'.', shift:true, f:'r-ring' }
     },
     krutidev: {
         'क': { en:'d', shift:false, f:'l-mid' }, 'स': { en:'l', shift:false, f:'r-ring' },
@@ -146,7 +146,9 @@ window.CHAR_GUIDE = {
         'ह': { en:'g', shift:false, f:'l-index' }, 'म': { en:'e', shift:false, f:'l-mid' },
         'न': { en:'u', shift:false, f:'r-index' }, 'त': { en:'r', shift:false, f:'l-index' },
         'ा': { en:'k', shift:false, f:'r-mid' }, 'े': { en:'s', shift:false, f:'l-ring' },
-        'ी': { en:'h', shift:false, f:'r-index' }, 'ि': { en:'f', shift:false, f:'l-index' }
+        'ी': { en:'h', shift:false, f:'r-index' }, 'ि': { en:'f', shift:false, f:'l-index' },
+        'ु': { en:'q', shift:false, f:'l-pinky' }, 'ू': { en:'w', shift:false, f:'l-ring' },
+        'ं': { en:'a', shift:false, f:'l-pinky' }, '।': { en:'a', shift:true, f:'l-pinky' }
     }
 };
 
@@ -156,5 +158,24 @@ window.KRUTI_MAP = {
 };
 window.MANGAL_MAP = {
     'k':'क','K':'ख','j':'र','h':'प','H':'फ','l':'त',';':'च','y':'ब','i':'ग','o':'द','u':'ह','p':'ज',
-    'c':'म','v':'न','n':'ल','m':'स',"'":'ट','b':'व','e':'ा','s':'े','w':'ै','r':'ी','f':'ि','g':'ु','t':'ू','d':'्','a':'ो','q':'ौ','x':'ं','>':'।'
+    'c':'म','v':'न','n':'ल','m':'स',"'":'ट','b':'व','e':'ा','s':'े','w':'ै','r':'ी','f':'ि','g':'ु','t':'ू',
+    'd':'्','a':'ो','q':'ौ','x':'ं','-':'ः',']':'़','\\':'ऑ','>':'।'
 };
+
+(function syncGuides() {
+    const keyFingerMap = {};
+    window.KB_ROWS.forEach(row => row.forEach(k => { keyFingerMap[k.en] = k.f; }));
+    [['krutidev', window.KRUTI_MAP], ['mangal', window.MANGAL_MAP]].forEach(([lang, map]) => {
+        window.CHAR_GUIDE[lang] = window.CHAR_GUIDE[lang] || {};
+        Object.entries(map).forEach(([rawKey, ch]) => {
+            if (!window.CHAR_GUIDE[lang][ch]) {
+                const en = rawKey.toLowerCase();
+                window.CHAR_GUIDE[lang][ch] = {
+                    en,
+                    shift: rawKey !== en,
+                    f: keyFingerMap[en] || 'r-index'
+                };
+            }
+        });
+    });
+})();
