@@ -15,27 +15,46 @@ window.TYPING_CHAPTERS = {
         ],
         advance: [
             { title: "Advance Passage 1", text: "भारत सरकार की डिजिटल इंडिया पहल ने शिक्षा और रोजगार के क्षेत्र में नई दिशा दी है।" },
-            { title: "Advance Passage 2", text: "उत्तर प्रदेश लोक सेवा आयोग तथा उच्च न्यायालय की परीक्षाओं में शुद्धता सबसे महत्वपूर्ण है।" }
+            { title: "Advance Passage 2", text: "उत्तर प्रदेश लोक सेवा आयोग तथा उच्च न्यायालय की परीक्षाओं में शुद्धता सबसे महत्वपूर्ण है।" },
+            { title: "Advance Passage 3", text: "प्रशासनिक सेवाओं में तेज और त्रुटिरहित मंगल टाइपिंग अभ्यर्थी की सफलता को सुनिश्चित करती है।" }
         ]
     },
     krutidev: {
         beginner: [
-            { title: "सीखने हेतु पाठ 1", text: "कस कस कस कस कर कर कर कर यस यस यस यस हस हस हस हस कह कह कह कह हक हक हक हक यह यह यह यह कार कार कार कार" },
+            { title: "सीखने हेतु पाठ 1", text: "कस कस कस कस कर कर कर कर यस यस यस यस हस हस हस हस कह कह कह कह हक हक हक हक यह यह यह यह कार कार कार कार कास कास कास कास यार यार यार यार" },
             { title: "सीखने हेतु पाठ 2", text: "कि कि कि कि रि रि रि रि यि यि यि यि हि हि हि हि सिर सिर सिर सिर किस किस किस किस हरि हरि हरि हरि" },
-            { title: "पाठ 1,2 तथा 3 का अभ्यास", text: "रवि और हरि का घर पास है। यह किताब किसकी है। राम का मन बहुत शांत है। सीता ने कहा कि कल हम वन चलेंगे।" }
+            { title: "सीखने हेतु पाठ 3", text: "मन मन मन मन तन तन तन तन जन जन जन जन धन धन धन धन वन वन वन वन नमन नमन नमन नमन" },
+            { title: "पाठ 1,2 तथा 3 का अभ्यास", text: "रवि और हरि का घर पास है। यह किताब किसकी है। राम का मन बहुत शांत है। सीता ने कहा कि कल हम वन चलेंगे।" },
+            { title: "सीखने हेतु पाठ 4", text: "तुम तुम तुम तुम सुन सुन सुन सुन बुन बुन बुन बुन धुन धुन धुन धुन कुल कुल कुल कुल पुल पुल पुल पुल" },
+            { title: "सीखने हेतु पाठ 5", text: "मेला मेला मेला केला केला केला रेल रेल रेल खेल खेल खेल देश देश देश भेष भेष भेष" },
+            { title: "सीखने हेतु पाठ 6", text: "मोर मोर मोर शोर शोर शोर चोर चोर चोर डोर डोर डोर कोयल कोयल कोयल मोहन मोहन मोहन" },
+            { title: "पाठ 4,5 तथा 6 का अभ्यास", text: "मोहन ने मेले से केले और खिलौने खरीदे। कोयल की मीठी बोली सुनकर मन खुश हो गया।" },
+            { title: "सीखने हेतु पाठ 7", text: "कंप्यूटर कंप्यूटर विज्ञान विज्ञान अभ्यास अभ्यास परीक्षा परीक्षा कार्यालय कार्यालय" },
+            { title: "सीखने हेतु पाठ 8", text: "क्या क्या श्रम श्रम भक्त भक्त ज्ञान ज्ञान क्षमा क्षमा थकान थकान" },
+            { title: "सभी पाठों का अभ्यास", text: "वर्तमान समय में सरकारी कार्यालयों और प्रतियोगी परीक्षाओं में हिंदी टाइपिंग का विशेष महत्व है।" }
         ],
         advance: [
-            { title: "Advance KrutiDev 1", text: "fu;fer vH;kl ls fgUnh VkbZfiax dh xfr vkSj 'kq)&rk nksuksa esa lq/kkj gksrk gSA" }
+            { title: "Advance KrutiDev 1", text: "fu;fer vH;kl ls fgUnh VkbZfiax dh xfr vkSj 'kq)&rk nksuksa esa lq/kkj gksrk gSA" },
+            { title: "Advance KrutiDev 2", text: "Hkkjr ljdkj dh fMftVy bafM;k igy us f'k{kk vkSj jkstxkj ds {ks=k esa ubZ fn'kk nh gSA" },
+            { title: "Advance KrutiDev 3", text: "mRrj izns'k yksd lsok vk;ksx rFkk mPp U;k;ky; dh ijh{kkvksa esa 'kq)&rk lcls egRoiw.kZ gSA" }
         ]
     },
     english: {
         beginner: [
             { title: "Learning Chapter 1", text: "as as as dad dad dal dal ass ass dad lala kala dada daka sas fall hall add fada sad salf kas kad" },
             { title: "Learning Chapter 2", text: "qwer uiop were our true trip power quit write outer type pier root wire" },
+            { title: "Exercise of Chapter 1 & 2", text: "sad lad ask all fall salad flask add glass hall shall qwer uiop" },
+            { title: "Learning Chapter 3", text: "zxcv bnm, van man can ban name main zoom come back move calm zone" },
+            { title: "Learning Chapter 4", text: "Ram Shyam Mohan Sita Gita Delhi Lucknow Agra Kanpur India Bharat" },
+            { title: "Exercise of Chapter 3 & 4", text: "The quick brown fox jumps over the lazy dog near the river bank." },
+            { title: "Learning Chapter 5", text: "typing speed accuracy rhythm posture finger placement home row keys" },
+            { title: "Learning Chapter 6", text: "practice makes a man perfect in every technical and competitive exam" },
+            { title: "Exercise of Chapter 5 & 6", text: "Consistent daily typing practice builds strong muscle memory and confidence." },
             { title: "EXERCISE OF ALL", text: "Digital India empowers students with modern computer literacy and fast typing skills." }
         ],
         advance: [
-            { title: "Advance Paragraph 1", text: "Operating systems manage hardware resources, memory allocation, process scheduling, and file security." }
+            { title: "Advance Paragraph 1", text: "Operating systems manage hardware resources, memory allocation, process scheduling, and file security." },
+            { title: "Advance Paragraph 2", text: "Internet of Things connects sensors, actuators, microcontrollers, and cloud dashboards in real time." }
         ]
     }
 };
@@ -181,20 +200,70 @@ window.CHAR_GUIDE = {
         '?': { en:'/', shift:true,  f:'r-pinky' }
     },
     krutidev: {
-        'क': { en:'d', shift:false, f:'l-mid' }, 'स': { en:'l', shift:false, f:'r-ring' },
-        'र': { en:'j', shift:false, f:'r-index' }, 'य': { en:';', shift:false, f:'r-pinky' },
-        'ह': { en:'g', shift:false, f:'l-index' }, 'म': { en:'e', shift:false, f:'l-mid' },
-        'न': { en:'u', shift:false, f:'r-index' }, 'त': { en:'r', shift:false, f:'l-index' },
-        'ा': { en:'k', shift:false, f:'r-mid' }, 'े': { en:'s', shift:false, f:'l-ring' },
-        'ी': { en:'h', shift:false, f:'r-index' }, 'ि': { en:'f', shift:false, f:'l-index' },
-        'ु': { en:'q', shift:false, f:'l-pinky' }, 'ू': { en:'w', shift:false, f:'l-ring' },
-        'ं': { en:'a', shift:false, f:'l-pinky' }, '।': { en:'a', shift:true,  f:'l-pinky' }
+        'अ': { en:'v', shift:false, f:'l-index' },
+        'आ': { en:'v', shift:true,  f:'l-index' },
+        'इ': { en:'b', shift:false, f:'l-index' },
+        'ई': { en:'b', shift:true,  f:'l-index' },
+        'उ': { en:'m', shift:false, f:'r-index' },
+        'ऊ': { en:'m', shift:true,  f:'r-index' },
+        'ए': { en:',', shift:false, f:'r-mid' },
+        'ऐ': { en:',', shift:true,  f:'r-mid' },
+        'ओ': { en:'v', shift:true,  f:'l-index' },
+        'औ': { en:'v', shift:true,  f:'l-index' },
+        'क': { en:'d', shift:false, f:'l-mid' },
+        'ख': { en:'[', shift:false, f:'r-pinky' },
+        'ग': { en:'x', shift:false, f:'l-ring' },
+        'घ': { en:'/', shift:true,  f:'r-pinky' },
+        'च': { en:'p', shift:false, f:'r-pinky' },
+        'छ': { en:'n', shift:true,  f:'r-index' },
+        'ज': { en:'t', shift:false, f:'l-index' },
+        'झ': { en:'.', shift:true,  f:'r-ring' },
+        'ट': { en:'v', shift:true,  f:'l-index' },
+        'ठ': { en:'b', shift:true,  f:'l-index' },
+        'ड': { en:'m', shift:true,  f:'r-index' },
+        'ढ': { en:',', shift:true,  f:'r-mid' },
+        'ण': { en:'.', shift:false, f:'r-ring' },
+        'त': { en:'r', shift:false, f:'l-index' },
+        'थ': { en:'f', shift:true,  f:'l-index' },
+        'द': { en:'n', shift:false, f:'r-index' },
+        'ध': { en:'/', shift:false, f:'r-pinky' },
+        'न': { en:'u', shift:false, f:'r-index' },
+        'प': { en:'i', shift:false, f:'r-mid' },
+        'फ': { en:'q', shift:true,  f:'l-pinky' },
+        'ब': { en:'c', shift:false, f:'l-mid' },
+        'भ': { en:'h', shift:true,  f:'r-index' },
+        'म': { en:'e', shift:false, f:'l-mid' },
+        'य': { en:';', shift:false, f:'r-pinky' },
+        'र': { en:'j', shift:false, f:'r-index' },
+        'ल': { en:'y', shift:false, f:'r-index' },
+        'व': { en:'o', shift:false, f:'r-ring' },
+        'श': { en:"'", shift:false, f:'r-pinky' },
+        'ष': { en:'"', shift:true,  f:'r-pinky' },
+        'स': { en:'l', shift:false, f:'r-ring' },
+        'ह': { en:'g', shift:false, f:'l-index' },
+        'ा': { en:'k', shift:false, f:'r-mid' },
+        'े': { en:'s', shift:false, f:'l-ring' },
+        'ै': { en:'s', shift:true,  f:'l-ring' },
+        'ी': { en:'h', shift:false, f:'r-index' },
+        'ि': { en:'f', shift:false, f:'l-index' },
+        'ु': { en:'q', shift:false, f:'l-pinky' },
+        'ू': { en:'w', shift:false, f:'l-ring' },
+        '्': { en:'`', shift:false, f:'l-pinky' },
+        'ं': { en:'a', shift:false, f:'l-pinky' },
+        'ँ': { en:'a', shift:true,  f:'l-pinky' },
+        'ः': { en:'-', shift:true,  f:'r-pinky' },
+        '़': { en:'=', shift:false, f:'r-pinky' },
+        '।': { en:'A', shift:true,  f:'l-pinky' },
+        '?': { en:'\\', shift:true, f:'r-pinky' }
     }
 };
 
 window.KRUTI_MAP = {
-    'd':'क','k':'ा','j':'र',';':'य','l':'स','g':'ह','h':'ी','f':'ि','s':'े','a':'ं','A':'।',
-    'q':'ु','w':'ू','e':'म','r':'त','t':'ज','y':'ल','u':'न','i':'प','o':'व','p':'च','x':'ग','c':'ब','n':'द'
+    'v':'अ','V':'ट','b':'इ','B':'ठ','m':'उ','M':'ड',',':'ए','<':'ढ','.':'ण','>':'झ',
+    'd':'क','[':'ख','x':'ग','/':'ध','?':'घ','p':'च','N':'छ','t':'ज','r':'त','F':'थ',
+    'n':'द','u':'न','i':'प','Q':'फ','c':'ब','H':'भ','e':'म',';':'य','j':'र','y':'ल',
+    'o':'व',"'":'श','"':'ष','l':'स','g':'ह','k':'ा','s':'े','S':'ै','h':'ी','f':'ि',
+    'q':'ु','w':'ू','`':'्','a':'ं','A':'।','\\':'?'
 };
 
 window.MANGAL_MAP = {
