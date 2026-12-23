@@ -28,7 +28,6 @@
 </div>
 
 <div class="page-grid">
-    <!-- Left Chapter Sidebar (Matches Screenshots) -->
     <aside class="sidebar">
         <div class="mode-row">
             <button class="mode-btn active" id="tab-beginner" onclick="setMode('beginner')">BEGINNER</button>
@@ -37,7 +36,6 @@
         <div class="chap-list" id="chapterList"></div>
     </aside>
 
-    <!-- Main Typing Workspace -->
     <main class="main-card">
         <h1 class="heading" id="lessonHeading">हिन्दी मंगल/यूनिकोड टाइपिंग सीखने हेतु अध्याय</h1>
 
@@ -57,19 +55,44 @@
                 <div class="kb-stage" id="kbStage">
                     <div class="kb-chassis"><div class="kb-rows" id="visualKeyboard"></div></div>
 
-                    <div class="hands-layer">
-                        <img src="hands-overlay.png" alt="Hands Guide" class="hands-img" id="handsImg" onerror="this.style.display='none';">
-                    </div>
-
-                    <svg class="beam-overlay" id="beamSvg" viewBox="0 0 820 420">
+                    <!-- Pure Light-Beam SVG Hands (No PNG Image) -->
+                    <svg class="light-hands-svg" id="lightHandsSvg" viewBox="0 0 820 420">
                         <defs>
-                            <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+                            <filter id="beamGlow" x="-40%" y="-40%" width="180%" height="180%">
                                 <feGaussianBlur stdDeviation="7" />
                             </filter>
+                            <linearGradient id="cyanHandGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                                <stop offset="0%" stop-color="rgba(14,165,233,0.12)" />
+                                <stop offset="100%" stop-color="rgba(34,211,238,0.68)" />
+                            </linearGradient>
+                            <linearGradient id="amberHandGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+                                <stop offset="0%" stop-color="rgba(217,119,6,0.12)" />
+                                <stop offset="100%" stop-color="rgba(245,158,11,0.72)" />
+                            </linearGradient>
                         </defs>
-                        <path id="fingerBeamGlow" class="beam-line" filter="url(#softGlow)" />
-                        <path id="fingerBeamCore" class="beam-line" />
-                        <circle id="fingerTipDot" r="7" opacity="0" />
+
+                        <!-- Ghost Light Hand Outlines -->
+                        <g class="ghost-hands" fill="none" stroke="rgba(148,163,184,0.35)" stroke-width="2" stroke-linecap="round">
+                            <path d="M 160,412 L 170,318 L 164,268 Q 172,256 182,268 L 188,318" />
+                            <path d="M 192,318 L 204,242 Q 214,230 224,242 L 228,318" />
+                            <path d="M 232,318 L 248,236 Q 258,224 268,236 L 268,320" />
+                            <path d="M 272,320 L 292,252 Q 302,242 312,254 L 304,328" />
+                            <path d="M 308,342 Q 348,322 368,336 L 324,376" />
+
+                            <path d="M 660,412 L 650,318 L 656,268 Q 648,256 638,268 L 632,318" />
+                            <path d="M 628,318 L 616,242 Q 606,230 596,242 L 592,318" />
+                            <path d="M 588,318 L 572,236 Q 562,224 552,236 L 552,320" />
+                            <path d="M 548,320 L 528,252 Q 518,242 508,254 L 516,328" />
+                            <path d="M 512,342 Q 472,322 452,336 L 496,376" />
+                        </g>
+
+                        <!-- Active Light Finger Rays -->
+                        <path id="fingerBeamGlow" stroke="url(#cyanHandGrad)" stroke-width="26" stroke-linecap="round" fill="none" filter="url(#beamGlow)" opacity="0" />
+                        <path id="fingerBeamCore" stroke="#22d3ee" stroke-width="6" stroke-linecap="round" fill="none" opacity="0" />
+                        <circle id="fingerTipDot" r="7" fill="#67e8f9" opacity="0" />
+
+                        <path id="shiftBeamGlow" stroke="url(#amberHandGrad)" stroke-width="22" stroke-linecap="round" fill="none" filter="url(#beamGlow)" opacity="0" />
+                        <path id="shiftBeamCore" stroke="#f59e0b" stroke-width="5" stroke-linecap="round" fill="none" opacity="0" />
                     </svg>
                 </div>
             </div>
