@@ -15,7 +15,11 @@ function fitKeyboardToScreen() {
     viewport.style.height = `${Math.round(stage.offsetHeight * scale)}px`;
 }
 
-function focusTyping() { if (!isFinished) hiddenInput.focus(); }
+function focusTyping() {
+    const modal = document.getElementById('customPasteModal');
+    if (modal && modal.style.display === 'flex') return;
+    if (!isFinished) hiddenInput.focus();
+}
 
 function toggleKeyMapping(forceState) {
     keyMappingEnabled = typeof forceState === 'boolean' ? forceState : !keyMappingEnabled;
@@ -27,18 +31,37 @@ function toggleKeyMapping(forceState) {
     }
     const chk = document.getElementById('customMappingToggle');
     if (chk) chk.checked = keyMappingEnabled;
+    highlightNextKey();
 }
 
 function openCustomModal() {
     document.getElementById('customLangSelect').value = currentLang;
     document.getElementById('customMappingToggle').checked = keyMappingEnabled;
-    document.getElementById('customPasteModal').style.display = 'flex';
-    setTimeout(() => document.getElementById('customTextArea').focus(), 40);
+    const modal = document.getElementById('customPasteModal');
+    modal.style.display = 'flex';
+    const area = document.getElementById('customTextArea');
+    area.style.fontFamily = currentLang === 'krutidev'
+        ? "'Kruti Dev 010', 'KrutiDev010', sans-serif"
+        : "'Noto Sans Devanagari', 'Mangal', 'Segoe UI', sans-serif";
+    setTimeout(() => area.focus(), 40);
 }
 
 function closeCustomModal() {
     document.getElementById('customPasteModal').style.display = 'none';
     focusTyping();
+}
+
+async function pasteFromClipboard() {
+    try {
+        const clip = await navigator.clipboard.readText();
+        if (clip) {
+            const area = document.getElementById('customTextArea');
+            area.value = clip.trim();
+            area.focus();
+        }
+    } catch (_) {
+        document.getElementById('customTextArea').focus();
+    }
 }
 
 function applyCustomPassage() {
@@ -95,11 +118,11 @@ function setMode(mode) {
 
 function renderChapters() {
     const list = document.getElementById('chapterList');
-    const items = window.TYPING_CHAPTERS[currentLang][currentMode] || [];
+    const items = TYPING_CHAPTERS[currentLang][currentMode] || [];
     list.innerHTML = '';
     items.forEach((ch, idx) => {
         const btn = document.createElement('button');
-        btn.className = `chap-btn ${idx === currentChapter ? 'active' : ''}`;
+        btn.className = `chap-btn ${!customPassageActive && idx === currentChapter ? 'active' : ''}`;
         btn.innerText = ch.title;
         btn.onclick = (e) => {
             e.stopPropagation();
@@ -115,7 +138,7 @@ function renderChapters() {
 function renderKeyboard() {
     const kb = document.getElementById('visualKeyboard');
     kb.innerHTML = '';
-    window.KB_ROWS.forEach(row => {
+    KB_ROWS.forEach(row => {
         const rDiv = document.createElement('div'); rDiv.className = 'kb-row';
         row.forEach(k => {
             const kDiv = document.createElement('div');
@@ -141,7 +164,7 @@ function resetLesson() {
     totalTime = parseInt(document.getElementById('timeSelect').value, 10);
     timeLeft = totalTime; updateTimerUI();
     document.getElementById('resultBox').style.display = 'none';
-    const items = window.TYPING_CHAPTERS[currentLang][currentMode] || [];
+    const items = TYPING_CHAPTERS[currentLang][currentMode] || [];
     const sourceText = customPassageActive ? customPassageText : (items[currentChapter]?.text || '');
     targetChars = Array.from(sourceText.trim());
     renderText(); hiddenInput.value = '';
@@ -220,7 +243,7 @@ hiddenInput.addEventListener('keydown', function(e) {
         if (currentLang === 'english' || !keyMappingEnabled) {
             tryCharInput(e.key, e.key.toLowerCase());
         } else {
-            const map = currentLang === 'krutidev' ? window.KRUTI_MAP : window.MANGAL_MAP;
+            const map = currentLang === 'krutidev' ? KRUTI_MAP : MANGAL_MAP;
             const mapped = map[e.key];
             if (mapped) tryCharInput(mapped, e.key.toLowerCase());
             else flashWrong(e.key.toLowerCase());
@@ -233,7 +256,7 @@ function setBeam(fingerKey, keyEl) {
     const core = document.getElementById('fingerBeamCore');
     const dot = document.getElementById('fingerTipDot');
     const stage = document.getElementById('kbStage');
-    const base = window.FINGER_ORIGINS[fingerKey];
+    const base = FINGER_ORIGINS[fingerKey];
     if (!keyEl || !base) { glow.style.opacity = '0'; core.style.opacity = '0'; dot.style.opacity = '0'; return; }
 
     const stRect = stage.getBoundingClientRect();
@@ -252,7 +275,7 @@ function setShiftBeam(fingerKey, keyEl) {
     const glow = document.getElementById('shiftBeamGlow');
     const core = document.getElementById('shiftBeamCore');
     const stage = document.getElementById('kbStage');
-    const base = window.FINGER_ORIGINS[fingerKey];
+    const base = FINGER_ORIGINS[fingerKey];
     if (!keyEl || !base) { glow.style.opacity = '0'; core.style.opacity = '0'; return; }
 
     const stRect = stage.getBoundingClientRect();
@@ -283,9 +306,9 @@ function highlightNextKey() {
         return;
     }
 
-    const info = currentLang === 'english'
+    const info = (currentLang === 'english' || !keyMappingEnabled)
         ? { en: nextChar.toLowerCase(), shift: nextChar !== nextChar.toLowerCase(), f: 'l-index' }
-        : (window.CHAR_GUIDE[currentLang]?.[nextChar] || null);
+        : (CHAR_GUIDE[currentLang]?.[nextChar] || null);
 
     document.getElementById('nextBadge').innerText = nextChar;
     if (!info) { document.getElementById('fingerBadge').innerText = 'Combo'; return; }
