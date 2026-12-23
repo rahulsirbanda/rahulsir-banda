@@ -32,8 +32,46 @@
     };
 
     const CHAR_TO_ALT = Object.fromEntries(
-        Object.entries(ALT_NUMPAD_MAP).map(([code, ch]) => [ch, `Alt+${code}`])
+        Object.entries(ALT_NUMPAD_MAP).map(([code, ch]) => [ch, `Alt + ${code}`])
     );
+
+    // Special / hidden codes (jo standard keyboard par seedha nahi dikhte)
+    const SPECIAL_CODE_BOOK = {
+        krutidev: {
+            '—': 'Alt + 0151',
+            '–': 'Alt + 0150',
+            '“': 'Alt + 0147',
+            '”': 'Alt + 0148',
+            '‘': 'Alt + 0145',
+            '’': 'Alt + 0146',
+            '•': 'Alt + 0149',
+            '©': 'Alt + 0169',
+            '®': 'Alt + 0174',
+            '†': 'Alt + 0134',
+            '‡': 'Alt + 0135',
+            '™': 'Alt + 0153',
+            '÷': 'Alt + 0247',
+            '×': 'Alt + 0215',
+            '±': 'Alt + 0177',
+            '½': 'Alt + 0189',
+            '¼': 'Alt + 0188',
+            '¾': 'Alt + 0190'
+        },
+        mangal: {
+            '।': '0964 + Alt+X',
+            '॥': '0965 + Alt+X',
+            '॰': '0970 + Alt+X',
+            '₹': '20B9 + Alt+X',
+            '्': '094D + Alt+X',
+            '़': '093C + Alt+X',
+            '—': '2014 + Alt+X',
+            '–': '2013 + Alt+X',
+            '“': '201C + Alt+X',
+            '”': '201D + Alt+X',
+            '‘': '2018 + Alt+X',
+            '’': '2019 + Alt+X'
+        }
+    };
 
     const NUMPAD_CODE_TO_DIGIT = {
         Numpad0: '0', Numpad1: '1', Numpad2: '2', Numpad3: '3', Numpad4: '4',
@@ -158,41 +196,36 @@
 
         const seen = new Set();
         const items = [];
+        const langBook = SPECIAL_CODE_BOOK[currentLang] || {};
 
         for (const ch of targetChars) {
             if (!ch || ch === ' ' || ch === '\n' || seen.has(ch)) continue;
             seen.add(ch);
 
-            if (CHAR_TO_ALT[ch]) {
-                items.push({ ch, code: CHAR_TO_ALT[ch], isAlt: true });
-                continue;
-            }
-            if (window.ALT_CODE_HINTS?.[ch]) {
-                items.push({ ch, code: window.ALT_CODE_HINTS[ch], isAlt: true });
+            const altCode = CHAR_TO_ALT[ch] || window.ALT_CODE_HINTS?.[ch] || langBook[ch];
+            if (altCode) {
+                items.push({ ch, code: altCode });
                 continue;
             }
 
-            if (currentLang === 'english') continue;
-
-            const info = window.CHAR_GUIDE?.[currentLang]?.[ch];
-            if (info) {
-                const keyLabel = `${info.shift ? 'Shift + ' : ''}${String(info.en).toUpperCase()}`;
-                items.push({ ch, code: keyLabel, isAlt: false });
-            } else {
-                items.push({ ch, code: 'Combo', isAlt: true });
+            if (currentLang !== 'english' && !window.CHAR_GUIDE?.[currentLang]?.[ch]) {
+                const hex = ch.codePointAt(0)?.toString(16).toUpperCase().padStart(4, '0');
+                items.push({ ch, code: `U+${hex} / Combo` });
             }
         }
 
         if (!items.length) {
-            box.innerHTML = '';
+            box.innerHTML = customPassageActive
+                ? '<span class="codes-title">Special / Alt Codes:</span><span class="code-pill">Is text mein koi hidden Alt-code nahi hai (sab direct keys hain)</span>'
+                : '';
             return;
         }
 
-        const label = customPassageActive ? 'Custom Text Codes:' : 'Is Chapter Ke Codes:';
+        const label = customPassageActive ? 'Custom Text Alt / Special Codes:' : 'Chapter Alt / Special Codes:';
         box.innerHTML =
             `<span class="codes-title">${escapeHtml(label)}</span>` +
             items.map((it) =>
-                `<span class="code-pill ${it.isAlt ? 'alt-pill' : ''}">` +
+                `<span class="code-pill alt-pill">` +
                 `<span class="cp-ch">${escapeHtml(it.ch)}</span> = ${escapeHtml(it.code)}</span>`
             ).join('');
     }
@@ -276,7 +309,8 @@
 
         if (nextBadge) nextBadge.textContent = nextChar;
         if (!info) {
-            const codeHint = CHAR_TO_ALT[nextChar] || window.ALT_CODE_HINTS?.[nextChar];
+            const langBook = SPECIAL_CODE_BOOK[currentLang] || {};
+            const codeHint = CHAR_TO_ALT[nextChar] || window.ALT_CODE_HINTS?.[nextChar] || langBook[nextChar];
             if (fingerBadge) fingerBadge.textContent = codeHint ? `Code: ${codeHint}` : 'Combo';
             return;
         }
