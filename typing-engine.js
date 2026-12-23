@@ -18,29 +18,41 @@ function focusTyping() { if (!isFinished) hiddenInput.focus(); }
 
 function setLanguage(lang) {
     currentLang = lang; currentChapter = 0;
-    document.querySelectorAll('.top-bar .controls-group button[id^="btn-"]').forEach(b => b.classList.remove('active'));
-    document.getElementById(`btn-${lang}`).classList.add('active');
+    ['mangal', 'krutidev', 'english'].forEach(l => {
+        document.getElementById(`btn-${l}`)?.classList.toggle('active', l === lang);
+    });
     textDisplay.classList.remove('krutidev', 'mangal');
     if (lang === 'krutidev') textDisplay.classList.add('krutidev');
     if (lang === 'mangal') textDisplay.classList.add('mangal');
+
     const titles = {
-        krutidev: 'हिन्दी कृति देव टाइपिंग सीखने हेतु अध्याय',
         mangal: 'हिन्दी मंगल/यूनिकोड टाइपिंग सीखने हेतु अध्याय',
-        english: 'English Typing Practice Lessons'
+        krutidev: 'हिन्दी कृति देव टाइपिंग सीखने हेतु अध्याय',
+        english: 'Learn English Typing Test Online'
     };
     document.getElementById('lessonHeading').innerText = titles[lang];
-    document.getElementById('chapterSelect').innerHTML = window.TYPING_CHAPTERS[lang].map((c, i) => `<option value="${i}">${c.title}</option>`).join('');
-    renderKeyboard(); resetLesson(); fitKeyboardToScreen();
+    renderChapters(); renderKeyboard(); resetLesson(); fitKeyboardToScreen();
 }
 
-function selectChapter(idx) { currentChapter = parseInt(idx, 10) || 0; resetLesson(); }
-
 function setMode(mode) {
-    currentMode = mode;
+    currentMode = mode; currentChapter = 0;
     document.getElementById('tab-beginner').classList.toggle('active', mode === 'beginner');
     document.getElementById('tab-advance').classList.toggle('active', mode === 'advance');
     document.getElementById('kbViewport').style.display = mode === 'advance' ? 'none' : 'flex';
-    resetLesson();
+    renderChapters(); resetLesson(); fitKeyboardToScreen();
+}
+
+function renderChapters() {
+    const list = document.getElementById('chapterList');
+    const items = window.TYPING_CHAPTERS[currentLang][currentMode] || [];
+    list.innerHTML = '';
+    items.forEach((ch, idx) => {
+        const btn = document.createElement('button');
+        btn.className = `chap-btn ${idx === currentChapter ? 'active' : ''}`;
+        btn.innerText = ch.title;
+        btn.onclick = (e) => { e.stopPropagation(); currentChapter = idx; renderChapters(); resetLesson(); };
+        list.appendChild(btn);
+    });
 }
 
 function renderKeyboard() {
@@ -72,8 +84,10 @@ function resetLesson() {
     totalTime = parseInt(document.getElementById('timeSelect').value, 10);
     timeLeft = totalTime; updateTimerUI();
     document.getElementById('resultBox').style.display = 'none';
-    targetChars = Array.from(window.TYPING_CHAPTERS[currentLang][currentChapter].text.trim());
-    renderText(); updateStatsUI(); highlightNextKey(); focusTyping();
+    const items = window.TYPING_CHAPTERS[currentLang][currentMode] || [];
+    targetChars = Array.from((items[currentChapter]?.text || '').trim());
+    renderText(); hiddenInput.value = '';
+    updateStatsUI(); highlightNextKey(); focusTyping();
 }
 
 function renderText() {
@@ -170,17 +184,16 @@ function setBeam(fingerKey, keyEl, isSpace) {
     const ty = (kRect.top + kRect.height * 0.55 - stRect.top) / scale;
     const d = `M ${base.x},${base.y} Q ${(base.x + tx) / 2},${(base.y + ty) / 2 + 12} ${tx},${ty}`;
 
-    const glowColor = isSpace ? 'rgba(56,189,248,0.45)' : 'rgba(34,211,238,0.58)';
-    const coreColor = isSpace ? 'rgba(125,211,252,0.75)' : 'rgba(103,232,249,0.9)';
+    const glowColor = isSpace ? 'rgba(56,189,248,0.42)' : 'rgba(34,211,238,0.55)';
+    const coreColor = isSpace ? 'rgba(125,211,252,0.72)' : 'rgba(103,232,249,0.88)';
 
     glow.setAttribute('d', d); glow.setAttribute('stroke', glowColor); glow.setAttribute('stroke-width', '22'); glow.style.opacity = '1';
     core.setAttribute('d', d); core.setAttribute('stroke', coreColor); core.setAttribute('stroke-width', '6'); core.style.opacity = '1';
-    dot.setAttribute('cx', tx); dot.setAttribute('cy', ty); dot.setAttribute('fill', coreColor); dot.style.opacity = '0.9';
+    dot.setAttribute('cx', tx); dot.setAttribute('cy', ty); dot.setAttribute('fill', coreColor); dot.style.opacity = '0.88';
 }
 
 function highlightNextKey() {
     document.querySelectorAll('.key').forEach(k => k.classList.remove('key-active', 'key-shift-active'));
-    document.getElementById('shiftBeamGlow').style.opacity = '0';
     const nextChar = targetChars[cursorIndex];
     if (!nextChar) { document.getElementById('nextBadge').innerText = 'Done'; return; }
 
