@@ -1,6 +1,7 @@
 let currentLang = 'mangal', currentMode = 'beginner', currentChapter = 0;
 let timer = null, timeLeft = 300, totalTime = 300, isRunning = false, isFinished = false;
 let targetChars = [], cursorIndex = 0, correctCount = 0, errorCount = 0;
+let keyMappingEnabled = true, customPassageActive = false, customPassageText = '';
 
 const textDisplay = document.getElementById('textDisplay');
 const hiddenInput = document.getElementById('hiddenInput');
@@ -16,7 +17,56 @@ function fitKeyboardToScreen() {
 
 function focusTyping() { if (!isFinished) hiddenInput.focus(); }
 
+function toggleKeyMapping(forceState) {
+    keyMappingEnabled = typeof forceState === 'boolean' ? forceState : !keyMappingEnabled;
+    const btn = document.getElementById('btn-mapping');
+    if (btn) {
+        btn.classList.toggle('active', keyMappingEnabled);
+        btn.classList.toggle('map-off', !keyMappingEnabled);
+        btn.innerText = keyMappingEnabled ? 'Mapping: ON' : 'Mapping: OFF';
+    }
+    const chk = document.getElementById('customMappingToggle');
+    if (chk) chk.checked = keyMappingEnabled;
+}
+
+function openCustomModal() {
+    document.getElementById('customLangSelect').value = currentLang;
+    document.getElementById('customMappingToggle').checked = keyMappingEnabled;
+    document.getElementById('customPasteModal').style.display = 'flex';
+    setTimeout(() => document.getElementById('customTextArea').focus(), 40);
+}
+
+function closeCustomModal() {
+    document.getElementById('customPasteModal').style.display = 'none';
+    focusTyping();
+}
+
+function applyCustomPassage() {
+    const raw = document.getElementById('customTextArea').value.trim();
+    if (!raw) return;
+    const chosenLang = document.getElementById('customLangSelect').value;
+    const mapOn = document.getElementById('customMappingToggle').checked;
+
+    customPassageActive = true;
+    customPassageText = raw;
+    currentLang = chosenLang;
+
+    ['mangal', 'krutidev', 'english'].forEach(l => {
+        document.getElementById(`btn-${l}`)?.classList.toggle('active', l === chosenLang);
+    });
+    textDisplay.classList.remove('krutidev', 'mangal');
+    if (chosenLang === 'krutidev') textDisplay.classList.add('krutidev');
+    if (chosenLang === 'mangal') textDisplay.classList.add('mangal');
+
+    document.getElementById('lessonHeading').innerText = 'Custom Paste Typing Practice';
+    toggleKeyMapping(mapOn);
+    renderKeyboard();
+    closeCustomModal();
+    resetLesson();
+}
+
 function setLanguage(lang) {
+    customPassageActive = false;
     currentLang = lang; currentChapter = 0;
     ['mangal', 'krutidev', 'english'].forEach(l => {
         document.getElementById(`btn-${l}`)?.classList.toggle('active', l === lang);
@@ -35,6 +85,7 @@ function setLanguage(lang) {
 }
 
 function setMode(mode) {
+    customPassageActive = false;
     currentMode = mode; currentChapter = 0;
     document.getElementById('tab-beginner').classList.toggle('active', mode === 'beginner');
     document.getElementById('tab-advance').classList.toggle('active', mode === 'advance');
@@ -50,7 +101,13 @@ function renderChapters() {
         const btn = document.createElement('button');
         btn.className = `chap-btn ${idx === currentChapter ? 'active' : ''}`;
         btn.innerText = ch.title;
-        btn.onclick = (e) => { e.stopPropagation(); currentChapter = idx; renderChapters(); resetLesson(); };
+        btn.onclick = (e) => {
+            e.stopPropagation();
+            customPassageActive = false;
+            currentChapter = idx;
+            renderChapters();
+            resetLesson();
+        };
         list.appendChild(btn);
     });
 }
@@ -85,7 +142,8 @@ function resetLesson() {
     timeLeft = totalTime; updateTimerUI();
     document.getElementById('resultBox').style.display = 'none';
     const items = window.TYPING_CHAPTERS[currentLang][currentMode] || [];
-    targetChars = Array.from((items[currentChapter]?.text || '').trim());
+    const sourceText = customPassageActive ? customPassageText : (items[currentChapter]?.text || '');
+    targetChars = Array.from(sourceText.trim());
     renderText(); hiddenInput.value = '';
     updateStatsUI(); highlightNextKey(); focusTyping();
 }
@@ -159,8 +217,9 @@ hiddenInput.addEventListener('keydown', function(e) {
     if (e.code === 'Space') { e.preventDefault(); tryCharInput(' ', ' '); return; }
     if (e.key.length === 1 && !e.ctrlKey && !e.metaKey) {
         e.preventDefault();
-        if (currentLang === 'english') tryCharInput(e.key, e.key.toLowerCase());
-        else {
+        if (currentLang === 'english' || !keyMappingEnabled) {
+            tryCharInput(e.key, e.key.toLowerCase());
+        } else {
             const map = currentLang === 'krutidev' ? window.KRUTI_MAP : window.MANGAL_MAP;
             const mapped = map[e.key];
             if (mapped) tryCharInput(mapped, e.key.toLowerCase());
