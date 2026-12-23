@@ -15,7 +15,33 @@
     let customPassageActive = false;
     let customPassageText = '';
 
+    // Multi-key Alt-numpad sequence state
+    let altBuffer = '';
+    let altSessionActive = false;
+
+    const ALT_NUMPAD_MAP = {
+        '0150': '–',
+        '0151': '—',
+        '0145': '‘',
+        '0146': '’',
+        '0147': '“',
+        '0148': '”',
+        '0149': '•',
+        '0169': '©',
+        '0174': '®'
+    };
+
+    const NUMPAD_CODE_TO_DIGIT = {
+        Numpad0: '0', Numpad1: '1', Numpad2: '2', Numpad3: '3', Numpad4: '4',
+        Numpad5: '5', Numpad6: '6', Numpad7: '7', Numpad8: '8', Numpad9: '9'
+    };
+
     const getEl = (id) => document.getElementById(id);
+
+    function resetAltState() {
+        altBuffer = '';
+        altSessionActive = false;
+    }
 
     function fitKeyboardToScreen() {
         const viewport = getEl('kbViewport');
@@ -195,7 +221,8 @@
 
         if (nextBadge) nextBadge.textContent = nextChar;
         if (!info) {
-            if (fingerBadge) fingerBadge.textContent = 'Combo';
+            const codeHint = window.ALT_CODE_HINTS?.[nextChar];
+            if (fingerBadge) fingerBadge.textContent = codeHint ? `Code: ${codeHint}` : 'Combo';
             return;
         }
 
@@ -234,6 +261,7 @@
         isFinished = true;
         clearInterval(timer);
         isRunning = false;
+        resetAltState();
         const st = updateStatsUI();
         const box = getEl('resultBox');
         if (box) {
@@ -289,6 +317,7 @@
         cursorIndex = 0;
         correctCount = 0;
         errorCount = 0;
+        resetAltState();
         totalTime = parseInt(getEl('timeSelect')?.value || '300', 10);
         timeLeft = totalTime;
         updateTimerUI();
@@ -419,12 +448,32 @@
                     setPhysicalShiftState(e, true);
                     return;
                 }
+                if (e.key === 'Alt') {
+                    e.preventDefault();
+                    altSessionActive = true;
+                    return;
+                }
                 if (isFinished || e.isComposing) return;
-                if (['Control', 'Alt', 'Meta', 'CapsLock', 'Tab', 'Backspace'].includes(e.key)) {
+
+                // Capture multi-key Alt + Numpad sequence (e.g. Alt + 0151 -> —)
+                if (e.altKey || altSessionActive) {
+                    const numDigit = NUMPAD_CODE_TO_DIGIT[e.code];
+                    if (numDigit !== undefined) {
+                        e.preventDefault();
+                        altBuffer = (altBuffer + numDigit).slice(-6);
+                        const badge = getEl('fingerBadge');
+                        if (badge) badge.textContent = `ALT+${altBuffer}`;
+                        return;
+                    }
+                    if (['Control', 'Meta', 'Shift'].includes(e.key)) return;
                     e.preventDefault();
                     return;
                 }
-                if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+                if (['Control', 'Meta', 'CapsLock', 'Tab', 'Backspace'].includes(e.key)) {
+                    e.preventDefault();
+                    return;
+                }
                 if (e.code === 'Space') {
                     e.preventDefault();
                     tryCharInput(' ', ' ');
@@ -439,14 +488,33 @@
                     else flashWrong(en);
                 }
             });
+
             hiddenInput.addEventListener('keyup', (e) => {
                 if (e.key === 'Shift') setPhysicalShiftState(e, false);
+                if (e.key === 'Alt' || e.code === 'AltLeft' || e.code === 'AltRight') {
+                    if (altBuffer) {
+                        const resolved = ALT_NUMPAD_MAP[altBuffer];
+                        const lastBuf = altBuffer;
+                        resetAltState();
+                        if (resolved) {
+                            tryCharInput(resolved, 'alt');
+                        } else {
+                            flashWrong('alt');
+                            const badge = getEl('fingerBadge');
+                            if (badge) badge.textContent = `Unknown ALT+${lastBuf}`;
+                        }
+                    } else {
+                        resetAltState();
+                        highlightNextKey();
+                    }
+                }
             });
         }
 
         window.addEventListener('blur', () => {
             getEl('shift-l')?.classList.remove('key-pressed');
             getEl('shift-r')?.classList.remove('key-pressed');
+            resetAltState();
         });
         window.addEventListener('resize', () => {
             fitKeyboardToScreen();
