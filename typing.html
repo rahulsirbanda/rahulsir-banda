@@ -49,7 +49,7 @@
 
         .kb-viewport { width: 100%; overflow: hidden; display: flex; justify-content: center; }
         .kb-scaler { transform-origin: top center; width: 800px; }
-        .kb-stage { position: relative; width: 800px; padding-bottom: 155px; }
+        .kb-stage { position: relative; width: 800px; padding-bottom: 185px; }
 
         .kb-chassis { background: #eceef1; border: 2px solid #d1d5db; border-radius: 18px; padding: 10px; position: relative; z-index: 1; }
         .kb-rows { display: flex; flex-direction: column; gap: 6px; }
@@ -80,17 +80,19 @@
         .key-shift-active { background: #d97706 !important; box-shadow: 0 0 12px rgba(217,119,6,0.92); }
         .key-pressed { transform: translateY(3px) scale(0.97) !important; }
 
-        .beam-overlay { position: absolute; inset: 0; width: 800px; height: 405px; pointer-events: none; z-index: 8; }
+        .beam-overlay { position: absolute; inset: 0; width: 800px; height: 430px; pointer-events: none; z-index: 8; }
         .beam-line { fill: none; stroke-linecap: round; opacity: 0; transition: opacity 0.12s ease; }
 
         .hands-img {
-            position: absolute; top: 108px; left: 50%; transform: translateX(-50%);
-            width: 760px; height: 295px; object-fit: contain; pointer-events: none; z-index: 12;
+            position: absolute; top: 122px; left: 50%; transform: translateX(-54%) scale(1.22);
+            transform-origin: top center;
+            width: 820px; height: 310px; object-fit: contain; pointer-events: none; z-index: 12;
             mix-blend-mode: multiply; opacity: 0.92;
         }
         .hands-fallback {
-            position: absolute; top: 108px; left: 50%; transform: translateX(-50%);
-            width: 760px; height: 295px; pointer-events: none; z-index: 12;
+            position: absolute; top: 122px; left: 50%; transform: translateX(-54%) scale(1.22);
+            transform-origin: top center;
+            width: 820px; height: 310px; pointer-events: none; z-index: 12;
         }
         .finger-anim { transform-box: fill-box; transform-origin: 50% 90%; transition: transform 0.14s ease; }
         .finger-lift { transform: translateY(-12px); }
@@ -145,7 +147,7 @@
                 <div class="kb-stage" id="kbStage">
                     <div class="kb-chassis"><div class="kb-rows" id="visualKeyboard"></div></div>
 
-                    <svg class="beam-overlay" viewBox="0 0 800 405">
+                    <svg class="beam-overlay" viewBox="0 0 800 430">
                         <defs><filter id="glowBlur" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="8" /></filter></defs>
                         <path id="cyanBeam" class="beam-line" stroke="rgba(34,211,238,0.58)" stroke-width="28" filter="url(#glowBlur)" />
                         <path id="shiftBeam" class="beam-line" stroke="rgba(245,158,11,0.48)" stroke-width="22" filter="url(#glowBlur)" />
@@ -284,13 +286,18 @@
     ];
 
     const fingerOrigins = {
-        'l-pinky': { x: 146, y: 185 }, 'l-ring': { x: 180, y: 175 }, 'l-mid': { x: 217, y: 170 },
-        'l-index': { x: 252, y: 175 }, 'l-thumb': { x: 325, y: 215 }, 'r-thumb': { x: 455, y: 215 },
-        'r-index': { x: 512, y: 175 }, 'r-mid': { x: 544, y: 170 }, 'r-ring': { x: 580, y: 175 },
-        'r-pinky': { x: 615, y: 185 }
+        'l-pinky': { x: 155, y: 245 },
+        'l-ring':  { x: 205, y: 230 },
+        'l-mid':   { x: 255, y: 222 },
+        'l-index': { x: 305, y: 232 },
+        'l-thumb': { x: 350, y: 265 },
+        'r-thumb': { x: 455, y: 265 },
+        'r-index': { x: 505, y: 232 },
+        'r-mid':   { x: 555, y: 222 },
+        'r-ring':  { x: 605, y: 230 },
+        'r-pinky': { x: 655, y: 245 }
     };
 
-    // Exact priority mapping for suggestions (avoids duplicate reverse-lookup bugs)
     const CHAR_GUIDE = {
         krutidev: {
             'क': { en:'d', shift:false, f:'l-mid' },
@@ -445,6 +452,7 @@
 
         targetWords = chapters[currentLang][currentChapter].text.trim().split(/\s+/);
         textDisplay.innerHTML = targetWords.map((w, i) => `<span id="w-${i}" class="w-span ${i === 0 ? 'w-curr' : ''}">${w}</span>`).join(' ');
+        textDisplay.scrollTop = 0;
 
         hiddenInput.value = '';
         document.getElementById('liveWpm').innerText = '0';
@@ -524,7 +532,12 @@
             else if (i === curr) {
                 if (arr[i] && !w.startsWith(arr[i])) el.classList.add('w-err');
                 el.classList.add('w-curr');
-                el.scrollIntoView({ block: 'nearest' });
+                const boxTop = textDisplay.scrollTop;
+                const boxBottom = boxTop + textDisplay.clientHeight;
+                const elTop = el.offsetTop - textDisplay.offsetTop;
+                const elBottom = elTop + el.offsetHeight;
+                if (elBottom > boxBottom) textDisplay.scrollTop = elBottom - textDisplay.clientHeight + 8;
+                else if (elTop < boxTop) textDisplay.scrollTop = Math.max(0, elTop - 8);
             }
         });
     }
@@ -538,8 +551,10 @@
         const kRect = keyEl.getBoundingClientRect();
         const scale = stRect.width / 800;
         const tx = (kRect.left + kRect.width / 2 - stRect.left) / scale;
-        const ty = (kRect.top + kRect.height / 2 - stRect.top) / scale;
-        beam.setAttribute('d', `M ${base.x},${base.y} Q ${(base.x + tx) / 2},${(base.y + ty) / 2 + 8} ${tx},${ty}`);
+        const ty = (kRect.top + kRect.height * 0.72 - stRect.top) / scale;
+        const cx = (base.x + tx) / 2;
+        const cy = (base.y + ty) / 2 + 14;
+        beam.setAttribute('d', `M ${base.x},${base.y} Q ${cx},${cy} ${tx},${ty}`);
         beam.style.opacity = '1';
     }
 
