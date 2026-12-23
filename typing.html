@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hindi &amp; English Typing Tutor (Kruti Dev &amp; Mangal)</title>
+    <title>Hindi &amp; English Typing Tutor (Kruti Dev &amp; Mangal) | Rahul Sir</title>
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', 'Noto Sans Devanagari', Tahoma, sans-serif; }
         body { background: #f3f4f6; color: #111827; overflow-x: hidden; }
@@ -11,6 +11,7 @@
         .top-bar {
             background: #141414; color: #fff; padding: 8px 14px;
             display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between;
+            position: sticky; top: 0; z-index: 60;
         }
         .nav-group, .controls-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
         .top-bar a, .top-bar button, .top-bar select {
@@ -20,8 +21,8 @@
         }
         .top-bar a.active, .top-bar button.active { background: #a3262a; border-color: #dc2626; }
 
-        .wrap { max-width: 1020px; margin: 12px auto 20px; padding: 0 10px; }
-        .card { background: #fff; border: 1px solid #d1d5db; border-radius: 6px; padding: 12px 16px 16px; }
+        .wrap { max-width: 1020px; margin: 12px auto 22px; padding: 0 10px; }
+        .card { background: #fff; border: 1px solid #d1d5db; border-radius: 6px; padding: 12px 16px 18px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
         .title { text-align: center; color: #a3262a; font-size: clamp(1.3rem, 2.3vw, 1.85rem); font-weight: 500; margin-bottom: 8px; }
 
         .stats {
@@ -33,22 +34,22 @@
 
         .text-box {
             background: #fff; border: 1px solid #cbd5e1; border-radius: 6px;
-            padding: 10px 14px; height: 120px; overflow-y: auto;
-            font-size: clamp(1.25rem, 2vw, 1.7rem); line-height: 1.85;
+            padding: 10px 14px; height: 122px; overflow-y: auto;
+            font-size: clamp(1.25rem, 2vw, 1.72rem); line-height: 1.85;
             user-select: none; cursor: text; margin-bottom: 12px;
         }
         .text-box.krutidev { font-family: 'Kruti Dev 010', 'KrutiDev010', 'Mangal', sans-serif; font-size: clamp(1.45rem, 2.3vw, 1.95rem); }
         .text-box.mangal { font-family: 'Mangal', 'Nirmala UI', 'Noto Sans Devanagari', sans-serif; }
-        .w-span { padding: 0 3px; margin-right: 3px; border-radius: 3px; display: inline-block; }
+        .w-span { padding: 1px 4px; margin-right: 4px; border-radius: 4px; display: inline-block; }
         .w-curr { background: #fee2e2; border-bottom: 3px solid #a3262a; }
         .w-ok { color: #15803d; }
-        .w-err { color: #dc2626; text-decoration: underline; }
+        .w-err { color: #dc2626; background: #fef2f2; text-decoration: underline; }
 
         #hiddenInput { position: fixed; opacity: 0; pointer-events: none; top: -100px; }
 
         .kb-viewport { width: 100%; overflow: hidden; display: flex; justify-content: center; }
         .kb-scaler { transform-origin: top center; width: 800px; }
-        .kb-stage { position: relative; width: 800px; padding-bottom: 150px; }
+        .kb-stage { position: relative; width: 800px; padding-bottom: 155px; }
 
         .kb-chassis { background: #eceef1; border: 2px solid #d1d5db; border-radius: 18px; padding: 10px; position: relative; z-index: 1; }
         .kb-rows { display: flex; flex-direction: column; gap: 6px; }
@@ -57,6 +58,7 @@
         .key {
             background: #060606; color: #fff; border-radius: 6px; width: 49px; height: 46px;
             padding: 3px 6px; position: relative; user-select: none; box-shadow: 0 2px 2px rgba(0,0,0,0.45);
+            transition: transform 0.07s ease;
         }
         .k-tl { position: absolute; top: 2px; left: 6px; font-size: 0.7rem; color: #e5e7eb; }
         .k-bl { position: absolute; bottom: 2px; left: 6px; font-size: 0.72rem; color: #fff; font-weight: 600; }
@@ -74,19 +76,20 @@
         .k-cmd { width: 67px; display: flex; align-items: center; padding-left: 8px; font-size: 0.78rem; }
         .k-space { width: 290px; }
 
-        .key-active { background: #a8282b !important; box-shadow: 0 0 12px rgba(168,40,43,0.9); }
-        .key-shift-active { background: #d97706 !important; box-shadow: 0 0 12px rgba(217,119,6,0.9); }
+        .key-active { background: #a8282b !important; box-shadow: 0 0 12px rgba(168,40,43,0.92); }
+        .key-shift-active { background: #d97706 !important; box-shadow: 0 0 12px rgba(217,119,6,0.92); }
+        .key-pressed { transform: translateY(3px) scale(0.97) !important; }
 
-        .beam-overlay { position: absolute; inset: 0; width: 800px; height: 400px; pointer-events: none; z-index: 8; }
+        .beam-overlay { position: absolute; inset: 0; width: 800px; height: 405px; pointer-events: none; z-index: 8; }
         .beam-line { fill: none; stroke-linecap: round; opacity: 0; transition: opacity 0.12s ease; }
 
-        /* Drop your cropped screenshot PNG as hands-overlay.png for exact photo match */
         .hands-img {
-            position: absolute; top: 106px; left: 50%; transform: translateX(-50%);
+            position: absolute; top: 108px; left: 50%; transform: translateX(-50%);
             width: 760px; height: 295px; object-fit: contain; pointer-events: none; z-index: 12;
+            mix-blend-mode: multiply; opacity: 0.92;
         }
         .hands-fallback {
-            position: absolute; top: 106px; left: 50%; transform: translateX(-50%);
+            position: absolute; top: 108px; left: 50%; transform: translateX(-50%);
             width: 760px; height: 295px; pointer-events: none; z-index: 12;
         }
         .finger-anim { transform-box: fill-box; transform-origin: 50% 90%; transition: transform 0.14s ease; }
@@ -131,7 +134,7 @@
             <div>Speed: <span id="liveWpm">0</span> WPM</div>
             <div>Accuracy: <span id="liveAcc">100</span>%</div>
             <div>Errors: <span id="liveErr">0</span></div>
-            <div>Next: <span id="nextBadge">-</span></div>
+            <div>Next: <span id="nextBadge">-</span> (<span id="fingerBadge">-</span>)</div>
         </div>
 
         <div class="text-box krutidev" id="textDisplay" tabindex="0"></div>
@@ -142,13 +145,15 @@
                 <div class="kb-stage" id="kbStage">
                     <div class="kb-chassis"><div class="kb-rows" id="visualKeyboard"></div></div>
 
-                    <svg class="beam-overlay" viewBox="0 0 800 400">
+                    <svg class="beam-overlay" viewBox="0 0 800 405">
                         <defs><filter id="glowBlur" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="8" /></filter></defs>
                         <path id="cyanBeam" class="beam-line" stroke="rgba(34,211,238,0.58)" stroke-width="28" filter="url(#glowBlur)" />
                         <path id="shiftBeam" class="beam-line" stroke="rgba(245,158,11,0.48)" stroke-width="22" filter="url(#glowBlur)" />
                     </svg>
 
-                    <img src="hands-overlay.png" alt="Hands" class="hands-img" id="handsImg" onerror="this.style.display='none'; document.getElementById('handsFallback').style.display='block';">
+                    <img src="hands-overlay.png" alt="Hands" class="hands-img" id="handsImg"
+                         onerror="this.style.display='none'; document.getElementById('handsFallback').style.display='block';">
+
                     <svg class="hands-fallback" id="handsFallback" viewBox="0 0 760 295" style="display:none;">
                         <defs>
                             <filter id="handBlur" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur stdDeviation="3" /></filter>
@@ -164,7 +169,6 @@
                             <g class="finger-anim" id="f-l-mid"><path fill="#cfb0a7" fill-opacity="0.65" d="M 198,158 L 204,52 Q 219,34 234,52 L 230,158 Z" /></g>
                             <g class="finger-anim" id="f-l-index"><path fill="#cfb0a7" fill-opacity="0.65" d="M 234,162 L 242,72 Q 256,56 270,74 L 262,164 Z" /></g>
                             <g class="finger-anim" id="f-l-thumb"><path fill="#cfb0a7" fill-opacity="0.65" d="M 276,152 Q 326,122 352,135 L 296,178 Z" /></g>
-
                             <path fill="url(#skinTone)" d="M 448,295 L 466,165 Q 485,126 535,125 Q 595,126 622,155 L 640,295 Z" />
                             <g class="finger-anim" id="f-r-thumb"><path fill="#cfb0a7" fill-opacity="0.65" d="M 484,152 Q 434,122 408,135 L 464,178 Z" /></g>
                             <g class="finger-anim" id="f-r-index"><path fill="#cfb0a7" fill-opacity="0.65" d="M 498,164 L 490,74 Q 504,56 518,72 L 526,162 Z" /></g>
@@ -188,7 +192,7 @@
 <script>
     let currentLang = 'krutidev', currentMode = 'beginner', currentChapter = 0;
     let timer = null, timeLeft = 300, totalTime = 300, isRunning = false, isFinished = false;
-    let targetWords = [], wrongKeystrokes = 0;
+    let targetWords = [], totalTypedChars = 0, totalCharErrors = 0;
 
     const chapters = {
         krutidev: [
@@ -286,6 +290,61 @@
         'r-pinky': { x: 615, y: 185 }
     };
 
+    // Exact priority mapping for suggestions (avoids duplicate reverse-lookup bugs)
+    const CHAR_GUIDE = {
+        krutidev: {
+            'क': { en:'d', shift:false, f:'l-mid' },
+            'स': { en:'l', shift:false, f:'r-ring' },
+            'र': { en:'j', shift:false, f:'r-index' },
+            'य': { en:';', shift:false, f:'r-pinky' },
+            'ह': { en:'g', shift:false, f:'l-index' },
+            'म': { en:'e', shift:false, f:'l-mid' },
+            'न': { en:'u', shift:false, f:'r-index' },
+            'त': { en:'r', shift:false, f:'l-index' },
+            'ज': { en:'t', shift:false, f:'l-index' },
+            'ल': { en:'y', shift:false, f:'r-index' },
+            'प': { en:'i', shift:false, f:'r-mid' },
+            'व': { en:'o', shift:false, f:'r-ring' },
+            'च': { en:'p', shift:false, f:'r-pinky' },
+            'ग': { en:'x', shift:false, f:'l-ring' },
+            'ब': { en:'c', shift:false, f:'l-mid' },
+            'द': { en:'n', shift:false, f:'r-index' },
+            'ा': { en:'k', shift:false, f:'r-mid' },
+            'े': { en:'s', shift:false, f:'l-ring' },
+            'ै': { en:'s', shift:true,  f:'l-ring' },
+            'ी': { en:'h', shift:false, f:'r-index' },
+            'ि': { en:'f', shift:false, f:'l-index' },
+            'ु': { en:'q', shift:false, f:'l-pinky' },
+            'ू': { en:'w', shift:false, f:'l-ring' },
+            'ं': { en:'a', shift:false, f:'l-pinky' },
+            '।': { en:'a', shift:true,  f:'l-pinky' }
+        },
+        mangal: {
+            'क': { en:'k', shift:false, f:'r-mid' },
+            'र': { en:'j', shift:false, f:'r-index' },
+            'प': { en:'h', shift:false, f:'r-index' },
+            'त': { en:'l', shift:false, f:'r-ring' },
+            'च': { en:';', shift:false, f:'r-pinky' },
+            'ब': { en:'y', shift:false, f:'r-index' },
+            'ग': { en:'i', shift:false, f:'r-mid' },
+            'द': { en:'o', shift:false, f:'r-ring' },
+            'ह': { en:'u', shift:false, f:'r-index' },
+            'ज': { en:'p', shift:false, f:'r-pinky' },
+            'म': { en:'c', shift:false, f:'l-mid' },
+            'न': { en:'v', shift:false, f:'l-index' },
+            'ल': { en:'n', shift:false, f:'r-index' },
+            'स': { en:'m', shift:false, f:'r-index' },
+            'ा': { en:'e', shift:false, f:'l-mid' },
+            'े': { en:'s', shift:false, f:'l-ring' },
+            'ै': { en:'w', shift:false, f:'l-ring' },
+            'ी': { en:'r', shift:false, f:'l-index' },
+            'ि': { en:'f', shift:false, f:'l-index' },
+            'ु': { en:'g', shift:false, f:'l-index' },
+            'ू': { en:'t', shift:false, f:'l-index' },
+            '।': { en:'.', shift:true,  f:'r-ring' }
+        }
+    };
+
     const krutiToUnicode = {
         'd':'क','D':'क्','k':'ा','K':'ज्ञ','j':'र','J':'श्र',';':'य',':':'रू','l':'स','L':'स्',
         'g':'ह','G':'ळ','h':'ी','H':'भ','f':'ि','F':'थ','s':'े','S':'ै','a':'ं','A':'।',
@@ -378,7 +437,7 @@
 
     function resetLesson() {
         clearInterval(timer);
-        isRunning = false; isFinished = false; wrongKeystrokes = 0;
+        isRunning = false; isFinished = false; totalTypedChars = 0; totalCharErrors = 0;
         totalTime = parseInt(document.getElementById('timeSelect').value, 10);
         timeLeft = totalTime;
         updateTimerUI();
@@ -404,7 +463,10 @@
     hiddenInput.addEventListener('paste', (e) => e.preventDefault());
 
     hiddenInput.addEventListener('keydown', function(e) {
-        if (isFinished) return;
+        if (isFinished || e.isComposing) return;
+        const pressedKey = document.querySelector(`.key[data-en="${CSS.escape(e.key.toLowerCase())}"]`);
+        if (pressedKey) pressedKey.classList.add('key-pressed');
+
         if (e.key === 'Backspace') {
             e.preventDefault();
             this.value = this.value.slice(0, -1);
@@ -423,6 +485,11 @@
                 handleInput();
             }
         }
+    });
+
+    hiddenInput.addEventListener('keyup', (e) => {
+        const pressedKey = document.querySelector(`.key[data-en="${CSS.escape(e.key.toLowerCase())}"]`);
+        if (pressedKey) pressedKey.classList.remove('key-pressed');
     });
 
     hiddenInput.addEventListener('input', handleInput);
@@ -445,16 +512,20 @@
 
     function updateHighlights() {
         const val = hiddenInput.value;
-        const isSpace = val.endsWith(' ');
+        const endsSpace = val.endsWith(' ');
         const arr = val.trim() ? val.trim().split(/\s+/) : [];
-        const curr = isSpace ? arr.length : Math.max(0, arr.length - 1);
+        const curr = endsSpace ? arr.length : Math.max(0, arr.length - 1);
 
         targetWords.forEach((w, i) => {
             const el = document.getElementById(`w-${i}`);
             if (!el) return;
             el.className = 'w-span';
             if (i < curr) el.classList.add(arr[i] === w ? 'w-ok' : 'w-err');
-            else if (i === curr) { el.classList.add('w-curr'); el.scrollIntoView({ block: 'nearest' }); }
+            else if (i === curr) {
+                if (arr[i] && !w.startsWith(arr[i])) el.classList.add('w-err');
+                el.classList.add('w-curr');
+                el.scrollIntoView({ block: 'nearest' });
+            }
         });
     }
 
@@ -472,6 +543,23 @@
         beam.style.opacity = '1';
     }
 
+    function resolveGuide(nextChar) {
+        if (nextChar === ' ') return { en: ' ', shift: false, f: 'r-thumb' };
+        if (currentLang === 'english') {
+            return { en: nextChar.toLowerCase(), shift: nextChar !== nextChar.toLowerCase(), f: 'l-index' };
+        }
+        const guide = CHAR_GUIDE[currentLang]?.[nextChar];
+        if (guide) return guide;
+
+        const map = currentLang === 'krutidev' ? krutiToUnicode : mangalToUnicode;
+        for (const [enK, hiC] of Object.entries(map)) {
+            if (hiC === nextChar) {
+                return { en: enK.toLowerCase(), shift: enK !== enK.toLowerCase(), f: 'r-index' };
+            }
+        }
+        return null;
+    }
+
     function highlightNextKey() {
         document.querySelectorAll('.key').forEach(k => k.classList.remove('key-active', 'key-shift-active'));
         document.querySelectorAll('.finger-anim').forEach(g => g.classList.remove('finger-lift'));
@@ -481,60 +569,57 @@
         const fullStr = targetWords.join(' ');
         const typed = hiddenInput.value;
         const nextChar = fullStr[typed.length];
-        if (!nextChar) { document.getElementById('nextBadge').innerText = 'Done'; return; }
+        if (!nextChar) {
+            document.getElementById('nextBadge').innerText = 'Done';
+            document.getElementById('fingerBadge').innerText = '-';
+            return;
+        }
 
-        let targetEn = nextChar.toLowerCase();
-        let needShift = false;
-
-        if (nextChar === ' ') targetEn = ' ';
-        else if (currentLang !== 'english') {
-            const map = currentLang === 'krutidev' ? krutiToUnicode : mangalToUnicode;
-            for (const [enK, hiC] of Object.entries(map)) {
-                if (hiC === nextChar) {
-                    targetEn = enK.toLowerCase();
-                    needShift = (enK !== enK.toLowerCase()) || ['{','}',':','"','<','>','?','_'].includes(enK);
-                    break;
-                }
-            }
-        } else needShift = (nextChar !== nextChar.toLowerCase());
-
-        let found = null;
-        kbRows.forEach(r => r.forEach(k => { if (k.en === targetEn) found = k; }));
         document.getElementById('nextBadge').innerText = nextChar === ' ' ? 'SPACE' : nextChar;
+        const info = resolveGuide(nextChar);
+        if (!info) { document.getElementById('fingerBadge').innerText = 'Combo'; return; }
 
-        if (found) {
-            const kEl = document.querySelector(`.key[data-en="${CSS.escape(found.en)}"]`);
-            if (kEl) kEl.classList.add('key-active');
-            document.getElementById(`f-${found.f}`)?.classList.add('finger-lift');
-            setBeam('cyanBeam', found.f, kEl);
+        let foundFinger = info.f;
+        kbRows.forEach(r => r.forEach(k => { if (k.en === info.en && !CHAR_GUIDE[currentLang]?.[nextChar]) foundFinger = k.f; }));
 
-            if (needShift) {
-                const isLeft = found.f.startsWith('l-');
-                const shiftEl = document.getElementById(isLeft ? 'shift-r' : 'shift-l');
-                const shiftFinger = isLeft ? 'r-pinky' : 'l-pinky';
-                if (shiftEl) shiftEl.classList.add('key-shift-active');
-                document.getElementById(`f-${shiftFinger}`)?.classList.add('finger-lift');
-                setBeam('shiftBeam', shiftFinger, shiftEl);
-            }
+        document.getElementById('fingerBadge').innerText = `${foundFinger.toUpperCase()}${info.shift ? ' + SHIFT' : ''}`;
+        const kEl = document.querySelector(`.key[data-en="${CSS.escape(info.en)}"]`);
+        if (kEl) kEl.classList.add('key-active');
+        document.getElementById(`f-${foundFinger}`)?.classList.add('finger-lift');
+        setBeam('cyanBeam', foundFinger, kEl);
+
+        if (info.shift) {
+            const isLeft = foundFinger.startsWith('l-');
+            const shiftEl = document.getElementById(isLeft ? 'shift-r' : 'shift-l');
+            const shiftFinger = isLeft ? 'r-pinky' : 'l-pinky';
+            if (shiftEl) shiftEl.classList.add('key-shift-active');
+            document.getElementById(`f-${shiftFinger}`)?.classList.add('finger-lift');
+            setBeam('shiftBeam', shiftFinger, shiftEl);
         }
     }
 
     function calcStats() {
         const val = hiddenInput.value;
+        const target = targetWords.join(' ');
         const mins = Math.max((totalTime - timeLeft) / 60, 1 / 60);
-        const arr = val.trim() ? val.trim().split(/\s+/) : [];
-        const done = val.endsWith(' ') ? arr.length : Math.max(0, arr.length - 1);
 
-        let err = 0, ok = 0;
-        for (let i = 0; i < done; i++) { if (arr[i] === targetWords[i]) ok++; else err++; }
-        wrongKeystrokes = err;
+        let err = 0;
+        const compareLen = Math.min(val.length, target.length);
+        for (let i = 0; i < compareLen; i++) {
+            if (val[i] !== target[i]) err++;
+        }
+        err += Math.max(0, val.length - target.length);
+
+        totalTypedChars = val.length;
+        totalCharErrors = err;
+        const gross = Math.round((val.length / 5) / mins);
         const net = Math.max(0, Math.round((Math.max(0, val.length - err * 5) / 5) / mins));
-        const acc = done > 0 ? Math.round((ok / done) * 100) : 100;
+        const acc = val.length > 0 ? Math.max(0, Math.round(((val.length - err) / val.length) * 100)) : 100;
 
         document.getElementById('liveWpm').innerText = net;
         document.getElementById('liveAcc').innerText = acc;
         document.getElementById('liveErr').innerText = err;
-        return { net, acc, err };
+        return { gross, net, acc, err };
     }
 
     function finishTest() {
@@ -543,7 +628,7 @@
         const st = calcStats();
         const box = document.getElementById('resultBox');
         box.style.display = 'block';
-        box.innerText = `Result — Net Speed: ${st.net} WPM | Accuracy: ${st.acc}% | Errors: ${st.err}`;
+        box.innerText = `Result — Gross: ${st.gross} WPM | Net: ${st.net} WPM | Accuracy: ${st.acc}% | Errors: ${st.err}`;
     }
 
     window.addEventListener('resize', () => { fitKeyboardToScreen(); highlightNextKey(); });
