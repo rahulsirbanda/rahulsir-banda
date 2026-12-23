@@ -300,6 +300,7 @@
 <script src="m2-ch5-p2.js"></script>
 <script src="m2-ch6.js"></script>
 <script src="m2-ch7.js"></script>
+<script src="m2-full-100.js"></script>
 
 <!-- Modular M3-R5 Chapter Files (100 MCQs Each) -->
 <script src="m3-ch1.js"></script>
@@ -408,7 +409,8 @@
             { key: 'M2_CHAPTER_5_P1', file: 'm2-ch5-p1.js' },
             { key: 'M2_CHAPTER_5_P2', file: 'm2-ch5-p2.js' },
             { key: 'M2_CHAPTER_6', file: 'm2-ch6.js' },
-            { key: 'M2_CHAPTER_7', file: 'm2-ch7.js' }
+            { key: 'M2_CHAPTER_7', file: 'm2-ch7.js' },
+            { key: 'M2_FULL_100', file: 'm2-full-100.js' }
         ],
         M4: [
             { key: 'M4_CH1', file: 'm4-ch1.js' },
@@ -446,7 +448,9 @@
                 window.M2_CHAPTER_3, window.M2_CHAPTER_4, window.M2_CHAPTER_5_P1,
                 window.M2_CHAPTER_5_P2, window.M2_CHAPTER_6, window.M2_CHAPTER_7
             ].filter(Boolean),
-            fullPapers: []
+            fullPapers: [
+                window.M2_FULL_100
+            ].filter(Boolean)
         },
         M3: {
             title: "M3-R5: Programming through Python",
