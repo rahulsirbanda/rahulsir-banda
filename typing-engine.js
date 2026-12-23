@@ -1,63 +1,458 @@
-function getKeyFromEvent(e) {
-    const en = window.CODE_TO_EN[e.code] || (e.key && e.key.length === 1 ? e.key.toLowerCase() : '');
-    if (!keyMappingEnabled || currentLang === 'english') {
-        return { ch: e.key, en };
-    }
-    const table = currentLang === 'krutidev' ? window.KRUTI_CODE_MAP : window.MANGAL_CODE_MAP;
-    const modeTable = e.shiftKey ? table.shift : table.normal;
-    const mapped = modeTable[e.code];
-    return { ch: mapped || e.key, en };
-}
+(() => {
+    let currentLang = 'mangal';
+    let currentMode = 'beginner';
+    let currentChapter = 0;
+    let timer = null;
+    let timeLeft = 300;
+    let totalTime = 300;
+    let isRunning = false;
+    let isFinished = false;
+    let targetChars = [];
+    let cursorIndex = 0;
+    let correctCount = 0;
+    let errorCount = 0;
+    let keyMappingEnabled = true;
+    let customPassageActive = false;
+    let customPassageText = '';
 
-function setPhysicalShiftState(e, isDown) {
-    if (e.code === 'ShiftLeft') {
-        document.getElementById('shift-l')?.classList.toggle('key-pressed', isDown);
-    } else if (e.code === 'ShiftRight') {
-        document.getElementById('shift-r')?.classList.toggle('key-pressed', isDown);
-    }
-}
+    const getEl = (id) => document.getElementById(id);
 
-hiddenInput.addEventListener('keydown', function(e) {
-    if (e.key === 'Shift') {
-        setPhysicalShiftState(e, true);
-        return;
-    }
-    if (isFinished || e.isComposing) return;
-    if (['Control', 'Alt', 'Meta', 'CapsLock', 'Tab', 'Backspace'].includes(e.key)) {
-        e.preventDefault();
-        return;
-    }
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
-
-    if (e.code === 'Space') {
-        e.preventDefault();
-        tryCharInput(' ', ' ');
-        return;
+    function fitKeyboardToScreen() {
+        const viewport = getEl('kbViewport');
+        const scaler = getEl('kbScaler');
+        const stage = getEl('kbStage');
+        if (!viewport || !scaler || !stage) return;
+        const scale = Math.min(1, Math.max(0.35, (viewport.clientWidth - 4) / 820));
+        scaler.style.transform = `scale(${scale})`;
+        viewport.style.height = `${Math.round(stage.offsetHeight * scale)}px`;
     }
 
-    if (e.key.length === 1) {
-        e.preventDefault();
-        const { ch, en } = getKeyFromEvent(e);
-        const expected = targetChars[cursorIndex];
+    function focusTyping() {
+        const modal = getEl('customPasteModal');
+        if (modal && modal.style.display === 'flex') return;
+        const hiddenInput = getEl('hiddenInput');
+        if (!isFinished && hiddenInput) hiddenInput.focus({ preventScroll: true });
+    }
 
-        // Agar Shift + key se mapped character match na kare, to raw e.key bhi check karo (IME / custom paste safety)
-        if (ch === expected) {
-            tryCharInput(ch, en);
-        } else if (e.key === expected) {
-            tryCharInput(e.key, en);
-        } else {
-            flashWrong(en);
+    function updateTimerUI() {
+        const el = getEl('timerDisplay');
+        if (!el) return;
+        const m = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+        const s = String(timeLeft % 60).padStart(2, '0');
+        el.textContent = `${m}:${s}`;
+    }
+
+    function updateStatsUI() {
+        const mins = Math.max((totalTime - timeLeft) / 60, 1 / 60);
+        const wpm = isRunning ? Math.max(0, Math.round((correctCount / 5) / mins)) : 0;
+        const total = correctCount + errorCount;
+        const acc = total > 0 ? Math.max(0, Math.round((correctCount / total) * 100)) : 100;
+        if (getEl('liveWpm')) getEl('liveWpm').textContent = String(wpm);
+        if (getEl('liveAcc')) getEl('liveAcc').textContent = String(acc);
+        if (getEl('liveErr')) getEl('liveErr').textContent = String(errorCount);
+        return { wpm, acc, errorCount };
+    }
+
+    function applyLangFontClass() {
+        const textDisplay = getEl('textDisplay');
+        if (!textDisplay) return;
+        textDisplay.classList.remove('krutidev', 'mangal');
+        if (currentLang === 'krutidev') textDisplay.classList.add('krutidev');
+        if (currentLang === 'mangal') textDisplay.classList.add('mangal');
+    }
+
+    function syncLangButtons() {
+        ['mangal', 'krutidev', 'english'].forEach((lang) => {
+            getEl(`btn-${lang}`)?.classList.toggle('active', lang === currentLang);
+        });
+    }
+
+    function renderChapters() {
+        const list = getEl('chapterList');
+        const chapters = window.TYPING_CHAPTERS?.[currentLang]?.[currentMode] || [];
+        if (!list) return;
+        list.innerHTML = '';
+        chapters.forEach((ch, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `chap-btn ${!customPassageActive && idx === currentChapter ? 'active' : ''}`;
+            btn.textContent = ch.title;
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                customPassageActive = false;
+                currentChapter = idx;
+                renderChapters();
+                resetLesson();
+            });
+            list.appendChild(btn);
+        });
+    }
+
+    function renderKeyboard() {
+        const kb = getEl('visualKeyboard');
+        const rows = window.KB_ROWS || [];
+        if (!kb) return;
+        kb.innerHTML = '';
+        rows.forEach((row) => {
+            const rDiv = document.createElement('div');
+            rDiv.className = 'kb-row';
+            row.forEach((k) => {
+                const kDiv = document.createElement('div');
+                kDiv.className = `key ${k.cls || ''}`;
+                kDiv.dataset.en = k.en;
+                if (k.id) kDiv.id = k.id;
+                if (k.cls) {
+                    kDiv.textContent = k.label;
+                } else {
+                    const tr = currentLang === 'krutidev' ? (k.kTr || '') : (currentLang === 'mangal' ? (k.mTr || '') : '');
+                    const br = currentLang === 'krutidev' ? (k.kBr || '') : (currentLang === 'mangal' ? (k.mBr || '') : '');
+                    kDiv.innerHTML = k.single
+                        ? `<span class="k-single">${k.single}</span><span class="k-tr">${tr}</span><span class="k-br">${br}</span>`
+                        : `<span class="k-tl">${k.tl || ''}</span><span class="k-bl">${k.bl || ''}</span><span class="k-tr">${tr}</span><span class="k-br">${br}</span>`;
+                }
+                rDiv.appendChild(kDiv);
+            });
+            kb.appendChild(rDiv);
+        });
+    }
+
+    function renderText() {
+        const textDisplay = getEl('textDisplay');
+        if (!textDisplay) return;
+        textDisplay.innerHTML = targetChars.map((ch, i) => {
+            if (i < cursorIndex) return `<span class="ch-done">${ch === ' ' ? ' ' : ch}</span>`;
+            if (i === cursorIndex) {
+                return ch === ' '
+                    ? `<span id="c-${i}" class="ch-space-curr">&nbsp;</span> `
+                    : `<span id="c-${i}" class="ch-curr">${ch}</span>`;
+            }
+            return `<span>${ch === ' ' ? ' ' : ch}</span>`;
+        }).join('');
+        const currEl = getEl(`c-${cursorIndex}`);
+        if (currEl) {
+            const top = currEl.offsetTop - textDisplay.offsetTop;
+            if (top > textDisplay.scrollTop + textDisplay.clientHeight - 36 || top < textDisplay.scrollTop) {
+                textDisplay.scrollTop = Math.max(0, top - 28);
+            }
         }
     }
-});
 
-hiddenInput.addEventListener('keyup', function(e) {
-    if (e.key === 'Shift') {
-        setPhysicalShiftState(e, false);
+    function setBeam(idGlow, idCore, fingerKey, keyEl, isShift) {
+        const glow = getEl(idGlow);
+        const core = getEl(idCore);
+        const dot = !isShift ? getEl('fingerTipDot') : null;
+        const stage = getEl('kbStage');
+        const base = window.FINGER_ORIGINS?.[fingerKey];
+        if (!glow || !core || !stage || !keyEl || !base) {
+            if (glow) glow.style.opacity = '0';
+            if (core) core.style.opacity = '0';
+            if (dot) dot.style.opacity = '0';
+            return;
+        }
+        const stRect = stage.getBoundingClientRect();
+        const kRect = keyEl.getBoundingClientRect();
+        const scale = (stRect.width || 820) / 820;
+        const tx = (kRect.left + kRect.width / 2 - stRect.left) / scale;
+        const ty = (kRect.top + kRect.height * 0.55 - stRect.top) / scale;
+        const d = `M ${base.x},${base.y} Q ${(base.x + tx) / 2},${(base.y + ty) / 2 + 12} ${tx},${ty}`;
+        glow.setAttribute('d', d);
+        glow.style.opacity = '1';
+        core.setAttribute('d', d);
+        core.style.opacity = '1';
+        if (dot) {
+            dot.setAttribute('cx', String(tx));
+            dot.setAttribute('cy', String(ty));
+            dot.style.opacity = '0.95';
+        }
     }
-});
 
-window.addEventListener('blur', () => {
-    document.getElementById('shift-l')?.classList.remove('key-pressed');
-    document.getElementById('shift-r')?.classList.remove('key-pressed');
-});
+    function highlightNextKey() {
+        document.querySelectorAll('.key').forEach((k) => k.classList.remove('key-active', 'key-shift-active'));
+        setBeam('fingerBeamGlow', 'fingerBeamCore', null, null, false);
+        setBeam('shiftBeamGlow', 'shiftBeamCore', null, null, true);
+
+        const nextBadge = getEl('nextBadge');
+        const fingerBadge = getEl('fingerBadge');
+        const nextChar = targetChars[cursorIndex];
+        if (!nextChar) {
+            if (nextBadge) nextBadge.textContent = 'Done';
+            if (fingerBadge) fingerBadge.textContent = '-';
+            return;
+        }
+
+        if (nextChar === ' ') {
+            if (nextBadge) nextBadge.textContent = 'SPACE';
+            if (fingerBadge) fingerBadge.textContent = 'R-THUMB';
+            const kEl = document.querySelector('.key[data-en=" "]');
+            if (kEl) kEl.classList.add('key-active');
+            setBeam('fingerBeamGlow', 'fingerBeamCore', 'r-thumb', kEl, false);
+            return;
+        }
+
+        const info = (currentLang === 'english' || !keyMappingEnabled)
+            ? { en: nextChar.toLowerCase(), shift: nextChar !== nextChar.toLowerCase(), f: 'l-index' }
+            : (window.CHAR_GUIDE?.[currentLang]?.[nextChar] || null);
+
+        if (nextBadge) nextBadge.textContent = nextChar;
+        if (!info) {
+            if (fingerBadge) fingerBadge.textContent = 'Combo';
+            return;
+        }
+
+        if (fingerBadge) fingerBadge.textContent = `${info.f.toUpperCase()}${info.shift ? ' + SHIFT' : ''}`;
+        const kEl = document.querySelector(`.key[data-en="${CSS.escape(info.en)}"]`);
+        if (kEl) kEl.classList.add('key-active');
+        setBeam('fingerBeamGlow', 'fingerBeamCore', info.f, kEl, false);
+
+        if (info.shift) {
+            const isLeft = info.f.startsWith('l-');
+            const shiftEl = getEl(isLeft ? 'shift-r' : 'shift-l');
+            if (shiftEl) shiftEl.classList.add('key-shift-active');
+            setBeam('shiftBeamGlow', 'shiftBeamCore', isLeft ? 'r-pinky' : 'l-pinky', shiftEl, true);
+        }
+    }
+
+    function flashWrong(keyEn) {
+        errorCount++;
+        updateStatsUI();
+        const currEl = getEl(`c-${cursorIndex}`);
+        if (currEl) {
+            currEl.classList.add('ch-err-flash');
+            setTimeout(() => currEl.classList.remove('ch-err-flash'), 160);
+        }
+        if (keyEn) {
+            const kEl = document.querySelector(`.key[data-en="${CSS.escape(keyEn)}"]`);
+            if (kEl) {
+                kEl.classList.add('key-wrong');
+                setTimeout(() => kEl.classList.remove('key-wrong'), 160);
+            }
+        }
+    }
+
+    function finishTest() {
+        if (isFinished) return;
+        isFinished = true;
+        clearInterval(timer);
+        isRunning = false;
+        const st = updateStatsUI();
+        const box = getEl('resultBox');
+        if (box) {
+            box.style.display = 'block';
+            box.textContent = `Result — Speed: ${st.wpm} WPM | Accuracy: ${st.acc}% | Errors: ${st.errorCount}`;
+        }
+    }
+
+    function tryCharInput(ch, rawKey) {
+        if (isFinished || cursorIndex >= targetChars.length) return;
+        if (!isRunning) {
+            isRunning = true;
+            timer = setInterval(() => {
+                timeLeft--;
+                updateTimerUI();
+                updateStatsUI();
+                if (timeLeft <= 0) {
+                    timeLeft = 0;
+                    updateTimerUI();
+                    finishTest();
+                }
+            }, 1000);
+        }
+        if (ch === targetChars[cursorIndex]) {
+            correctCount++;
+            cursorIndex++;
+            renderText();
+            updateStatsUI();
+            highlightNextKey();
+            if (cursorIndex >= targetChars.length) finishTest();
+        } else {
+            flashWrong(rawKey);
+        }
+    }
+
+    function getKeyFromEvent(e) {
+        const en = window.CODE_TO_EN?.[e.code] || (e.key && e.key.length === 1 ? e.key.toLowerCase() : '');
+        if (!keyMappingEnabled || currentLang === 'english') return { ch: e.key, en };
+        const table = currentLang === 'krutidev' ? window.KRUTI_CODE_MAP : window.MANGAL_CODE_MAP;
+        const mapped = (e.shiftKey ? table?.shift : table?.normal)?.[e.code];
+        return { ch: mapped || e.key, en };
+    }
+
+    function setPhysicalShiftState(e, isDown) {
+        if (e.code === 'ShiftLeft') getEl('shift-l')?.classList.toggle('key-pressed', isDown);
+        if (e.code === 'ShiftRight') getEl('shift-r')?.classList.toggle('key-pressed', isDown);
+    }
+
+    function resetLesson() {
+        clearInterval(timer);
+        isRunning = false;
+        isFinished = false;
+        cursorIndex = 0;
+        correctCount = 0;
+        errorCount = 0;
+        totalTime = parseInt(getEl('timeSelect')?.value || '300', 10);
+        timeLeft = totalTime;
+        updateTimerUI();
+        const box = getEl('resultBox');
+        if (box) box.style.display = 'none';
+        const items = window.TYPING_CHAPTERS?.[currentLang]?.[currentMode] || [];
+        const sourceText = customPassageActive ? customPassageText : (items[currentChapter]?.text || '');
+        targetChars = Array.from(sourceText.trim());
+        const hiddenInput = getEl('hiddenInput');
+        if (hiddenInput) hiddenInput.value = '';
+        renderText();
+        updateStatsUI();
+        highlightNextKey();
+        focusTyping();
+    }
+
+    function setLanguage(lang) {
+        customPassageActive = false;
+        currentLang = lang;
+        currentChapter = 0;
+        syncLangButtons();
+        applyLangFontClass();
+        const heading = getEl('lessonHeading');
+        const titles = {
+            mangal: 'हिन्दी मंगल/यूनिकोड टाइपिंग सीखने हेतु अध्याय',
+            krutidev: 'हिन्दी कृति देव टाइपिंग सीखने हेतु अध्याय',
+            english: 'Learn English Typing Test Online'
+        };
+        if (heading) heading.textContent = titles[lang] || titles.mangal;
+        renderChapters();
+        renderKeyboard();
+        resetLesson();
+        fitKeyboardToScreen();
+    }
+
+    function setMode(mode) {
+        customPassageActive = false;
+        currentMode = mode;
+        currentChapter = 0;
+        getEl('tab-beginner')?.classList.toggle('active', mode === 'beginner');
+        getEl('tab-advance')?.classList.toggle('active', mode === 'advance');
+        const vp = getEl('kbViewport');
+        if (vp) vp.style.display = mode === 'advance' ? 'none' : 'flex';
+        renderChapters();
+        resetLesson();
+        fitKeyboardToScreen();
+    }
+
+    function toggleKeyMapping(forceState) {
+        keyMappingEnabled = typeof forceState === 'boolean' ? forceState : !keyMappingEnabled;
+        const btn = getEl('btn-mapping');
+        if (btn) {
+            btn.classList.toggle('active', keyMappingEnabled);
+            btn.classList.toggle('map-off', !keyMappingEnabled);
+            btn.textContent = keyMappingEnabled ? 'Mapping: ON' : 'Mapping: OFF';
+        }
+        const chk = getEl('customMappingToggle');
+        if (chk) chk.checked = keyMappingEnabled;
+        highlightNextKey();
+    }
+
+    function openCustomModal() {
+        const modal = getEl('customPasteModal');
+        const area = getEl('customTextArea');
+        if (getEl('customLangSelect')) getEl('customLangSelect').value = currentLang;
+        if (getEl('customMappingToggle')) getEl('customMappingToggle').checked = keyMappingEnabled;
+        if (area) {
+            area.style.fontFamily = currentLang === 'krutidev'
+                ? "'Kruti Dev 010', 'KrutiDev010', sans-serif"
+                : "'Noto Sans Devanagari', 'Mangal', 'Segoe UI', sans-serif";
+        }
+        if (modal) modal.style.display = 'flex';
+        setTimeout(() => area?.focus(), 40);
+    }
+
+    function closeCustomModal() {
+        const modal = getEl('customPasteModal');
+        if (modal) modal.style.display = 'none';
+        focusTyping();
+    }
+
+    async function pasteFromClipboard() {
+        const area = getEl('customTextArea');
+        try {
+            const clip = await navigator.clipboard.readText();
+            if (clip && area) area.value = clip.trim();
+        } catch (_) {
+            // Clipboard permission denied; keep focus on textarea for manual Ctrl+V
+        }
+        area?.focus();
+    }
+
+    function applyCustomPassage() {
+        const raw = (getEl('customTextArea')?.value || '').trim();
+        if (!raw) return;
+        customPassageActive = true;
+        customPassageText = raw;
+        currentLang = getEl('customLangSelect')?.value || currentLang;
+        syncLangButtons();
+        applyLangFontClass();
+        const heading = getEl('lessonHeading');
+        if (heading) heading.textContent = 'Custom Paste Typing Practice';
+        toggleKeyMapping(Boolean(getEl('customMappingToggle')?.checked));
+        renderKeyboard();
+        closeCustomModal();
+        resetLesson();
+    }
+
+    Object.assign(window, {
+        focusTyping,
+        setLanguage,
+        setMode,
+        toggleKeyMapping,
+        openCustomModal,
+        closeCustomModal,
+        pasteFromClipboard,
+        applyCustomPassage,
+        resetLesson,
+        finishTest
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+        const hiddenInput = getEl('hiddenInput');
+        if (hiddenInput) {
+            hiddenInput.addEventListener('paste', (e) => e.preventDefault());
+            hiddenInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Shift') {
+                    setPhysicalShiftState(e, true);
+                    return;
+                }
+                if (isFinished || e.isComposing) return;
+                if (['Control', 'Alt', 'Meta', 'CapsLock', 'Tab', 'Backspace'].includes(e.key)) {
+                    e.preventDefault();
+                    return;
+                }
+                if (e.ctrlKey || e.metaKey || e.altKey) return;
+                if (e.code === 'Space') {
+                    e.preventDefault();
+                    tryCharInput(' ', ' ');
+                    return;
+                }
+                if (e.key.length === 1) {
+                    e.preventDefault();
+                    const { ch, en } = getKeyFromEvent(e);
+                    const expected = targetChars[cursorIndex];
+                    if (ch === expected) tryCharInput(ch, en);
+                    else if (e.key === expected) tryCharInput(e.key, en);
+                    else flashWrong(en);
+                }
+            });
+            hiddenInput.addEventListener('keyup', (e) => {
+                if (e.key === 'Shift') setPhysicalShiftState(e, false);
+            });
+        }
+
+        window.addEventListener('blur', () => {
+            getEl('shift-l')?.classList.remove('key-pressed');
+            getEl('shift-r')?.classList.remove('key-pressed');
+        });
+        window.addEventListener('resize', () => {
+            fitKeyboardToScreen();
+            highlightNextKey();
+        });
+
+        setLanguage('mangal');
+    });
+})();
