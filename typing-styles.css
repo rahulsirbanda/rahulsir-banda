@@ -68,7 +68,7 @@ body { background: #f4f5f7; color: #111827; overflow-x: hidden; }
 .kb-rows { display: flex; flex-direction: column; gap: 6px; }
 .kb-row { display: flex; gap: 5px; justify-content: center; }
 
-.key { background: #060606; color: #fff; border-radius: 6px; width: 50px; height: 46px; padding: 3px 6px; position: relative; user-select: none; box-shadow: 0 2px 2px rgba(0,0,0,0.45); }
+.key { background: #060606; color: #fff; border-radius: 6px; width: 50px; height: 46px; padding: 3px 6px; position: relative; user-select: none; box-shadow: 0 2px 2px rgba(0,0,0,0.45); transition: transform 0.06s ease; }
 .k-tl { position: absolute; top: 2px; left: 6px; font-size: 0.7rem; color: #e5e7eb; }
 .k-bl { position: absolute; bottom: 2px; left: 6px; font-size: 0.72rem; color: #fff; font-weight: 600; }
 .k-tr { position: absolute; top: 2px; right: 6px; font-size: 0.74rem; color: #fde68a; }
@@ -87,6 +87,7 @@ body { background: #f4f5f7; color: #111827; overflow-x: hidden; }
 
 .key-active { background: #b91c1c !important; box-shadow: 0 0 12px rgba(185,28,28,0.88); }
 .key-shift-active { background: #d97706 !important; box-shadow: 0 0 12px rgba(217,119,6,0.88); }
+.key-pressed { transform: translateY(2px) scale(0.97); outline: 2px solid #f59e0b; }
 .key-wrong { background: #ef4444 !important; }
 
 .light-hands-svg { position: absolute; inset: 0; width: 820px; height: 420px; pointer-events: none; z-index: 12; }
