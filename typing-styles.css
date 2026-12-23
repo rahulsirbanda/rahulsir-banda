@@ -114,3 +114,44 @@ body { background: #f4f5f7; color: #111827; overflow-x: hidden; }
 .modal-actions button { padding: 7px 16px; border-radius: 4px; font-weight: 700; cursor: pointer; }
 .m-cancel { border: 1px solid #cbd5e1; background: #f3f4f6; color: #111827; }
 .m-start { border: none; background: #a3262a; color: #fff; }
+.codes-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    background: #f8fafc;
+    border: 1px dashed #94a3b8;
+    border-radius: 6px;
+    padding: 7px 10px;
+    margin-bottom: 10px;
+    font-size: 0.82rem;
+    max-height: 82px;
+    overflow-y: auto;
+}
+.codes-strip:empty {
+    display: none;
+}
+.code-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 2px 7px;
+    color: #0f172a;
+    font-weight: 600;
+}
+.code-pill .cp-ch {
+    color: #a3262a;
+    font-size: 0.98rem;
+}
+.code-pill.alt-pill {
+    background: #fffbeb;
+    border-color: #f59e0b;
+}
+.codes-title {
+    font-weight: 700;
+    color: #334155;
+    margin-right: 4px;
+}
