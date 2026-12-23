@@ -169,7 +169,7 @@ hiddenInput.addEventListener('keydown', function(e) {
     }
 });
 
-function setBeam(fingerKey, keyEl, isSpace) {
+function setBeam(fingerKey, keyEl) {
     const glow = document.getElementById('fingerBeamGlow');
     const core = document.getElementById('fingerBeamCore');
     const dot = document.getElementById('fingerTipDot');
@@ -184,16 +184,34 @@ function setBeam(fingerKey, keyEl, isSpace) {
     const ty = (kRect.top + kRect.height * 0.55 - stRect.top) / scale;
     const d = `M ${base.x},${base.y} Q ${(base.x + tx) / 2},${(base.y + ty) / 2 + 12} ${tx},${ty}`;
 
-    const glowColor = isSpace ? 'rgba(56,189,248,0.42)' : 'rgba(34,211,238,0.55)';
-    const coreColor = isSpace ? 'rgba(125,211,252,0.72)' : 'rgba(103,232,249,0.88)';
+    glow.setAttribute('d', d); glow.style.opacity = '1';
+    core.setAttribute('d', d); core.style.opacity = '1';
+    dot.setAttribute('cx', tx); dot.setAttribute('cy', ty); dot.style.opacity = '0.95';
+}
 
-    glow.setAttribute('d', d); glow.setAttribute('stroke', glowColor); glow.setAttribute('stroke-width', '22'); glow.style.opacity = '1';
-    core.setAttribute('d', d); core.setAttribute('stroke', coreColor); core.setAttribute('stroke-width', '6'); core.style.opacity = '1';
-    dot.setAttribute('cx', tx); dot.setAttribute('cy', ty); dot.setAttribute('fill', coreColor); dot.style.opacity = '0.88';
+function setShiftBeam(fingerKey, keyEl) {
+    const glow = document.getElementById('shiftBeamGlow');
+    const core = document.getElementById('shiftBeamCore');
+    const stage = document.getElementById('kbStage');
+    const base = window.FINGER_ORIGINS[fingerKey];
+    if (!keyEl || !base) { glow.style.opacity = '0'; core.style.opacity = '0'; return; }
+
+    const stRect = stage.getBoundingClientRect();
+    const kRect = keyEl.getBoundingClientRect();
+    const scale = stRect.width / 820;
+    const tx = (kRect.left + kRect.width / 2 - stRect.left) / scale;
+    const ty = (kRect.top + kRect.height * 0.55 - stRect.top) / scale;
+    const d = `M ${base.x},${base.y} Q ${(base.x + tx) / 2},${(base.y + ty) / 2 + 10} ${tx},${ty}`;
+
+    glow.setAttribute('d', d); glow.style.opacity = '1';
+    core.setAttribute('d', d); core.style.opacity = '1';
 }
 
 function highlightNextKey() {
     document.querySelectorAll('.key').forEach(k => k.classList.remove('key-active', 'key-shift-active'));
+    document.getElementById('shiftBeamGlow').style.opacity = '0';
+    document.getElementById('shiftBeamCore').style.opacity = '0';
+
     const nextChar = targetChars[cursorIndex];
     if (!nextChar) { document.getElementById('nextBadge').innerText = 'Done'; return; }
 
@@ -202,7 +220,7 @@ function highlightNextKey() {
         document.getElementById('fingerBadge').innerText = 'R-THUMB';
         const kEl = document.querySelector('.key[data-en=" "]');
         if (kEl) kEl.classList.add('key-active');
-        setBeam('r-thumb', kEl, true);
+        setBeam('r-thumb', kEl);
         return;
     }
 
@@ -216,11 +234,13 @@ function highlightNextKey() {
     document.getElementById('fingerBadge').innerText = `${info.f.toUpperCase()}${info.shift ? ' + SHIFT' : ''}`;
     const kEl = document.querySelector(`.key[data-en="${CSS.escape(info.en)}"]`);
     if (kEl) kEl.classList.add('key-active');
-    setBeam(info.f, kEl, false);
+    setBeam(info.f, kEl);
 
     if (info.shift) {
+        const shiftFinger = info.f.startsWith('l-') ? 'r-pinky' : 'l-pinky';
         const shiftEl = document.getElementById(info.f.startsWith('l-') ? 'shift-r' : 'shift-l');
         if (shiftEl) shiftEl.classList.add('key-shift-active');
+        setShiftBeam(shiftFinger, shiftEl);
     }
 }
 
