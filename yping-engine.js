@@ -1,0 +1,224 @@
+let currentLang = 'mangal', currentMode = 'beginner', currentChapter = 0;
+let timer = null, timeLeft = 300, totalTime = 300, isRunning = false, isFinished = false;
+let targetChars = [], cursorIndex = 0, correctCount = 0, errorCount = 0;
+
+const textDisplay = document.getElementById('textDisplay');
+const hiddenInput = document.getElementById('hiddenInput');
+
+function fitKeyboardToScreen() {
+    const viewport = document.getElementById('kbViewport');
+    const scaler = document.getElementById('kbScaler');
+    const stage = document.getElementById('kbStage');
+    const scale = Math.min(1, (viewport.clientWidth - 4) / 820);
+    scaler.style.transform = `scale(${scale})`;
+    viewport.style.height = `${Math.round(stage.offsetHeight * scale)}px`;
+}
+
+function focusTyping() { if (!isFinished) hiddenInput.focus(); }
+
+function setLanguage(lang) {
+    currentLang = lang; currentChapter = 0;
+    document.querySelectorAll('.top-bar .controls-group button[id^="btn-"]').forEach(b => b.classList.remove('active'));
+    document.getElementById(`btn-${lang}`).classList.add('active');
+    textDisplay.classList.remove('krutidev', 'mangal');
+    if (lang === 'krutidev') textDisplay.classList.add('krutidev');
+    if (lang === 'mangal') textDisplay.classList.add('mangal');
+    const titles = {
+        krutidev: 'हिन्दी कृति देव टाइपिंग सीखने हेतु अध्याय',
+        mangal: 'हिन्दी मंगल/यूनिकोड टाइपिंग सीखने हेतु अध्याय',
+        english: 'English Typing Practice Lessons'
+    };
+    document.getElementById('lessonHeading').innerText = titles[lang];
+    document.getElementById('chapterSelect').innerHTML = window.TYPING_CHAPTERS[lang].map((c, i) => `<option value="${i}">${c.title}</option>`).join('');
+    renderKeyboard(); resetLesson(); fitKeyboardToScreen();
+}
+
+function selectChapter(idx) { currentChapter = parseInt(idx, 10) || 0; resetLesson(); }
+
+function setMode(mode) {
+    currentMode = mode;
+    document.getElementById('tab-beginner').classList.toggle('active', mode === 'beginner');
+    document.getElementById('tab-advance').classList.toggle('active', mode === 'advance');
+    document.getElementById('kbViewport').style.display = mode === 'advance' ? 'none' : 'flex';
+    resetLesson();
+}
+
+function renderKeyboard() {
+    const kb = document.getElementById('visualKeyboard');
+    kb.innerHTML = '';
+    window.KB_ROWS.forEach(row => {
+        const rDiv = document.createElement('div'); rDiv.className = 'kb-row';
+        row.forEach(k => {
+            const kDiv = document.createElement('div');
+            kDiv.className = `key ${k.cls || ''}`; kDiv.dataset.en = k.en;
+            if (k.id) kDiv.id = k.id;
+            if (k.cls) kDiv.innerText = k.label;
+            else {
+                const tr = currentLang === 'krutidev' ? k.kTr : (currentLang === 'mangal' ? k.mTr : '');
+                const br = currentLang === 'krutidev' ? k.kBr : (currentLang === 'mangal' ? k.mBr : '');
+                kDiv.innerHTML = k.single
+                    ? `<span class="k-single">${k.single}</span><span class="k-tr">${tr}</span><span class="k-br">${br}</span>`
+                    : `<span class="k-tl">${k.tl}</span><span class="k-bl">${k.bl}</span><span class="k-tr">${tr}</span><span class="k-br">${br}</span>`;
+            }
+            rDiv.appendChild(kDiv);
+        });
+        kb.appendChild(rDiv);
+    });
+}
+
+function resetLesson() {
+    clearInterval(timer); isRunning = false; isFinished = false;
+    cursorIndex = 0; correctCount = 0; errorCount = 0;
+    totalTime = parseInt(document.getElementById('timeSelect').value, 10);
+    timeLeft = totalTime; updateTimerUI();
+    document.getElementById('resultBox').style.display = 'none';
+    targetChars = Array.from(window.TYPING_CHAPTERS[currentLang][currentChapter].text.trim());
+    renderText(); updateStatsUI(); highlightNextKey(); focusTyping();
+}
+
+function renderText() {
+    textDisplay.innerHTML = targetChars.map((ch, i) => {
+        if (i < cursorIndex) return `<span class="ch-done">${ch === ' ' ? ' ' : ch}</span>`;
+        if (i === cursorIndex) {
+            return ch === ' '
+                ? `<span id="c-${i}" class="ch-space-curr">&nbsp;</span> `
+                : `<span id="c-${i}" class="ch-curr">${ch}</span>`;
+        }
+        return `<span>${ch === ' ' ? ' ' : ch}</span>`;
+    }).join('');
+    const currEl = document.getElementById(`c-${cursorIndex}`);
+    if (currEl) {
+        const top = currEl.offsetTop - textDisplay.offsetTop;
+        if (top > textDisplay.scrollTop + textDisplay.clientHeight - 36 || top < textDisplay.scrollTop) {
+            textDisplay.scrollTop = Math.max(0, top - 28);
+        }
+    }
+}
+
+function updateTimerUI() {
+    const m = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+    const s = String(timeLeft % 60).padStart(2, '0');
+    document.getElementById('timerDisplay').innerText = `${m}:${s}`;
+}
+
+function updateStatsUI() {
+    const mins = Math.max((totalTime - timeLeft) / 60, 1 / 60);
+    const wpm = isRunning ? Math.max(0, Math.round((correctCount / 5) / mins)) : 0;
+    const total = correctCount + errorCount;
+    const acc = total > 0 ? Math.max(0, Math.round((correctCount / total) * 100)) : 100;
+    document.getElementById('liveWpm').innerText = wpm;
+    document.getElementById('liveAcc').innerText = acc;
+    document.getElementById('liveErr').innerText = errorCount;
+    return { wpm, acc, errorCount };
+}
+
+function flashWrong(keyEn) {
+    errorCount++; updateStatsUI();
+    const currEl = document.getElementById(`c-${cursorIndex}`);
+    if (currEl) { currEl.classList.add('ch-err-flash'); setTimeout(() => currEl.classList.remove('ch-err-flash'), 160); }
+    const kEl = document.querySelector(`.key[data-en="${CSS.escape(keyEn)}"]`);
+    if (kEl) { kEl.classList.add('key-wrong'); setTimeout(() => kEl.classList.remove('key-wrong'), 160); }
+}
+
+function tryCharInput(ch, rawKey) {
+    if (isFinished || cursorIndex >= targetChars.length) return;
+    if (!isRunning) {
+        isRunning = true;
+        timer = setInterval(() => {
+            timeLeft--; updateTimerUI(); updateStatsUI();
+            if (timeLeft <= 0) { timeLeft = 0; updateTimerUI(); finishTest(); }
+        }, 1000);
+    }
+    if (ch === targetChars[cursorIndex]) {
+        correctCount++; cursorIndex++;
+        renderText(); updateStatsUI(); highlightNextKey();
+        if (cursorIndex >= targetChars.length) finishTest();
+    } else {
+        flashWrong(rawKey);
+    }
+}
+
+hiddenInput.addEventListener('paste', (e) => e.preventDefault());
+hiddenInput.addEventListener('keydown', function(e) {
+    if (isFinished || e.isComposing) return;
+    if (['Shift','Control','Alt','Meta','CapsLock','Tab','Backspace'].includes(e.key)) { e.preventDefault(); return; }
+    if (e.code === 'Space') { e.preventDefault(); tryCharInput(' ', ' '); return; }
+    if (e.key.length === 1 && !e.ctrlKey && !e.metaKey) {
+        e.preventDefault();
+        if (currentLang === 'english') tryCharInput(e.key, e.key.toLowerCase());
+        else {
+            const map = currentLang === 'krutidev' ? window.KRUTI_MAP : window.MANGAL_MAP;
+            const mapped = map[e.key];
+            if (mapped) tryCharInput(mapped, e.key.toLowerCase());
+            else flashWrong(e.key.toLowerCase());
+        }
+    }
+});
+
+function setBeam(fingerKey, keyEl, isSpace) {
+    const glow = document.getElementById('fingerBeamGlow');
+    const core = document.getElementById('fingerBeamCore');
+    const dot = document.getElementById('fingerTipDot');
+    const stage = document.getElementById('kbStage');
+    const base = window.FINGER_ORIGINS[fingerKey];
+    if (!keyEl || !base) { glow.style.opacity = '0'; core.style.opacity = '0'; dot.style.opacity = '0'; return; }
+
+    const stRect = stage.getBoundingClientRect();
+    const kRect = keyEl.getBoundingClientRect();
+    const scale = stRect.width / 820;
+    const tx = (kRect.left + kRect.width / 2 - stRect.left) / scale;
+    const ty = (kRect.top + kRect.height * 0.55 - stRect.top) / scale;
+    const d = `M ${base.x},${base.y} Q ${(base.x + tx) / 2},${(base.y + ty) / 2 + 12} ${tx},${ty}`;
+
+    const glowColor = isSpace ? 'rgba(56,189,248,0.45)' : 'rgba(34,211,238,0.58)';
+    const coreColor = isSpace ? 'rgba(125,211,252,0.75)' : 'rgba(103,232,249,0.9)';
+
+    glow.setAttribute('d', d); glow.setAttribute('stroke', glowColor); glow.setAttribute('stroke-width', '22'); glow.style.opacity = '1';
+    core.setAttribute('d', d); core.setAttribute('stroke', coreColor); core.setAttribute('stroke-width', '6'); core.style.opacity = '1';
+    dot.setAttribute('cx', tx); dot.setAttribute('cy', ty); dot.setAttribute('fill', coreColor); dot.style.opacity = '0.9';
+}
+
+function highlightNextKey() {
+    document.querySelectorAll('.key').forEach(k => k.classList.remove('key-active', 'key-shift-active'));
+    document.getElementById('shiftBeamGlow').style.opacity = '0';
+    const nextChar = targetChars[cursorIndex];
+    if (!nextChar) { document.getElementById('nextBadge').innerText = 'Done'; return; }
+
+    if (nextChar === ' ') {
+        document.getElementById('nextBadge').innerText = 'SPACE';
+        document.getElementById('fingerBadge').innerText = 'R-THUMB';
+        const kEl = document.querySelector('.key[data-en=" "]');
+        if (kEl) kEl.classList.add('key-active');
+        setBeam('r-thumb', kEl, true);
+        return;
+    }
+
+    const info = currentLang === 'english'
+        ? { en: nextChar.toLowerCase(), shift: nextChar !== nextChar.toLowerCase(), f: 'l-index' }
+        : (window.CHAR_GUIDE[currentLang]?.[nextChar] || null);
+
+    document.getElementById('nextBadge').innerText = nextChar;
+    if (!info) { document.getElementById('fingerBadge').innerText = 'Combo'; return; }
+
+    document.getElementById('fingerBadge').innerText = `${info.f.toUpperCase()}${info.shift ? ' + SHIFT' : ''}`;
+    const kEl = document.querySelector(`.key[data-en="${CSS.escape(info.en)}"]`);
+    if (kEl) kEl.classList.add('key-active');
+    setBeam(info.f, kEl, false);
+
+    if (info.shift) {
+        const shiftEl = document.getElementById(info.f.startsWith('l-') ? 'shift-r' : 'shift-l');
+        if (shiftEl) shiftEl.classList.add('key-shift-active');
+    }
+}
+
+function finishTest() {
+    if (isFinished) return;
+    isFinished = true; clearInterval(timer); isRunning = false;
+    const st = updateStatsUI();
+    const box = document.getElementById('resultBox');
+    box.style.display = 'block';
+    box.innerText = `Result — Speed: ${st.wpm} WPM | Accuracy: ${st.acc}% | Errors: ${st.errorCount}`;
+}
+
+window.addEventListener('resize', () => { fitKeyboardToScreen(); highlightNextKey(); });
+setLanguage('mangal');
