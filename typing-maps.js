@@ -122,23 +122,63 @@ window.FINGER_ORIGINS = {
 
 window.CHAR_GUIDE = {
     mangal: {
-        'क': { en:'k', shift:false, f:'r-mid' }, 'ख': { en:'k', shift:true, f:'r-mid' },
-        'र': { en:'j', shift:false, f:'r-index' }, 'प': { en:'h', shift:false, f:'r-index' },
-        'फ': { en:'h', shift:true, f:'r-index' }, 'त': { en:'l', shift:false, f:'r-ring' },
-        'च': { en:';', shift:false, f:'r-pinky' }, 'ब': { en:'y', shift:false, f:'r-index' },
-        'ग': { en:'i', shift:false, f:'r-mid' }, 'द': { en:'o', shift:false, f:'r-ring' },
-        'ह': { en:'u', shift:false, f:'r-index' }, 'ज': { en:'p', shift:false, f:'r-pinky' },
-        'म': { en:'c', shift:false, f:'l-mid' }, 'न': { en:'v', shift:false, f:'l-index' },
-        'ल': { en:'n', shift:false, f:'r-index' }, 'स': { en:'m', shift:false, f:'r-index' },
-        'ट': { en:"'", shift:false, f:'r-pinky' }, 'व': { en:'b', shift:false, f:'l-index' },
-        'ा': { en:'e', shift:false, f:'l-mid' }, 'े': { en:'s', shift:false, f:'l-ring' },
-        'ै': { en:'w', shift:false, f:'l-ring' }, 'ी': { en:'r', shift:false, f:'l-index' },
-        'ि': { en:'f', shift:false, f:'l-index' }, 'ु': { en:'g', shift:false, f:'l-index' },
-        'ू': { en:'t', shift:false, f:'l-index' }, '्': { en:'d', shift:false, f:'l-mid' },
-        'ो': { en:'a', shift:false, f:'l-pinky' }, 'ौ': { en:'q', shift:false, f:'l-pinky' },
-        'ऑ': { en:'\\', shift:true, f:'r-pinky' }, 'ॅ': { en:'w', shift:true, f:'l-ring' },
-        'ं': { en:'x', shift:false, f:'l-ring' }, 'ः': { en:'-', shift:true, f:'r-pinky' },
-        '़': { en:']', shift:false, f:'r-pinky' }, '।': { en:'.', shift:true, f:'r-ring' }
+        'अ': { en:'d', shift:true,  f:'l-mid' },
+        'आ': { en:'e', shift:true,  f:'l-mid' },
+        'इ': { en:'f', shift:true,  f:'l-index' },
+        'ई': { en:'r', shift:true,  f:'l-index' },
+        'उ': { en:'g', shift:true,  f:'l-index' },
+        'ऊ': { en:'t', shift:true,  f:'l-index' },
+        'ए': { en:'s', shift:true,  f:'l-ring' },
+        'ऐ': { en:'w', shift:true,  f:'l-ring' },
+        'ओ': { en:'a', shift:true,  f:'l-pinky' },
+        'औ': { en:'q', shift:true,  f:'l-pinky' },
+        'क': { en:'k', shift:false, f:'r-mid' },
+        'ख': { en:'k', shift:true,  f:'r-mid' },
+        'ग': { en:'i', shift:false, f:'r-mid' },
+        'घ': { en:'i', shift:true,  f:'r-mid' },
+        'च': { en:';', shift:false, f:'r-pinky' },
+        'छ': { en:';', shift:true,  f:'r-pinky' },
+        'ज': { en:'p', shift:false, f:'r-pinky' },
+        'झ': { en:'p', shift:true,  f:'r-pinky' },
+        'ट': { en:"'", shift:false, f:'r-pinky' },
+        'ठ': { en:"'", shift:true,  f:'r-pinky' },
+        'ड': { en:'[', shift:false, f:'r-pinky' },
+        'ढ': { en:'[', shift:true,  f:'r-pinky' },
+        'ण': { en:'c', shift:true,  f:'l-mid' },
+        'त': { en:'l', shift:false, f:'r-ring' },
+        'थ': { en:'l', shift:true,  f:'r-ring' },
+        'द': { en:'o', shift:false, f:'r-ring' },
+        'ध': { en:'o', shift:true,  f:'r-ring' },
+        'न': { en:'v', shift:false, f:'l-index' },
+        'प': { en:'h', shift:false, f:'r-index' },
+        'फ': { en:'h', shift:true,  f:'r-index' },
+        'ब': { en:'y', shift:false, f:'r-index' },
+        'भ': { en:'y', shift:true,  f:'r-index' },
+        'म': { en:'c', shift:false, f:'l-mid' },
+        'य': { en:'/', shift:true,  f:'r-pinky' },
+        'र': { en:'j', shift:false, f:'r-index' },
+        'ल': { en:'n', shift:false, f:'r-index' },
+        'व': { en:'b', shift:false, f:'l-index' },
+        'श': { en:'m', shift:true,  f:'r-index' },
+        'ष': { en:',', shift:true,  f:'r-mid' },
+        'स': { en:'m', shift:false, f:'r-index' },
+        'ह': { en:'u', shift:false, f:'r-index' },
+        'ा': { en:'e', shift:false, f:'l-mid' },
+        'ि': { en:'f', shift:false, f:'l-index' },
+        'ी': { en:'r', shift:false, f:'l-index' },
+        'ु': { en:'g', shift:false, f:'l-index' },
+        'ू': { en:'t', shift:false, f:'l-index' },
+        'े': { en:'s', shift:false, f:'l-ring' },
+        'ै': { en:'w', shift:false, f:'l-ring' },
+        'ो': { en:'a', shift:false, f:'l-pinky' },
+        'ौ': { en:'q', shift:false, f:'l-pinky' },
+        '्': { en:'d', shift:false, f:'l-mid' },
+        'ं': { en:'x', shift:false, f:'l-ring' },
+        'ँ': { en:'x', shift:true,  f:'l-ring' },
+        'ः': { en:'-', shift:true,  f:'r-pinky' },
+        '़': { en:']', shift:false, f:'r-pinky' },
+        '।': { en:'.', shift:true,  f:'r-ring' },
+        '?': { en:'/', shift:true,  f:'r-pinky' }
     },
     krutidev: {
         'क': { en:'d', shift:false, f:'l-mid' }, 'स': { en:'l', shift:false, f:'r-ring' },
@@ -148,7 +188,7 @@ window.CHAR_GUIDE = {
         'ा': { en:'k', shift:false, f:'r-mid' }, 'े': { en:'s', shift:false, f:'l-ring' },
         'ी': { en:'h', shift:false, f:'r-index' }, 'ि': { en:'f', shift:false, f:'l-index' },
         'ु': { en:'q', shift:false, f:'l-pinky' }, 'ू': { en:'w', shift:false, f:'l-ring' },
-        'ं': { en:'a', shift:false, f:'l-pinky' }, '।': { en:'a', shift:true, f:'l-pinky' }
+        'ं': { en:'a', shift:false, f:'l-pinky' }, '।': { en:'a', shift:true,  f:'l-pinky' }
     }
 };
 
@@ -156,26 +196,12 @@ window.KRUTI_MAP = {
     'd':'क','k':'ा','j':'र',';':'य','l':'स','g':'ह','h':'ी','f':'ि','s':'े','a':'ं','A':'।',
     'q':'ु','w':'ू','e':'म','r':'त','t':'ज','y':'ल','u':'न','i':'प','o':'व','p':'च','x':'ग','c':'ब','n':'द'
 };
-window.MANGAL_MAP = {
-    'k':'क','K':'ख','j':'र','h':'प','H':'फ','l':'त',';':'च','y':'ब','i':'ग','o':'द','u':'ह','p':'ज',
-    'c':'म','v':'न','n':'ल','m':'स',"'":'ट','b':'व','e':'ा','s':'े','w':'ै','r':'ी','f':'ि','g':'ु','t':'ू',
-    'd':'्','a':'ो','q':'ौ','x':'ं','-':'ः',']':'़','\\':'ऑ','>':'।'
-};
 
-(function syncGuides() {
-    const keyFingerMap = {};
-    window.KB_ROWS.forEach(row => row.forEach(k => { keyFingerMap[k.en] = k.f; }));
-    [['krutidev', window.KRUTI_MAP], ['mangal', window.MANGAL_MAP]].forEach(([lang, map]) => {
-        window.CHAR_GUIDE[lang] = window.CHAR_GUIDE[lang] || {};
-        Object.entries(map).forEach(([rawKey, ch]) => {
-            if (!window.CHAR_GUIDE[lang][ch]) {
-                const en = rawKey.toLowerCase();
-                window.CHAR_GUIDE[lang][ch] = {
-                    en,
-                    shift: rawKey !== en,
-                    f: keyFingerMap[en] || 'r-index'
-                };
-            }
-        });
-    });
-})();
+window.MANGAL_MAP = {
+    'D':'अ','E':'आ','F':'इ','R':'ई','G':'उ','T':'ऊ','S':'ए','W':'ऐ','A':'ओ','Q':'औ',
+    'k':'क','K':'ख','i':'ग','I':'घ',';':'च',':':'छ','p':'ज','P':'झ',"'":'ट','"':'ठ',
+    '[':'ड','{':'ढ','C':'ण','l':'त','L':'थ','o':'द','O':'ध','v':'न','h':'प','H':'फ',
+    'y':'ब','Y':'भ','c':'म','?':'य','j':'र','n':'ल','b':'व','M':'श','<':'ष','m':'स','u':'ह',
+    'e':'ा','f':'ि','r':'ी','g':'ु','t':'ू','s':'े','w':'ै','a':'ो','q':'ौ','d':'्',
+    'x':'ं','X':'ँ','-':'ः',']':'़','>':'।','/':'?'
+};
