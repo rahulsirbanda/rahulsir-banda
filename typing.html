@@ -34,7 +34,7 @@
 
         .text-box {
             background: #fff; border: 1px solid #cbd5e1; border-radius: 6px;
-            padding: 10px 14px; height: 122px; overflow-y: auto;
+            padding: 10px 14px; height: 132px; overflow-y: auto;
             font-size: clamp(1.25rem, 2vw, 1.72rem); line-height: 1.85;
             user-select: none; cursor: text; margin-bottom: 12px;
         }
@@ -48,15 +48,15 @@
         #hiddenInput { position: fixed; opacity: 0; pointer-events: none; top: -100px; }
 
         .kb-viewport { width: 100%; overflow: hidden; display: flex; justify-content: center; }
-        .kb-scaler { transform-origin: top center; width: 800px; }
-        .kb-stage { position: relative; width: 800px; padding-bottom: 185px; }
+        .kb-scaler { transform-origin: top center; width: 820px; }
+        .kb-stage { position: relative; width: 820px; padding-bottom: 175px; }
 
         .kb-chassis { background: #eceef1; border: 2px solid #d1d5db; border-radius: 18px; padding: 10px; position: relative; z-index: 1; }
         .kb-rows { display: flex; flex-direction: column; gap: 6px; }
         .kb-row { display: flex; gap: 5px; justify-content: center; }
 
         .key {
-            background: #060606; color: #fff; border-radius: 6px; width: 49px; height: 46px;
+            background: #060606; color: #fff; border-radius: 6px; width: 50px; height: 46px;
             padding: 3px 6px; position: relative; user-select: none; box-shadow: 0 2px 2px rgba(0,0,0,0.45);
             transition: transform 0.07s ease;
         }
@@ -66,36 +66,59 @@
         .k-br { position: absolute; bottom: 2px; right: 6px; font-size: 0.84rem; color: #fff; }
         .k-single { position: absolute; top: 4px; left: 7px; font-size: 0.84rem; color: #fff; font-weight: 600; }
 
-        .k-del { width: 75px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; }
-        .k-tab { width: 67px; display: flex; align-items: center; padding-left: 8px; font-size: 0.8rem; }
-        .k-caps { width: 83px; display: flex; align-items: center; padding-left: 8px; font-size: 0.74rem; }
-        .k-enter { width: 83px; display: flex; align-items: center; padding-left: 8px; font-size: 0.8rem; }
-        .k-shift-l { width: 105px; display: flex; align-items: center; padding-left: 10px; font-size: 0.82rem; }
-        .k-shift-r { width: 105px; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; font-size: 0.82rem; }
-        .k-ctrl { width: 57px; display: flex; align-items: center; padding-left: 8px; font-size: 0.78rem; }
-        .k-cmd { width: 67px; display: flex; align-items: center; padding-left: 8px; font-size: 0.78rem; }
-        .k-space { width: 290px; }
+        .k-del { width: 76px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; }
+        .k-tab { width: 68px; display: flex; align-items: center; padding-left: 8px; font-size: 0.8rem; }
+        .k-caps { width: 84px; display: flex; align-items: center; padding-left: 8px; font-size: 0.74rem; }
+        .k-enter { width: 84px; display: flex; align-items: center; padding-left: 8px; font-size: 0.8rem; }
+        .k-shift-l { width: 106px; display: flex; align-items: center; padding-left: 10px; font-size: 0.82rem; }
+        .k-shift-r { width: 106px; display: flex; align-items: center; justify-content: flex-end; padding-right: 10px; font-size: 0.82rem; }
+        .k-ctrl { width: 58px; display: flex; align-items: center; padding-left: 8px; font-size: 0.78rem; }
+        .k-cmd { width: 68px; display: flex; align-items: center; padding-left: 8px; font-size: 0.78rem; }
+        .k-space { width: 298px; }
 
-        .key-active { background: #a8282b !important; box-shadow: 0 0 12px rgba(168,40,43,0.92); }
-        .key-shift-active { background: #d97706 !important; box-shadow: 0 0 12px rgba(217,119,6,0.92); }
+        .key-active { background: #a8282b !important; box-shadow: 0 0 14px rgba(168,40,43,0.95); }
+        .key-shift-active { background: #d97706 !important; box-shadow: 0 0 14px rgba(217,119,6,0.95); }
         .key-pressed { transform: translateY(3px) scale(0.97) !important; }
 
-        .beam-overlay { position: absolute; inset: 0; width: 800px; height: 430px; pointer-events: none; z-index: 8; }
-        .beam-line { fill: none; stroke-linecap: round; opacity: 0; transition: opacity 0.12s ease; }
-
+        /* Video-style translucent hands blended over keyboard & extending below */
         .hands-img {
-            position: absolute; top: 122px; left: 50%; transform: translateX(-54%) scale(1.22);
+            position: absolute;
+            top: 98px;
+            left: 50%;
+            transform: translateX(-50%) scale(1.14);
             transform-origin: top center;
-            width: 820px; height: 310px; object-fit: contain; pointer-events: none; z-index: 12;
-            mix-blend-mode: multiply; opacity: 0.92;
+            width: 820px;
+            height: 335px;
+            object-fit: contain;
+            pointer-events: none;
+            z-index: 12;
+            mix-blend-mode: multiply;
+            opacity: 0.72;
         }
         .hands-fallback {
-            position: absolute; top: 122px; left: 50%; transform: translateX(-54%) scale(1.22);
+            position: absolute;
+            top: 98px;
+            left: 50%;
+            transform: translateX(-50%) scale(1.14);
             transform-origin: top center;
-            width: 820px; height: 310px; pointer-events: none; z-index: 12;
+            width: 820px;
+            height: 335px;
+            pointer-events: none;
+            z-index: 12;
         }
         .finger-anim { transform-box: fill-box; transform-origin: 50% 90%; transition: transform 0.14s ease; }
         .finger-lift { transform: translateY(-12px); }
+
+        .beam-overlay {
+            position: absolute;
+            inset: 0;
+            width: 820px;
+            height: 433px;
+            pointer-events: none;
+            z-index: 14;
+            mix-blend-mode: screen;
+        }
+        .beam-line { fill: none; stroke-linecap: round; opacity: 0; transition: opacity 0.12s ease; }
 
         .actions { display: flex; justify-content: center; gap: 10px; margin-top: 6px; }
         .actions button { border: none; border-radius: 4px; padding: 7px 18px; font-weight: 700; color: #fff; cursor: pointer; }
@@ -113,8 +136,8 @@
         <a href="o-level-mock.html">O-Level Mock</a>
     </div>
     <div class="controls-group">
-        <button class="active" id="btn-krutidev" onclick="setLanguage('krutidev')">Kruti Dev 010</button>
-        <button id="btn-mangal" onclick="setLanguage('mangal')">Mangal Inscript</button>
+        <button id="btn-krutidev" onclick="setLanguage('krutidev')">Kruti Dev 010</button>
+        <button class="active" id="btn-mangal" onclick="setLanguage('mangal')">Mangal Inscript</button>
         <button id="btn-english" onclick="setLanguage('english')">English</button>
         <button class="active" id="tab-beginner" onclick="setMode('beginner')">Guide</button>
         <button id="tab-advance" onclick="setMode('advance')">Blind</button>
@@ -130,7 +153,7 @@
 
 <div class="wrap">
     <div class="card">
-        <h2 class="title" id="lessonHeading">हिन्दी कृति देव टाइपिंग सीखने हेतु अध्याय</h2>
+        <h2 class="title" id="lessonHeading">हिन्दी मंगल/यूनिकोड टाइपिंग सीखने हेतु अध्याय</h2>
         <div class="stats">
             <div>Time: <span id="timerDisplay">05:00</span></div>
             <div>Speed: <span id="liveWpm">0</span> WPM</div>
@@ -139,7 +162,7 @@
             <div>Next: <span id="nextBadge">-</span> (<span id="fingerBadge">-</span>)</div>
         </div>
 
-        <div class="text-box krutidev" id="textDisplay" tabindex="0"></div>
+        <div class="text-box mangal" id="textDisplay" tabindex="0"></div>
         <textarea id="hiddenInput" spellcheck="false" autocomplete="off"></textarea>
 
         <div class="kb-viewport" id="kbViewport">
@@ -147,16 +170,10 @@
                 <div class="kb-stage" id="kbStage">
                     <div class="kb-chassis"><div class="kb-rows" id="visualKeyboard"></div></div>
 
-                    <svg class="beam-overlay" viewBox="0 0 800 430">
-                        <defs><filter id="glowBlur" x="-35%" y="-35%" width="170%" height="170%"><feGaussianBlur stdDeviation="8" /></filter></defs>
-                        <path id="cyanBeam" class="beam-line" stroke="rgba(34,211,238,0.58)" stroke-width="28" filter="url(#glowBlur)" />
-                        <path id="shiftBeam" class="beam-line" stroke="rgba(245,158,11,0.48)" stroke-width="22" filter="url(#glowBlur)" />
-                    </svg>
-
                     <img src="hands-overlay.png" alt="Hands" class="hands-img" id="handsImg"
                          onerror="this.style.display='none'; document.getElementById('handsFallback').style.display='block';">
 
-                    <svg class="hands-fallback" id="handsFallback" viewBox="0 0 760 295" style="display:none;">
+                    <svg class="hands-fallback" id="handsFallback" viewBox="0 0 820 335" style="display:none;">
                         <defs>
                             <filter id="handBlur" x="-15%" y="-15%" width="130%" height="130%"><feGaussianBlur stdDeviation="3" /></filter>
                             <linearGradient id="skinTone" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -165,19 +182,31 @@
                             </linearGradient>
                         </defs>
                         <g filter="url(#handBlur)">
-                            <path fill="url(#skinTone)" d="M 120,295 L 138,155 Q 165,126 225,125 Q 275,126 294,165 L 312,295 Z" />
-                            <g class="finger-anim" id="f-l-pinky"><path fill="#cfb0a7" fill-opacity="0.65" d="M 134,165 L 132,96 Q 145,78 158,96 L 158,165 Z" /></g>
-                            <g class="finger-anim" id="f-l-ring"><path fill="#cfb0a7" fill-opacity="0.65" d="M 164,160 L 168,62 Q 182,44 196,62 L 194,160 Z" /></g>
-                            <g class="finger-anim" id="f-l-mid"><path fill="#cfb0a7" fill-opacity="0.65" d="M 198,158 L 204,52 Q 219,34 234,52 L 230,158 Z" /></g>
-                            <g class="finger-anim" id="f-l-index"><path fill="#cfb0a7" fill-opacity="0.65" d="M 234,162 L 242,72 Q 256,56 270,74 L 262,164 Z" /></g>
-                            <g class="finger-anim" id="f-l-thumb"><path fill="#cfb0a7" fill-opacity="0.65" d="M 276,152 Q 326,122 352,135 L 296,178 Z" /></g>
-                            <path fill="url(#skinTone)" d="M 448,295 L 466,165 Q 485,126 535,125 Q 595,126 622,155 L 640,295 Z" />
-                            <g class="finger-anim" id="f-r-thumb"><path fill="#cfb0a7" fill-opacity="0.65" d="M 484,152 Q 434,122 408,135 L 464,178 Z" /></g>
-                            <g class="finger-anim" id="f-r-index"><path fill="#cfb0a7" fill-opacity="0.65" d="M 498,164 L 490,74 Q 504,56 518,72 L 526,162 Z" /></g>
-                            <g class="finger-anim" id="f-r-mid"><path fill="#cfb0a7" fill-opacity="0.65" d="M 530,158 L 526,52 Q 541,34 556,52 L 562,158 Z" /></g>
-                            <g class="finger-anim" id="f-r-ring"><path fill="#cfb0a7" fill-opacity="0.65" d="M 566,160 L 564,62 Q 578,44 592,62 L 596,160 Z" /></g>
-                            <g class="finger-anim" id="f-r-pinky"><path fill="#cfb0a7" fill-opacity="0.65" d="M 602,165 L 602,96 Q 615,78 628,96 L 626,165 Z" /></g>
+                            <path fill="url(#skinTone)" d="M 145,335 L 165,175 Q 192,142 252,140 Q 304,142 324,185 L 342,335 Z" />
+                            <g class="finger-anim" id="f-l-pinky"><path fill="#cfb0a7" fill-opacity="0.65" d="M 162,185 L 160,112 Q 174,92 188,112 L 188,185 Z" /></g>
+                            <g class="finger-anim" id="f-l-ring"><path fill="#cfb0a7" fill-opacity="0.65" d="M 194,180 L 198,74 Q 213,54 228,74 L 226,180 Z" /></g>
+                            <g class="finger-anim" id="f-l-mid"><path fill="#cfb0a7" fill-opacity="0.65" d="M 230,178 L 236,64 Q 252,44 268,64 L 264,178 Z" /></g>
+                            <g class="finger-anim" id="f-l-index"><path fill="#cfb0a7" fill-opacity="0.65" d="M 268,182 L 276,88 Q 291,70 306,88 L 298,184 Z" /></g>
+                            <g class="finger-anim" id="f-l-thumb"><path fill="#cfb0a7" fill-opacity="0.65" d="M 312,170 Q 364,138 392,152 L 334,198 Z" /></g>
+
+                            <path fill="url(#skinTone)" d="M 478,335 L 496,185 Q 516,142 568,140 Q 628,142 655,175 L 675,335 Z" />
+                            <g class="finger-anim" id="f-r-thumb"><path fill="#cfb0a7" fill-opacity="0.65" d="M 508,170 Q 456,138 428,152 L 486,198 Z" /></g>
+                            <g class="finger-anim" id="f-r-index"><path fill="#cfb0a7" fill-opacity="0.65" d="M 522,184 L 514,88 Q 529,70 544,88 L 552,182 Z" /></g>
+                            <g class="finger-anim" id="f-r-mid"><path fill="#cfb0a7" fill-opacity="0.65" d="M 556,178 L 552,64 Q 568,44 584,64 L 590,178 Z" /></g>
+                            <g class="finger-anim" id="f-r-ring"><path fill="#cfb0a7" fill-opacity="0.65" d="M 594,180 L 592,74 Q 607,54 622,74 L 626,180 Z" /></g>
+                            <g class="finger-anim" id="f-r-pinky"><path fill="#cfb0a7" fill-opacity="0.65" d="M 632,185 L 632,112 Q 646,92 660,112 L 658,185 Z" /></g>
                         </g>
+                    </svg>
+
+                    <svg class="beam-overlay" id="beamSvg" viewBox="0 0 820 433">
+                        <defs>
+                            <filter id="glowBlur" x="-35%" y="-35%" width="170%" height="170%">
+                                <feGaussianBlur stdDeviation="10" />
+                            </filter>
+                        </defs>
+                        <path id="cyanBeamGlow" class="beam-line" stroke="rgba(34,211,238,0.65)" stroke-width="46" filter="url(#glowBlur)" />
+                        <path id="cyanBeamCore" class="beam-line" stroke="rgba(103,232,249,0.45)" stroke-width="24" />
+                        <path id="shiftBeamGlow" class="beam-line" stroke="rgba(245,158,11,0.55)" stroke-width="34" filter="url(#glowBlur)" />
                     </svg>
                 </div>
             </div>
@@ -192,19 +221,20 @@
 </div>
 
 <script>
-    let currentLang = 'krutidev', currentMode = 'beginner', currentChapter = 0;
+    let currentLang = 'mangal', currentMode = 'beginner', currentChapter = 0;
     let timer = null, timeLeft = 300, totalTime = 300, isRunning = false, isFinished = false;
     let targetWords = [], totalTypedChars = 0, totalCharErrors = 0;
 
     const chapters = {
+        mangal: [
+            { title: "पाठ 1: कर पर कतर चकर रोक", text: "कर कर कर कर पर पुर पर पर पर कतर कतर कतर कतर कतर चकर चकर चकर चकर रोक रोक रोक रोक चेर चेर चेर चेर कोच कोच कोच कोच कोच रुक रुक रुक चोट चोट चोट चोट तोर तोर तोर कुर कुर कुर चुप चुप चुप चुप टक टक टक टक कच् कच् कच् कच्छ कच्छ कच्छ किर किर टरक टरक टरक टरक किर किर टोक टोक टोक टोक चोर चिचि विचि चोच चोच" },
+            { title: "पाठ 2: बग दज हग जद", text: "बग बग बग बग दज दज दज दज हग हग हग हग जद जद जद जद बह बह बह बह गज गज गज गज" },
+            { title: "अभ्यास: वाक्य", text: "कमल का घर पास है। अमन कल बहार गया था। समय पर अपना काम पूरा कर। गगन और नमन ने मिलकर पाठ याद किया।" }
+        ],
         krutidev: [
             { title: "पाठ 1: कस कर यस हस", text: "कस कस कस कस कर कर कर कर यस यस यस यस हस हस हस हस कह कह कह कह हक हक हक हक यह यह यह यह कार कार कार कार" },
             { title: "पाठ 2: कि रि यि हि", text: "कि कि कि कि रि रि रि रि यि यि यि यि हि हि हि हि सिर सिर सिर सिर किस किस किस किस हरि हरि हरि हरि" },
             { title: "अभ्यास: वाक्य", text: "रवि और हरि का घर पास है। यह किताब किसकी है। राम का मन बहुत शांत है। सीता ने कहा कि कल हम वन चलेंगे।" }
-        ],
-        mangal: [
-            { title: "पाठ 1: कर पर तर चर", text: "कर कर कर कर पर पर पर पर कतर कतर कतर कतर चकर चकर चकर रोक रोक रोक रोक चेर चेर चेर कोच कोच कोच" },
-            { title: "अभ्यास: वाक्य", text: "कमल का घर पास है। अमन कल बहार गया था। समय पर अपना काम पूरा कर। गगन और नमन ने मिलकर पाठ याद किया।" }
         ],
         english: [
             { title: "Lesson 1: Home Row", text: "asdf jkl; asdf jkl; dad sad lad ask all fall salad flask add jkl; asdf fad glass hall shall" },
@@ -286,19 +316,48 @@
     ];
 
     const fingerOrigins = {
-        'l-pinky': { x: 155, y: 245 },
-        'l-ring':  { x: 205, y: 230 },
-        'l-mid':   { x: 255, y: 222 },
-        'l-index': { x: 305, y: 232 },
-        'l-thumb': { x: 350, y: 265 },
-        'r-thumb': { x: 455, y: 265 },
-        'r-index': { x: 505, y: 232 },
-        'r-mid':   { x: 555, y: 222 },
-        'r-ring':  { x: 605, y: 230 },
-        'r-pinky': { x: 655, y: 245 }
+        'l-pinky': { x: 172, y: 295 },
+        'l-ring':  { x: 215, y: 270 },
+        'l-mid':   { x: 256, y: 258 },
+        'l-index': { x: 298, y: 270 },
+        'l-thumb': { x: 355, y: 315 },
+        'r-thumb': { x: 465, y: 315 },
+        'r-index': { x: 522, y: 270 },
+        'r-mid':   { x: 564, y: 258 },
+        'r-ring':  { x: 605, y: 270 },
+        'r-pinky': { x: 648, y: 295 }
     };
 
     const CHAR_GUIDE = {
+        mangal: {
+            'क': { en:'k', shift:false, f:'r-mid' },
+            'ख': { en:'k', shift:true,  f:'r-mid' },
+            'र': { en:'j', shift:false, f:'r-index' },
+            'प': { en:'h', shift:false, f:'r-index' },
+            'फ': { en:'h', shift:true,  f:'r-index' },
+            'त': { en:'l', shift:false, f:'r-ring' },
+            'च': { en:';', shift:false, f:'r-pinky' },
+            'ब': { en:'y', shift:false, f:'r-index' },
+            'ग': { en:'i', shift:false, f:'r-mid' },
+            'द': { en:'o', shift:false, f:'r-ring' },
+            'ह': { en:'u', shift:false, f:'r-index' },
+            'ज': { en:'p', shift:false, f:'r-pinky' },
+            'म': { en:'c', shift:false, f:'l-mid' },
+            'न': { en:'v', shift:false, f:'l-index' },
+            'ल': { en:'n', shift:false, f:'r-index' },
+            'स': { en:'m', shift:false, f:'r-index' },
+            'ट': { en:"'", shift:false, f:'r-pinky' },
+            'व': { en:'b', shift:false, f:'l-index' },
+            'ा': { en:'e', shift:false, f:'l-mid' },
+            'े': { en:'s', shift:false, f:'l-ring' },
+            'ै': { en:'w', shift:false, f:'l-ring' },
+            'ी': { en:'r', shift:false, f:'l-index' },
+            'ि': { en:'f', shift:false, f:'l-index' },
+            'ु': { en:'g', shift:false, f:'l-index' },
+            'ू': { en:'t', shift:false, f:'l-index' },
+            '्': { en:'d', shift:false, f:'l-mid' },
+            '।': { en:'.', shift:true,  f:'r-ring' }
+        },
         krutidev: {
             'क': { en:'d', shift:false, f:'l-mid' },
             'स': { en:'l', shift:false, f:'r-ring' },
@@ -325,30 +384,6 @@
             'ू': { en:'w', shift:false, f:'l-ring' },
             'ं': { en:'a', shift:false, f:'l-pinky' },
             '।': { en:'a', shift:true,  f:'l-pinky' }
-        },
-        mangal: {
-            'क': { en:'k', shift:false, f:'r-mid' },
-            'र': { en:'j', shift:false, f:'r-index' },
-            'प': { en:'h', shift:false, f:'r-index' },
-            'त': { en:'l', shift:false, f:'r-ring' },
-            'च': { en:';', shift:false, f:'r-pinky' },
-            'ब': { en:'y', shift:false, f:'r-index' },
-            'ग': { en:'i', shift:false, f:'r-mid' },
-            'द': { en:'o', shift:false, f:'r-ring' },
-            'ह': { en:'u', shift:false, f:'r-index' },
-            'ज': { en:'p', shift:false, f:'r-pinky' },
-            'म': { en:'c', shift:false, f:'l-mid' },
-            'न': { en:'v', shift:false, f:'l-index' },
-            'ल': { en:'n', shift:false, f:'r-index' },
-            'स': { en:'m', shift:false, f:'r-index' },
-            'ा': { en:'e', shift:false, f:'l-mid' },
-            'े': { en:'s', shift:false, f:'l-ring' },
-            'ै': { en:'w', shift:false, f:'l-ring' },
-            'ी': { en:'r', shift:false, f:'l-index' },
-            'ि': { en:'f', shift:false, f:'l-index' },
-            'ु': { en:'g', shift:false, f:'l-index' },
-            'ू': { en:'t', shift:false, f:'l-index' },
-            '।': { en:'.', shift:true,  f:'r-ring' }
         }
     };
 
@@ -378,7 +413,7 @@
         const viewport = document.getElementById('kbViewport');
         const scaler = document.getElementById('kbScaler');
         const stage = document.getElementById('kbStage');
-        const scale = Math.min(1, (viewport.clientWidth - 4) / 800);
+        const scale = Math.min(1, (viewport.clientWidth - 4) / 820);
         scaler.style.transform = `scale(${scale})`;
         viewport.style.height = `${Math.round(stage.offsetHeight * scale)}px`;
     }
@@ -542,20 +577,28 @@
         });
     }
 
-    function setBeam(beamId, fingerKey, keyEl) {
-        const beam = document.getElementById(beamId);
+    function setBeam(glowId, coreId, fingerKey, keyEl) {
+        const glow = document.getElementById(glowId);
+        const core = coreId ? document.getElementById(coreId) : null;
         const stage = document.getElementById('kbStage');
         const base = fingerOrigins[fingerKey];
-        if (!keyEl || !base) { beam.style.opacity = '0'; return; }
+        if (!keyEl || !base) {
+            glow.style.opacity = '0';
+            if (core) core.style.opacity = '0';
+            return;
+        }
         const stRect = stage.getBoundingClientRect();
         const kRect = keyEl.getBoundingClientRect();
-        const scale = stRect.width / 800;
+        const scale = stRect.width / 820;
         const tx = (kRect.left + kRect.width / 2 - stRect.left) / scale;
-        const ty = (kRect.top + kRect.height * 0.72 - stRect.top) / scale;
-        const cx = (base.x + tx) / 2;
-        const cy = (base.y + ty) / 2 + 14;
-        beam.setAttribute('d', `M ${base.x},${base.y} Q ${cx},${cy} ${tx},${ty}`);
-        beam.style.opacity = '1';
+        const ty = (kRect.top + kRect.height * 0.65 - stRect.top) / scale;
+        const d = `M ${base.x},${base.y} L ${tx},${ty}`;
+        glow.setAttribute('d', d);
+        glow.style.opacity = '1';
+        if (core) {
+            core.setAttribute('d', d);
+            core.style.opacity = '1';
+        }
     }
 
     function resolveGuide(nextChar) {
@@ -578,8 +621,9 @@
     function highlightNextKey() {
         document.querySelectorAll('.key').forEach(k => k.classList.remove('key-active', 'key-shift-active'));
         document.querySelectorAll('.finger-anim').forEach(g => g.classList.remove('finger-lift'));
-        document.getElementById('cyanBeam').style.opacity = '0';
-        document.getElementById('shiftBeam').style.opacity = '0';
+        document.getElementById('cyanBeamGlow').style.opacity = '0';
+        document.getElementById('cyanBeamCore').style.opacity = '0';
+        document.getElementById('shiftBeamGlow').style.opacity = '0';
 
         const fullStr = targetWords.join(' ');
         const typed = hiddenInput.value;
@@ -601,7 +645,7 @@
         const kEl = document.querySelector(`.key[data-en="${CSS.escape(info.en)}"]`);
         if (kEl) kEl.classList.add('key-active');
         document.getElementById(`f-${foundFinger}`)?.classList.add('finger-lift');
-        setBeam('cyanBeam', foundFinger, kEl);
+        setBeam('cyanBeamGlow', 'cyanBeamCore', foundFinger, kEl);
 
         if (info.shift) {
             const isLeft = foundFinger.startsWith('l-');
@@ -609,7 +653,7 @@
             const shiftFinger = isLeft ? 'r-pinky' : 'l-pinky';
             if (shiftEl) shiftEl.classList.add('key-shift-active');
             document.getElementById(`f-${shiftFinger}`)?.classList.add('finger-lift');
-            setBeam('shiftBeam', shiftFinger, shiftEl);
+            setBeam('shiftBeamGlow', null, shiftFinger, shiftEl);
         }
     }
 
@@ -647,7 +691,7 @@
     }
 
     window.addEventListener('resize', () => { fitKeyboardToScreen(); highlightNextKey(); });
-    setLanguage('krutidev');
+    setLanguage('mangal');
 </script>
 </body>
 </html>
