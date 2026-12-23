@@ -31,12 +31,22 @@
         '0174': '®'
     };
 
+    const CHAR_TO_ALT = Object.fromEntries(
+        Object.entries(ALT_NUMPAD_MAP).map(([code, ch]) => [ch, `Alt+${code}`])
+    );
+
     const NUMPAD_CODE_TO_DIGIT = {
         Numpad0: '0', Numpad1: '1', Numpad2: '2', Numpad3: '3', Numpad4: '4',
         Numpad5: '5', Numpad6: '6', Numpad7: '7', Numpad8: '8', Numpad9: '9'
     };
 
     const getEl = (id) => document.getElementById(id);
+
+    const escapeHtml = (str) => String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
 
     function resetAltState() {
         altBuffer = '';
@@ -133,8 +143,8 @@
                     const tr = currentLang === 'krutidev' ? (k.kTr || '') : (currentLang === 'mangal' ? (k.mTr || '') : '');
                     const br = currentLang === 'krutidev' ? (k.kBr || '') : (currentLang === 'mangal' ? (k.mBr || '') : '');
                     kDiv.innerHTML = k.single
-                        ? `<span class="k-single">${k.single}</span><span class="k-tr">${tr}</span><span class="k-br">${br}</span>`
-                        : `<span class="k-tl">${k.tl || ''}</span><span class="k-bl">${k.bl || ''}</span><span class="k-tr">${tr}</span><span class="k-br">${br}</span>`;
+                        ? `<span class="k-single">${escapeHtml(k.single)}</span><span class="k-tr">${escapeHtml(tr)}</span><span class="k-br">${escapeHtml(br)}</span>`
+                        : `<span class="k-tl">${escapeHtml(k.tl || '')}</span><span class="k-bl">${escapeHtml(k.bl || '')}</span><span class="k-tr">${escapeHtml(tr)}</span><span class="k-br">${escapeHtml(br)}</span>`;
                 }
                 rDiv.appendChild(kDiv);
             });
@@ -142,17 +152,62 @@
         });
     }
 
+    function renderPassageCodes() {
+        const box = getEl('passageCodesBox');
+        if (!box) return;
+
+        const seen = new Set();
+        const items = [];
+
+        for (const ch of targetChars) {
+            if (!ch || ch === ' ' || ch === '\n' || seen.has(ch)) continue;
+            seen.add(ch);
+
+            if (CHAR_TO_ALT[ch]) {
+                items.push({ ch, code: CHAR_TO_ALT[ch], isAlt: true });
+                continue;
+            }
+            if (window.ALT_CODE_HINTS?.[ch]) {
+                items.push({ ch, code: window.ALT_CODE_HINTS[ch], isAlt: true });
+                continue;
+            }
+
+            if (currentLang === 'english') continue;
+
+            const info = window.CHAR_GUIDE?.[currentLang]?.[ch];
+            if (info) {
+                const keyLabel = `${info.shift ? 'Shift + ' : ''}${String(info.en).toUpperCase()}`;
+                items.push({ ch, code: keyLabel, isAlt: false });
+            } else {
+                items.push({ ch, code: 'Combo', isAlt: true });
+            }
+        }
+
+        if (!items.length) {
+            box.innerHTML = '';
+            return;
+        }
+
+        const label = customPassageActive ? 'Custom Text Codes:' : 'Is Chapter Ke Codes:';
+        box.innerHTML =
+            `<span class="codes-title">${escapeHtml(label)}</span>` +
+            items.map((it) =>
+                `<span class="code-pill ${it.isAlt ? 'alt-pill' : ''}">` +
+                `<span class="cp-ch">${escapeHtml(it.ch)}</span> = ${escapeHtml(it.code)}</span>`
+            ).join('');
+    }
+
     function renderText() {
         const textDisplay = getEl('textDisplay');
         if (!textDisplay) return;
         textDisplay.innerHTML = targetChars.map((ch, i) => {
-            if (i < cursorIndex) return `<span class="ch-done">${ch === ' ' ? ' ' : ch}</span>`;
+            if (i < cursorIndex) return `<span class="ch-done">${ch === ' ' ? ' ' : escapeHtml(ch)}</span>`;
             if (i === cursorIndex) {
                 return ch === ' '
                     ? `<span id="c-${i}" class="ch-space-curr">&nbsp;</span> `
-                    : `<span id="c-${i}" class="ch-curr">${ch}</span>`;
+                    : `<span id="c-${i}" class="ch-curr">${escapeHtml(ch)}</span>`;
             }
-            return `<span>${ch === ' ' ? ' ' : ch}</span>`;
+            return `<span>${ch === ' ' ? ' ' : escapeHtml(ch)}</span>`;
         }).join('');
         const currEl = getEl(`c-${cursorIndex}`);
         if (currEl) {
@@ -221,7 +276,7 @@
 
         if (nextBadge) nextBadge.textContent = nextChar;
         if (!info) {
-            const codeHint = window.ALT_CODE_HINTS?.[nextChar];
+            const codeHint = CHAR_TO_ALT[nextChar] || window.ALT_CODE_HINTS?.[nextChar];
             if (fingerBadge) fingerBadge.textContent = codeHint ? `Code: ${codeHint}` : 'Combo';
             return;
         }
@@ -247,7 +302,7 @@
             currEl.classList.add('ch-err-flash');
             setTimeout(() => currEl.classList.remove('ch-err-flash'), 160);
         }
-        if (keyEn) {
+        if (keyEn && keyEn !== 'alt') {
             const kEl = document.querySelector(`.key[data-en="${CSS.escape(keyEn)}"]`);
             if (kEl) {
                 kEl.classList.add('key-wrong');
@@ -329,6 +384,7 @@
         const hiddenInput = getEl('hiddenInput');
         if (hiddenInput) hiddenInput.value = '';
         renderText();
+        renderPassageCodes();
         updateStatsUI();
         highlightNextKey();
         focusTyping();
@@ -376,6 +432,7 @@
         }
         const chk = getEl('customMappingToggle');
         if (chk) chk.checked = keyMappingEnabled;
+        renderPassageCodes();
         highlightNextKey();
     }
 
