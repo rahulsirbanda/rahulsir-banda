@@ -142,11 +142,26 @@
 
         .admin-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
         .sync-note { font-size: 0.86rem; color: #475569; margin-bottom: 12px; }
+        .perf-legend { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; font-size: 0.84rem; }
+        .perf-badge { padding: 4px 10px; border-radius: 999px; font-weight: 600; border: 1px solid transparent; }
+        .perf-badge.low { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+        .perf-badge.avg { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+        .perf-badge.good { background: #dcfce7; color: #166534; border-color: #86efac; }
         .table-wrap { overflow-x: auto; border: 1px solid #cbd5e1; border-radius: 8px; }
         table.report-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
         table.report-table th, table.report-table td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; text-align: left; }
         table.report-table th { background: #1e3a8a; color: #fff; white-space: nowrap; }
         table.report-table tr:nth-child(even) { background: #f8fafc; }
+
+        /* Performance highlight colors */
+        tr.perf-low { background: #fee2e2 !important; color: #991b1b; }
+        tr.perf-low td:last-child { font-weight: 700; color: #dc2626; }
+
+        tr.perf-avg { background: #fef3c7 !important; color: #92400e; }
+        tr.perf-avg td:last-child { font-weight: 700; color: #d97706; }
+
+        tr.perf-good { background: #dcfce7 !important; color: #166534; }
+        tr.perf-good td:last-child { font-weight: 700; color: #15803d; }
 
         footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 15px; margin-top: 30px; font-size: 0.88rem; }
     </style>
@@ -155,12 +170,11 @@
 
 <header>
     <h1>NIELIT O-Level Online Mock Test Portal</h1>
-    <p>Chapter-wise Practice & Previous Year Full Papers (Hindi + English) | By Rahul Yadav</p>
+    <p>Chapter-wise Practice &amp; Previous Year Full Papers (Hindi + English) | By Rahul Yadav</p>
 </header>
 
 <nav>
     <a href="index.html">Home</a>
-    
     <a href="o-level-mock.html" class="active">O-Level Mock Tests</a>
     <button type="button" class="nav-btn nav-admin" onclick="openAdminModal()">🔐 Faculty Report</button>
 </nav>
@@ -171,11 +185,11 @@
         <div class="paper-tabs">
             <div class="paper-card active" onclick="selectPaper('M1')">
                 <h3>M1-R5</h3>
-                <p>IT Tools & Network Basics</p>
+                <p>IT Tools &amp; Network Basics</p>
             </div>
             <div class="paper-card" onclick="selectPaper('M2')">
                 <h3>M2-R5</h3>
-                <p>Web Designing & Publishing</p>
+                <p>Web Designing &amp; Publishing</p>
             </div>
             <div class="paper-card" onclick="selectPaper('M3')">
                 <h3>M3-R5</h3>
@@ -188,7 +202,7 @@
         </div>
 
         <div class="panel">
-            <h2 class="section-heading" id="selectedPaperTitle">M1-R5: IT Tools & Network Basics — Mock Tests</h2>
+            <h2 class="section-heading" id="selectedPaperTitle">M1-R5: IT Tools &amp; Network Basics — Mock Tests</h2>
             <div id="missingFilesWarn" class="warn-box"></div>
 
             <h3 style="margin-bottom:10px; color:#334155;">📚 Chapter-wise Practice Tests (100 MCQs Each)</h3>
@@ -237,6 +251,11 @@
                 <button type="button" class="btn-back" style="padding:9px 16px; font-size:0.92rem;" onclick="closeAdminScreen()">← Back</button>
             </div>
         </div>
+        <div class="perf-legend">
+            <span class="perf-badge low">🔴 &lt; 40% Poor / Low</span>
+            <span class="perf-badge avg">🟡 40%–59% Average</span>
+            <span class="perf-badge good">🟢 60%+ Good</span>
+        </div>
         <p id="adminSyncInfo" class="sync-note"></p>
         <div class="table-wrap">
             <table class="report-table">
@@ -244,7 +263,7 @@
                     <tr>
                         <th>#</th>
                         <th>Student Name</th>
-                        <th>Date & Time</th>
+                        <th>Date &amp; Time</th>
                         <th>Paper / Test</th>
                         <th>Attempted</th>
                         <th>Marks (Correct)</th>
@@ -833,19 +852,26 @@
             tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:#64748b; padding:18px;">Abhi tak koi test record save nahi hua hai.</td></tr>`;
             return;
         }
-        tbody.innerHTML = list.map((r, i) => `
-            <tr>
+        tbody.innerHTML = list.map((r, i) => {
+            const pct = Number(r.percent) || 0;
+            let rowClass = 'perf-good';
+            if (pct < 40) rowClass = 'perf-low';
+            else if (pct < 60) rowClass = 'perf-avg';
+
+            return `
+            <tr class="${rowClass}">
                 <td>${i + 1}</td>
                 <td><strong>${escapeHtml(r.studentName)}</strong></td>
                 <td>${escapeHtml(r.timestamp)}</td>
                 <td>${escapeHtml(r.paper)} - ${escapeHtml(r.testName)}</td>
                 <td>${Number(r.attempted) || 0} / ${Number(r.total) || 0}</td>
-                <td style="color:#15803d; font-weight:700;">${Number(r.correct) || 0}</td>
-                <td style="color:#dc2626; font-weight:600;">${Number(r.wrong) || 0}</td>
-                <td style="color:#d97706; font-weight:600;">${Number(r.unattempted) || 0}</td>
-                <td>${Number(r.percent) || 0}%</td>
+                <td style="font-weight:700;">${Number(r.correct) || 0}</td>
+                <td style="font-weight:600;">${Number(r.wrong) || 0}</td>
+                <td style="font-weight:600;">${Number(r.unattempted) || 0}</td>
+                <td>${pct}%</td>
             </tr>
-        `).join('');
+            `;
+        }).join('');
     }
 
     function exportRecordsCSV() {
