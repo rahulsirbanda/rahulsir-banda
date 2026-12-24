@@ -120,6 +120,35 @@
             line-height: 1.68;
         }
 
+        .ai-ask-btn {
+            display: none;
+            margin-top: 10px;
+            background: #0f172a;
+            color: #facc15;
+            border: 1px solid #334155;
+            padding: 8px 14px;
+            border-radius: 7px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .ai-ask-btn:hover { background: #1e293b; }
+        .ai-ask-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+        .ai-answer-box {
+            display: none;
+            margin-top: 10px;
+            padding: 12px 15px;
+            background: #fefce8;
+            border-left: 4px solid #eab308;
+            border-radius: 6px;
+            font-family: "Noto Sans Devanagari", "Mangal", "Segoe UI", sans-serif;
+            font-size: 0.95rem;
+            color: #422006;
+            line-height: 1.72;
+            white-space: pre-line;
+        }
+
         .quiz-actions { display: flex; gap: 12px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
         .btn-submit { background: #16a34a; color: #fff; border: none; padding: 12px 26px; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; }
         .btn-back { background: #64748b; color: #fff; border: none; padding: 12px 22px; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; }
@@ -153,13 +182,10 @@
         table.report-table th { background: #1e3a8a; color: #fff; white-space: nowrap; }
         table.report-table tr:nth-child(even) { background: #f8fafc; }
 
-        /* Performance highlight colors */
         tr.perf-low { background: #fee2e2 !important; color: #991b1b; }
         tr.perf-low td:last-child { font-weight: 700; color: #dc2626; }
-
         tr.perf-avg { background: #fef3c7 !important; color: #92400e; }
         tr.perf-avg td:last-child { font-weight: 700; color: #d97706; }
-
         tr.perf-good { background: #dcfce7 !important; color: #166534; }
         tr.perf-good td:last-child { font-weight: 700; color: #15803d; }
 
@@ -311,69 +337,35 @@
     <p>&copy; 2026 Rahul Yadav | IT Computer Education Institute of Technology, Banda</p>
 </footer>
 
-<!-- Modular M1-R5 Chapter Files (100 MCQs Each) -->
-<script src="m1-ch1.js"></script>
-<script src="m1-ch2.js"></script>
-<script src="m1-ch3.js"></script>
-<script src="m1-ch4.js"></script>
-<script src="m1-ch5.js"></script>
-<script src="m1-ch6.js"></script>
-<script src="m1-ch7.js"></script>
-<script src="m1-ch8.js"></script>
-<script src="m1-ch9.js"></script>
-
-<!-- Modular M1-R5 Full Paper Files -->
+<!-- Modular M1-R5 Chapter Files -->
+<script src="m1-ch1.js"></script><script src="m1-ch2.js"></script><script src="m1-ch3.js"></script>
+<script src="m1-ch4.js"></script><script src="m1-ch5.js"></script><script src="m1-ch6.js"></script>
+<script src="m1-ch7.js"></script><script src="m1-ch8.js"></script><script src="m1-ch9.js"></script>
 <script src="m1-pyq-m1r5-11.js"></script>
 
-<!-- Modular M2-R5 Web Designing & Publishing Files (Hyphen Series) -->
-<script src="m2-ch1.js"></script>
-<script src="m2-ch2-p1.js"></script>
-<script src="m2-ch2-p2.js"></script>
-<script src="m2-ch3.js"></script>
-<script src="m2-ch4.js"></script>
-<script src="m2-ch5-p1.js"></script>
-<script src="m2-ch5-p2.js"></script>
-<script src="m2-ch6.js"></script>
-<script src="m2-ch7.js"></script>
-<script src="m2-full-100.js"></script>
-<script src="m2-pyq-m2r5-11.js"></script>
+<!-- Modular M2-R5 Files -->
+<script src="m2-ch1.js"></script><script src="m2-ch2-p1.js"></script><script src="m2-ch2-p2.js"></script>
+<script src="m2-ch3.js"></script><script src="m2-ch4.js"></script><script src="m2-ch5-p1.js"></script>
+<script src="m2-ch5-p2.js"></script><script src="m2-ch6.js"></script><script src="m2-ch7.js"></script>
+<script src="m2-full-100.js"></script><script src="m2-pyq-m2r5-11.js"></script>
 
-<!-- Modular M3-R5 Chapter Files (100 MCQs Each) -->
-<script src="m3-ch1.js"></script>
-<script src="m3-ch2.js"></script>
-<script src="m3-ch3.js"></script>
-<script src="m3-ch4.js"></script>
-<script src="m3-ch5.js"></script>
-<script src="m3-ch6.js"></script>
-<script src="m3-ch7.js"></script>
-<script src="m3-ch8.js"></script>
-<script src="m3-ch9.js"></script>
+<!-- Modular M3-R5 Files -->
+<script src="m3-ch1.js"></script><script src="m3-ch2.js"></script><script src="m3-ch3.js"></script>
+<script src="m3-ch4.js"></script><script src="m3-ch5.js"></script><script src="m3-ch6.js"></script>
+<script src="m3-ch7.js"></script><script src="m3-ch8.js"></script><script src="m3-ch9.js"></script>
+<script src="m3-aug22.js"></script><script src="m3-jan23.js"></script><script src="m3-rahulsir100.js"></script>
 
-<!-- Modular M3-R5 Full Paper Files (100 MCQs Each) -->
-<script src="m3-aug22.js"></script>
-<script src="m3-jan23.js"></script>
-<script src="m3-rahulsir100.js"></script>
-
-<!-- Modular M4-R5 IoT Chapter Files (100 MCQs Each) -->
-<script src="m4-ch1.js"></script>
-<script src="m4-ch2.js"></script>
-<script src="m4-ch3.js"></script>
-<script src="m4-ch4.js"></script>
-<script src="m4-ch5.js"></script>
-<script src="m4-ch6.js"></script>
-
-<!-- Modular M4-R5 IoT Important Points & PYQ Files (100 MCQs Each) -->
-<script src="m4-ch1-imp.js"></script>
-<script src="m4-ch2-imp.js"></script>
-<script src="m4-ch3-imp.js"></script>
-<script src="m4-ch4-imp.js"></script>
-<script src="m4-ch5-imp.js"></script>
-<script src="m4-ch6-imp.js"></script>
+<!-- Modular M4-R5 Files -->
+<script src="m4-ch1.js"></script><script src="m4-ch2.js"></script><script src="m4-ch3.js"></script>
+<script src="m4-ch4.js"></script><script src="m4-ch5.js"></script><script src="m4-ch6.js"></script>
+<script src="m4-ch1-imp.js"></script><script src="m4-ch2-imp.js"></script><script src="m4-ch3-imp.js"></script>
+<script src="m4-ch4-imp.js"></script><script src="m4-ch5-imp.js"></script><script src="m4-ch6-imp.js"></script>
 
 <script>
     const FACULTY_PASSCODE = "RAHUL@2026";
     const STORAGE_KEY = "olevel_mock_student_records_v1";
     const RESULT_SYNC_URL = "https://script.google.com/macros/s/AKfycbxpuuXG64AlgKOy80OLjjidbpbP6BWYgGUDi5J_pCUuJvBma2zJd1cW1c_GGJFe8W9zuQ/exec";
+    const aiExplainCache = {};
 
     function escapeHtml(str) {
         return String(str ?? '')
@@ -425,43 +417,27 @@
 
     const expectedFiles = {
         M1: [
-            { key: 'M1_CH1', file: 'm1-ch1.js' },
-            { key: 'M1_CH2', file: 'm1-ch2.js' },
-            { key: 'M1_CH3', file: 'm1-ch3.js' },
-            { key: 'M1_CH4', file: 'm1-ch4.js' },
-            { key: 'M1_CH5', file: 'm1-ch5.js' },
-            { key: 'M1_CH6', file: 'm1-ch6.js' },
-            { key: 'M1_CH7', file: 'm1-ch7.js' },
-            { key: 'M1_CH8', file: 'm1-ch8.js' },
-            { key: 'M1_CH9', file: 'm1-ch9.js' },
-            { key: 'M1_PYQ_M1R5_11', file: 'm1-pyq-m1r5-11.js' }
+            { key: 'M1_CH1', file: 'm1-ch1.js' }, { key: 'M1_CH2', file: 'm1-ch2.js' },
+            { key: 'M1_CH3', file: 'm1-ch3.js' }, { key: 'M1_CH4', file: 'm1-ch4.js' },
+            { key: 'M1_CH5', file: 'm1-ch5.js' }, { key: 'M1_CH6', file: 'm1-ch6.js' },
+            { key: 'M1_CH7', file: 'm1-ch7.js' }, { key: 'M1_CH8', file: 'm1-ch8.js' },
+            { key: 'M1_CH9', file: 'm1-ch9.js' }, { key: 'M1_PYQ_M1R5_11', file: 'm1-pyq-m1r5-11.js' }
         ],
         M2: [
-            { key: 'M2_CHAPTER_1', file: 'm2-ch1.js' },
-            { key: 'M2_CHAPTER_2_P1', file: 'm2-ch2-p1.js' },
-            { key: 'M2_CHAPTER_2_P2', file: 'm2-ch2-p2.js' },
-            { key: 'M2_CHAPTER_3', file: 'm2-ch3.js' },
-            { key: 'M2_CHAPTER_4', file: 'm2-ch4.js' },
-            { key: 'M2_CHAPTER_5_P1', file: 'm2-ch5-p1.js' },
-            { key: 'M2_CHAPTER_5_P2', file: 'm2-ch5-p2.js' },
-            { key: 'M2_CHAPTER_6', file: 'm2-ch6.js' },
-            { key: 'M2_CHAPTER_7', file: 'm2-ch7.js' },
-            { key: 'M2_FULL_100', file: 'm2-full-100.js' },
+            { key: 'M2_CHAPTER_1', file: 'm2-ch1.js' }, { key: 'M2_CHAPTER_2_P1', file: 'm2-ch2-p1.js' },
+            { key: 'M2_CHAPTER_2_P2', file: 'm2-ch2-p2.js' }, { key: 'M2_CHAPTER_3', file: 'm2-ch3.js' },
+            { key: 'M2_CHAPTER_4', file: 'm2-ch4.js' }, { key: 'M2_CHAPTER_5_P1', file: 'm2-ch5-p1.js' },
+            { key: 'M2_CHAPTER_5_P2', file: 'm2-ch5-p2.js' }, { key: 'M2_CHAPTER_6', file: 'm2-ch6.js' },
+            { key: 'M2_CHAPTER_7', file: 'm2-ch7.js' }, { key: 'M2_FULL_100', file: 'm2-full-100.js' },
             { key: 'M2_PYQ_M2R5_11', file: 'm2-pyq-m2r5-11.js' }
         ],
         M4: [
-            { key: 'M4_CH1', file: 'm4-ch1.js' },
-            { key: 'M4_CH2', file: 'm4-ch2.js' },
-            { key: 'M4_CH3', file: 'm4-ch3.js' },
-            { key: 'M4_CH4', file: 'm4-ch4.js' },
-            { key: 'M4_CH5', file: 'm4-ch5.js' },
-            { key: 'M4_CH6', file: 'm4-ch6.js' },
-            { key: 'M4_CH1_IMP', file: 'm4-ch1-imp.js' },
-            { key: 'M4_CH2_IMP', file: 'm4-ch2-imp.js' },
-            { key: 'M4_CH3_IMP', file: 'm4-ch3-imp.js' },
-            { key: 'M4_CH4_IMP', file: 'm4-ch4-imp.js' },
-            { key: 'M4_CH5_IMP', file: 'm4-ch5-imp.js' },
-            { key: 'M4_CH6_IMP', file: 'm4-ch6-imp.js' }
+            { key: 'M4_CH1', file: 'm4-ch1.js' }, { key: 'M4_CH2', file: 'm4-ch2.js' },
+            { key: 'M4_CH3', file: 'm4-ch3.js' }, { key: 'M4_CH4', file: 'm4-ch4.js' },
+            { key: 'M4_CH5', file: 'm4-ch5.js' }, { key: 'M4_CH6', file: 'm4-ch6.js' },
+            { key: 'M4_CH1_IMP', file: 'm4-ch1-imp.js' }, { key: 'M4_CH2_IMP', file: 'm4-ch2-imp.js' },
+            { key: 'M4_CH3_IMP', file: 'm4-ch3-imp.js' }, { key: 'M4_CH4_IMP', file: 'm4-ch4-imp.js' },
+            { key: 'M4_CH5_IMP', file: 'm4-ch5-imp.js' }, { key: 'M4_CH6_IMP', file: 'm4-ch6-imp.js' }
         ]
     };
 
@@ -469,48 +445,26 @@
         M1: {
             title: "M1-R5: IT Tools & Network Basics",
             fullHeading: "🔥 Full Paper Mock Tests (100 MCQs Each)",
-            chapters: [
-                window.M1_CH1, window.M1_CH2, window.M1_CH3, window.M1_CH4, window.M1_CH5,
-                window.M1_CH6, window.M1_CH7, window.M1_CH8, window.M1_CH9
-            ].filter(Boolean),
-            fullPapers: [
-                window.M1_PYQ_M1R5_11
-            ].filter(Boolean)
+            chapters: [window.M1_CH1, window.M1_CH2, window.M1_CH3, window.M1_CH4, window.M1_CH5, window.M1_CH6, window.M1_CH7, window.M1_CH8, window.M1_CH9].filter(Boolean),
+            fullPapers: [window.M1_PYQ_M1R5_11].filter(Boolean)
         },
         M2: {
             title: "M2-R5: Web Designing & Publishing",
             fullHeading: "🔥 Full Paper Mock Tests (100 MCQs Each)",
-            chapters: [
-                window.M2_CHAPTER_1, window.M2_CHAPTER_2_P1, window.M2_CHAPTER_2_P2,
-                window.M2_CHAPTER_3, window.M2_CHAPTER_4, window.M2_CHAPTER_5_P1,
-                window.M2_CHAPTER_5_P2, window.M2_CHAPTER_6, window.M2_CHAPTER_7
-            ].filter(Boolean),
-            fullPapers: [
-                window.M2_FULL_100,
-                window.M2_PYQ_M2R5_11
-            ].filter(Boolean)
+            chapters: [window.M2_CHAPTER_1, window.M2_CHAPTER_2_P1, window.M2_CHAPTER_2_P2, window.M2_CHAPTER_3, window.M2_CHAPTER_4, window.M2_CHAPTER_5_P1, window.M2_CHAPTER_5_P2, window.M2_CHAPTER_6, window.M2_CHAPTER_7].filter(Boolean),
+            fullPapers: [window.M2_FULL_100, window.M2_PYQ_M2R5_11].filter(Boolean)
         },
         M3: {
             title: "M3-R5: Programming through Python",
             fullHeading: "🔥 Full Paper Mock Tests (100 MCQs Each)",
-            chapters: [
-                window.M3_CH1, window.M3_CH2, window.M3_CH3, window.M3_CH4, window.M3_CH5,
-                window.M3_CH6, window.M3_CH7, window.M3_CH8, window.M3_CH9
-            ].filter(Boolean),
-            fullPapers: [
-                window.M3_AUG22, window.M3_JAN23, window.M3_RAHULSIR100
-            ].filter(Boolean)
+            chapters: [window.M3_CH1, window.M3_CH2, window.M3_CH3, window.M3_CH4, window.M3_CH5, window.M3_CH6, window.M3_CH7, window.M3_CH8, window.M3_CH9].filter(Boolean),
+            fullPapers: [window.M3_AUG22, window.M3_JAN23, window.M3_RAHULSIR100].filter(Boolean)
         },
         M4: {
             title: "M4-R5: Internet of Things (IoT)",
             fullHeading: "🔥 Important Points & PYQ Sets (100 MCQs Each)",
-            chapters: [
-                window.M4_CH1, window.M4_CH2, window.M4_CH3, window.M4_CH4, window.M4_CH5, window.M4_CH6
-            ].filter(Boolean),
-            fullPapers: [
-                window.M4_CH1_IMP, window.M4_CH2_IMP, window.M4_CH3_IMP,
-                window.M4_CH4_IMP, window.M4_CH5_IMP, window.M4_CH6_IMP
-            ].filter(Boolean)
+            chapters: [window.M4_CH1, window.M4_CH2, window.M4_CH3, window.M4_CH4, window.M4_CH5, window.M4_CH6].filter(Boolean),
+            fullPapers: [window.M4_CH1_IMP, window.M4_CH2_IMP, window.M4_CH3_IMP, window.M4_CH4_IMP, window.M4_CH5_IMP, window.M4_CH6_IMP].filter(Boolean)
         }
     };
 
@@ -537,11 +491,9 @@
         const warnBox = document.getElementById('missingFilesWarn');
         if (expectedFiles[paperKey]) {
             const missing = expectedFiles[paperKey].filter(item => !window[item.key]).map(item => item.file);
-            if (missing.length > 0) {
-                warnBox.style.display = 'block';
-                warnBox.innerHTML = `<strong>⚠️ Ye files load nahi hui hain (Naam ya code check karein):</strong> ${escapeHtml(missing.join(', '))}`;
-            } else {
-                warnBox.style.display = 'none';
+            warnBox.style.display = missing.length ? 'block' : 'none';
+            if (missing.length) {
+                warnBox.innerHTML = `<strong>⚠️ Ye files load nahi hui hain:</strong> ${escapeHtml(missing.join(', '))}`;
             }
         } else {
             warnBox.style.display = 'none';
@@ -589,25 +541,14 @@
     function sanitizeNameHint() {
         const input = document.getElementById('studentNameInput');
         const err = document.getElementById('nameError');
-        if (/[0-9]/.test(input.value)) {
-            err.innerText = 'Naam mein numbers allowed nahi hain, sirf characters likhein.';
-        } else {
-            err.innerText = '';
-        }
+        err.innerText = /[0-9]/.test(input.value) ? 'Naam mein numbers allowed nahi hain, sirf characters likhein.' : '';
     }
 
     function validateStudentName(raw) {
         const cleaned = String(raw || '').trim().replace(/\s+/g, ' ');
-        if (cleaned.length < 2) {
-            return { ok: false, msg: 'Kam se kam 2 characters ka naam dalein.' };
-        }
-        if (/[0-9]/.test(cleaned)) {
-            return { ok: false, msg: 'Naam mein numbers (0-9) allowed nahi hain.' };
-        }
-        const valid = /^[\p{L}.]+(?: [\p{L}.]+)*$/u.test(cleaned);
-        if (!valid) {
-            return { ok: false, msg: 'Sirf characters/alphabets ka naam dalein (special symbols nahi).' };
-        }
+        if (cleaned.length < 2) return { ok: false, msg: 'Kam se kam 2 characters ka naam dalein.' };
+        if (/[0-9]/.test(cleaned)) return { ok: false, msg: 'Naam mein numbers (0-9) allowed nahi hain.' };
+        if (!/^[\p{L}.]+(?: [\p{L}.]+)*$/u.test(cleaned)) return { ok: false, msg: 'Sirf characters/alphabets ka naam dalein.' };
         return { ok: true, name: cleaned };
     }
 
@@ -620,13 +561,11 @@
             return;
         }
         if (!pendingTest) return;
-
         activeStudentName = check.name;
         activeTest = pendingTest.test;
         activeTestMeta = { paper: pendingTest.paper, type: pendingTest.type, idx: pendingTest.idx };
         pendingTest = null;
         document.getElementById('nameModal').style.display = 'none';
-
         launchQuizScreen();
     }
 
@@ -644,7 +583,7 @@
         document.getElementById('questionsContainer').innerHTML = activeTest.questions.map((item, qIdx) => {
             const opts = Array.isArray(item.opts) && item.opts.length ? item.opts : ['(Option missing)'];
             return `
-                <div class="question-card">
+                <div class="question-card" id="qcard-${qIdx}">
                     <div class="q-text">${formatQuestionText(item.q)}</div>
                     <div class="options">
                         ${opts.map((opt, oIdx) => `
@@ -656,6 +595,8 @@
                         `).join('')}
                     </div>
                     ${item.exp ? `<div class="exp-box" id="exp-${qIdx}"><strong>💡 व्याख्या (Explanation):</strong> ${escapeHtml(item.exp)}</div>` : ''}
+                    <button type="button" class="ai-ask-btn" id="ai-btn-${qIdx}" onclick="askAiForQuestion(${qIdx})">🤖 AI से आसान हिंदी में समझें</button>
+                    <div class="ai-answer-box" id="ai-box-${qIdx}"></div>
                 </div>
             `;
         }).join('');
@@ -678,14 +619,58 @@
         document.getElementById('timerText').innerText = `${m}:${s}`;
     }
 
+    async function askAiForQuestion(qIdx) {
+        const item = activeTest?.questions?.[qIdx];
+        const box = document.getElementById(`ai-box-${qIdx}`);
+        const btn = document.getElementById(`ai-btn-${qIdx}`);
+        if (!item || !box) return;
+
+        const selected = document.querySelector(`input[name="q${qIdx}"]:checked`);
+        const chosenIdx = selected ? parseInt(selected.value, 10) : -1;
+        const chosenText = chosenIdx >= 0 ? (item.opts?.[chosenIdx] || '') : 'Unattempted';
+        const correctText = Number.isInteger(item.ans) ? (item.opts?.[item.ans] || '') : '';
+        const cacheKey = `${activeTestMeta.paper}_${activeTest.name || 'test'}_${qIdx}_${chosenIdx}`;
+
+        box.style.display = 'block';
+        if (aiExplainCache[cacheKey]) {
+            box.innerHTML = `<strong>🤖 AI Tutor:</strong> ${escapeHtml(aiExplainCache[cacheKey])}`;
+            return;
+        }
+
+        box.innerHTML = '⏳ AI आसान हिंदी में व्याख्या तैयार कर रहा है...';
+        if (btn) btn.disabled = true;
+
+        try {
+            const res = await fetch(RESULT_SYNC_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({
+                    action: 'explain_question',
+                    paper: activeTestMeta.paper,
+                    question: item.q,
+                    options: item.opts || [],
+                    studentAnswer: chosenText,
+                    correctAnswer: correctText,
+                    baseExplanation: item.exp || ''
+                })
+            });
+            const data = await res.json();
+            const reply = data?.explanation || item.exp || 'व्याख्या उपलब्ध नहीं है।';
+            aiExplainCache[cacheKey] = reply;
+            box.innerHTML = `<strong>🤖 AI Tutor:</strong> ${escapeHtml(reply)}`;
+        } catch {
+            const fallback = item.exp || 'अभी AI सर्वर से कनेक्ट नहीं हो पाया; कृपया थोड़ी देर बाद कोशिश करें।';
+            box.innerHTML = `<strong>💡 Basic Explanation:</strong> ${escapeHtml(fallback)}`;
+        } finally {
+            if (btn) btn.disabled = false;
+        }
+    }
+
     async function submitQuiz() {
         clearInterval(timer);
         if (!activeTest || !Array.isArray(activeTest.questions)) return;
 
-        let correct = 0;
-        let wrong = 0;
-        let unattempted = 0;
-        let attempted = 0;
+        let correct = 0, wrong = 0, unattempted = 0, attempted = 0;
         const total = activeTest.questions.length;
 
         activeTest.questions.forEach((item, qIdx) => {
@@ -713,13 +698,13 @@
             }
 
             document.querySelectorAll(`input[name="q${qIdx}"]`).forEach(inp => { inp.disabled = true; });
-
             const expEl = document.getElementById(`exp-${qIdx}`);
             if (expEl) expEl.style.display = 'block';
+            const aiBtn = document.getElementById(`ai-btn-${qIdx}`);
+            if (aiBtn) aiBtn.style.display = 'inline-block';
         });
 
         const percent = total ? Math.round((correct / total) * 100) : 0;
-
         document.getElementById('resScore').innerText = `${correct}/${total}`;
         document.getElementById('resPercent').innerText = `${percent}%`;
         document.getElementById('resAttempted').innerText = `${attempted}/${total}`;
@@ -736,12 +721,7 @@
                 timestamp: new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }),
                 paper: activeTestMeta.paper,
                 testName: activeTest.name || 'Mock Test',
-                attempted,
-                total,
-                correct,
-                wrong,
-                unattempted,
-                percent
+                attempted, total, correct, wrong, unattempted, percent
             };
             saveLocalRecord(record);
             hasSubmittedCurrent = true;
@@ -768,12 +748,9 @@
 
     function getLocalRecords() {
         try {
-            const raw = localStorage.getItem(STORAGE_KEY);
-            const parsed = JSON.parse(raw || '[]');
+            const parsed = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
             return Array.isArray(parsed) ? parsed : [];
-        } catch {
-            return [];
-        }
+        } catch { return []; }
     }
 
     function saveLocalRecord(record) {
@@ -790,13 +767,10 @@
         input.focus();
     }
 
-    function closeAdminModal() {
-        document.getElementById('adminModal').style.display = 'none';
-    }
+    function closeAdminModal() { document.getElementById('adminModal').style.display = 'none'; }
 
     function verifyAdminCode() {
-        const entered = document.getElementById('adminPassInput').value;
-        if (entered !== FACULTY_PASSCODE) {
+        if (document.getElementById('adminPassInput').value !== FACULTY_PASSCODE) {
             document.getElementById('adminError').innerText = 'Galat code/password! Dobara try karein.';
             return;
         }
@@ -817,13 +791,11 @@
     async function refreshAdminRecords() {
         const localList = getLocalRecords();
         adminRecordsCache = [...localList];
-
         if (!RESULT_SYNC_URL) {
             document.getElementById('adminSyncInfo').innerText = 'Mode: Device Local Storage';
             renderAdminTable(adminRecordsCache);
             return;
         }
-
         document.getElementById('adminSyncInfo').innerText = 'Cloud records load ho rahe hain...';
         try {
             const res = await fetch(`${RESULT_SYNC_URL}?action=list`);
@@ -833,13 +805,10 @@
             const merged = [];
             [...cloudList, ...localList].forEach(r => {
                 const key = r.id || `${r.studentName}|${r.timestamp}|${r.testName}|${r.correct}`;
-                if (!seen.has(key)) {
-                    seen.add(key);
-                    merged.push(r);
-                }
+                if (!seen.has(key)) { seen.add(key); merged.push(r); }
             });
             adminRecordsCache = merged;
-            document.getElementById('adminSyncInfo').innerText = 'Mode: Cloud + Local Sync Active (Sabhi devices ke records).';
+            document.getElementById('adminSyncInfo').innerText = 'Mode: Cloud + Local Sync Active.';
         } catch {
             document.getElementById('adminSyncInfo').innerText = 'Cloud fetch fail hua; abhi local records dikh rahe hain.';
         }
@@ -854,10 +823,7 @@
         }
         tbody.innerHTML = list.map((r, i) => {
             const pct = Number(r.percent) || 0;
-            let rowClass = 'perf-good';
-            if (pct < 40) rowClass = 'perf-low';
-            else if (pct < 60) rowClass = 'perf-avg';
-
+            const rowClass = pct < 40 ? 'perf-low' : (pct < 60 ? 'perf-avg' : 'perf-good');
             return `
             <tr class="${rowClass}">
                 <td>${i + 1}</td>
@@ -869,8 +835,7 @@
                 <td style="font-weight:600;">${Number(r.wrong) || 0}</td>
                 <td style="font-weight:600;">${Number(r.unattempted) || 0}</td>
                 <td>${pct}%</td>
-            </tr>
-            `;
+            </tr>`;
         }).join('');
     }
 
@@ -878,16 +843,12 @@
         const list = adminRecordsCache.length ? adminRecordsCache : getLocalRecords();
         if (!list.length) return;
         const headers = ['S.No', 'Student Name', 'Date & Time', 'Paper', 'Test Name', 'Attempted', 'Total', 'Correct', 'Wrong', 'Unattempted', 'Percentage'];
-        const rows = list.map((r, i) => [
-            i + 1, r.studentName, r.timestamp, r.paper, r.testName,
-            r.attempted, r.total, r.correct, r.wrong, r.unattempted, `${r.percent}%`
-        ].map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
+        const rows = list.map((r, i) => [i + 1, r.studentName, r.timestamp, r.paper, r.testName, r.attempted, r.total, r.correct, r.wrong, r.unattempted, `${r.percent}%`]
+            .map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','));
         const blob = new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
-        a.href = url;
-        a.download = 'o-level-student-results.csv';
-        a.click();
+        a.href = url; a.download = 'o-level-student-results.csv'; a.click();
         URL.revokeObjectURL(url);
     }
 
