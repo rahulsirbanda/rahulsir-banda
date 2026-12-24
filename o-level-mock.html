@@ -595,7 +595,7 @@
                         `).join('')}
                     </div>
                     ${item.exp ? `<div class="exp-box" id="exp-${qIdx}"><strong>💡 व्याख्या (Explanation):</strong> ${escapeHtml(item.exp)}</div>` : ''}
-                    <button type="button" class="ai-ask-btn" id="ai-btn-${qIdx}" onclick="askAiForQuestion(${qIdx})">🤖 AI से आसान हिंदी में समझें</button>
+                    <button type="button" class="ai-ask-btn" id="ai-btn-${qIdx}" onclick="askAiForQuestion(${qIdx})">🤖 Rahul sir से आसान हिंदी में समझें</button>
                     <div class="ai-answer-box" id="ai-box-${qIdx}"></div>
                 </div>
             `;
@@ -633,12 +633,16 @@
 
         box.style.display = 'block';
         if (aiExplainCache[cacheKey]) {
-            box.innerHTML = `<strong>🤖 AI Tutor:</strong> ${escapeHtml(aiExplainCache[cacheKey])}`;
+            box.innerHTML = `<strong>👨‍🏫 Rahul sir:</strong> ${escapeHtml(aiExplainCache[cacheKey])}`;
             return;
         }
 
-        box.innerHTML = '⏳ AI आसान हिंदी में व्याख्या तैयार कर रहा है...';
+        box.innerHTML = '⏳ Rahul sir आसान हिंदी में व्याख्या तैयार कर रहे हैं...';
         if (btn) btn.disabled = true;
+
+        const localFallback = item.exp
+            ? `${item.exp}\n\nसही उत्तर: ${correctText || 'उपलब्ध'}`
+            : `सही उत्तर "${correctText || 'उपलब्ध'}" है। यह विकल्प इस प्रश्न के संदर्भ में सबसे उपयुक्त है।`;
 
         try {
             const res = await fetch(RESULT_SYNC_URL, {
@@ -655,12 +659,11 @@
                 })
             });
             const data = await res.json();
-            const reply = data?.explanation || item.exp || 'व्याख्या उपलब्ध नहीं है।';
+            const reply = (data && data.explanation) ? data.explanation : localFallback;
             aiExplainCache[cacheKey] = reply;
-            box.innerHTML = `<strong>🤖 AI Tutor:</strong> ${escapeHtml(reply)}`;
+            box.innerHTML = `<strong>👨‍🏫 Rahul sir:</strong> ${escapeHtml(reply)}`;
         } catch {
-            const fallback = item.exp || 'अभी AI सर्वर से कनेक्ट नहीं हो पाया; कृपया थोड़ी देर बाद कोशिश करें।';
-            box.innerHTML = `<strong>💡 Basic Explanation:</strong> ${escapeHtml(fallback)}`;
+            box.innerHTML = `<strong>👨‍🏫 Rahul sir:</strong> ${escapeHtml(localFallback)}`;
         } finally {
             if (btn) btn.disabled = false;
         }
