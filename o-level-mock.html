@@ -148,15 +148,6 @@
             color: #0f172a;
             line-height: 1.72;
         }
-        .ai-declaration {
-            font-size: 0.82rem;
-            font-weight: 600;
-            color: #1e3a8a;
-            background: #e0e7ff;
-            padding: 6px 10px;
-            border-radius: 6px;
-            margin-bottom: 10px;
-        }
         .ai-thread { display: flex; flex-direction: column; gap: 8px; }
         .ai-msg { padding: 10px 12px; border-radius: 7px; white-space: pre-line; }
         .ai-msg.tutor { background: #fefce8; border: 1px solid #fde047; color: #334155; }
@@ -397,7 +388,7 @@
 <script>
     const FACULTY_PASSCODE = "RAHUL@2026";
     const STORAGE_KEY = "olevel_mock_student_records_v1";
-    const RESULT_SYNC_URL = "https://script.google.com/macros/s/AKfycbxtL0bOupWBvFRn54gmKQW8fUy1-17a4u9zzLztM4Bw5DVW4p898axI9k13SbbJczNU1g/exec";
+    const RESULT_SYNC_URL = "https://script.google.com/macros/s/AKfycbxcUm0BJZGPePh0AfpNCEd0syp_Ckq6YuqlB69PWRnMXXyHfrq4xSWEI72JM-VUmTdwHQ/exec";
     const aiExplainCache = {};
     const aiThreads = {};
 
@@ -661,7 +652,6 @@
         const box = document.getElementById(`ai-box-${qIdx}`);
         if (!box) return;
 
-        const decl = `घोषणा: NIELIT O-Level (${escapeHtml(activeTestMeta.paper || 'O-Level')}) — राहुल सर द्वारा सरल हिंदी में अवधारणा स्पष्टीकरण व संदेह निवारण।`;
         const msgsHtml = thread.map(m => `
             <div class="ai-msg ${m.role === 'user' ? 'student' : 'tutor'}">
                 <strong>${m.role === 'user' ? 'आपका प्रश्न:' : '👨‍🏫 Rahul sir:'}</strong> ${formatAiText(m.text)}
@@ -673,7 +663,6 @@
             : '';
 
         box.innerHTML = `
-            <div class="ai-declaration">${decl}</div>
             <div class="ai-thread">${msgsHtml}${loadingHtml}</div>
             <div class="ai-chat-form">
                 <input type="text" id="ai-input-${qIdx}" class="ai-chat-input" placeholder="इस विषय से जुड़ा कोई और प्रश्न या doubt लिखें..." onkeydown="if(event.key==='Enter'){event.preventDefault();sendFollowUpDoubt(${qIdx});}">
@@ -708,7 +697,7 @@
             return;
         }
 
-        box.innerHTML = '<div class="ai-declaration">घोषणा: NIELIT O-Level व्याख्या तैयार की जा रही है...</div>⏳ कृपया प्रतीक्षा करें...';
+        box.innerHTML = '⏳ Rahul sir आसान हिंदी में व्याख्या तैयार कर रहे हैं...';
         if (btn) btn.disabled = true;
 
         const localFallback = item.exp
