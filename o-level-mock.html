@@ -138,16 +138,49 @@
         .ai-answer-box {
             display: none;
             margin-top: 10px;
-            padding: 12px 15px;
-            background: #fefce8;
-            border-left: 4px solid #eab308;
-            border-radius: 6px;
+            padding: 14px 16px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-left: 4px solid #1e3a8a;
+            border-radius: 8px;
             font-family: "Noto Sans Devanagari", "Mangal", "Segoe UI", sans-serif;
             font-size: 0.95rem;
-            color: #422006;
+            color: #0f172a;
             line-height: 1.72;
-            white-space: pre-line;
         }
+        .ai-declaration {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #1e3a8a;
+            background: #e0e7ff;
+            padding: 6px 10px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+        .ai-thread { display: flex; flex-direction: column; gap: 8px; }
+        .ai-msg { padding: 10px 12px; border-radius: 7px; white-space: pre-line; }
+        .ai-msg.tutor { background: #fefce8; border: 1px solid #fde047; color: #334155; }
+        .ai-msg.student { background: #e0f2fe; border: 1px solid #7dd3fc; color: #0f172a; align-self: flex-end; max-width: 90%; }
+        .ai-chat-form { display: flex; gap: 8px; margin-top: 12px; }
+        .ai-chat-input {
+            flex: 1;
+            padding: 9px 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 0.92rem;
+            font-family: "Noto Sans Devanagari", "Segoe UI", sans-serif;
+        }
+        .ai-chat-input:focus { outline: none; border-color: #1e3a8a; }
+        .ai-chat-send {
+            background: #1e3a8a;
+            color: #fff;
+            border: none;
+            padding: 9px 16px;
+            border-radius: 7px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .ai-chat-send:disabled { opacity: 0.6; cursor: not-allowed; }
 
         .quiz-actions { display: flex; gap: 12px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
         .btn-submit { background: #16a34a; color: #fff; border: none; padding: 12px 26px; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; }
@@ -364,8 +397,9 @@
 <script>
     const FACULTY_PASSCODE = "RAHUL@2026";
     const STORAGE_KEY = "olevel_mock_student_records_v1";
-    const RESULT_SYNC_URL = "https://script.google.com/macros/s/AKfycbzW4l3YWzQ5i66aHxzxAP69ubLvMwWRj2Luo_f7rbm_vWpOfDOC19RkpqtmJdcSWUPchw/exec";
+    const RESULT_SYNC_URL = "https://script.google.com/macros/s/AKfycbxtL0bOupWBvFRn54gmKQW8fUy1-17a4u9zzLztM4Bw5DVW4p898axI9k13SbbJczNU1g/exec";
     const aiExplainCache = {};
+    const aiThreads = {};
 
     function escapeHtml(str) {
         return String(str ?? '')
@@ -374,6 +408,10 @@
             .replace(/>/g, '&gt;')
             .replace(/"/g, '&quot;')
             .replace(/'/g, '&#39;');
+    }
+
+    function formatAiText(str) {
+        return escapeHtml(str).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
     }
 
     function formatQuestionText(raw) {
@@ -619,6 +657,32 @@
         document.getElementById('timerText').innerText = `${m}:${s}`;
     }
 
+    function renderAiBox(qIdx, thread, loadingText) {
+        const box = document.getElementById(`ai-box-${qIdx}`);
+        if (!box) return;
+
+        const decl = `घोषणा: NIELIT O-Level (${escapeHtml(activeTestMeta.paper || 'O-Level')}) — राहुल सर द्वारा सरल हिंदी में अवधारणा स्पष्टीकरण व संदेह निवारण।`;
+        const msgsHtml = thread.map(m => `
+            <div class="ai-msg ${m.role === 'user' ? 'student' : 'tutor'}">
+                <strong>${m.role === 'user' ? 'आपका प्रश्न:' : '👨‍🏫 Rahul sir:'}</strong> ${formatAiText(m.text)}
+            </div>
+        `).join('');
+
+        const loadingHtml = loadingText
+            ? `<div class="ai-msg tutor">${escapeHtml(loadingText)}</div>`
+            : '';
+
+        box.innerHTML = `
+            <div class="ai-declaration">${decl}</div>
+            <div class="ai-thread">${msgsHtml}${loadingHtml}</div>
+            <div class="ai-chat-form">
+                <input type="text" id="ai-input-${qIdx}" class="ai-chat-input" placeholder="इस विषय से जुड़ा कोई और प्रश्न या doubt लिखें..." onkeydown="if(event.key==='Enter'){event.preventDefault();sendFollowUpDoubt(${qIdx});}">
+                <button type="button" id="ai-send-${qIdx}" class="ai-chat-send" onclick="sendFollowUpDoubt(${qIdx})">पूछें</button>
+            </div>
+        `;
+        box.style.display = 'block';
+    }
+
     async function askAiForQuestion(qIdx) {
         const item = activeTest?.questions?.[qIdx];
         const box = document.getElementById(`ai-box-${qIdx}`);
@@ -629,19 +693,26 @@
         const chosenIdx = selected ? parseInt(selected.value, 10) : -1;
         const chosenText = chosenIdx >= 0 ? (item.opts?.[chosenIdx] || '') : 'Unattempted';
         const correctText = Number.isInteger(item.ans) ? (item.opts?.[item.ans] || '') : '';
-        const cacheKey = `${activeTestMeta.paper}_${activeTest.name || 'test'}_${qIdx}_${chosenIdx}`;
+        const threadKey = `${activeTestMeta.paper}_${activeTest.name || 'test'}_${qIdx}`;
+        const cacheKey = `${threadKey}_${chosenIdx}`;
 
         box.style.display = 'block';
-        if (aiExplainCache[cacheKey]) {
-            box.innerHTML = `<strong>👨‍🏫 Rahul sir:</strong> ${escapeHtml(aiExplainCache[cacheKey])}`;
+        if (aiThreads[threadKey] && aiThreads[threadKey].length) {
+            renderAiBox(qIdx, aiThreads[threadKey], '');
             return;
         }
 
-        box.innerHTML = '⏳ Rahul sir आसान हिंदी में व्याख्या तैयार कर रहे हैं...';
+        if (aiExplainCache[cacheKey]) {
+            aiThreads[threadKey] = [{ role: 'assistant', text: aiExplainCache[cacheKey] }];
+            renderAiBox(qIdx, aiThreads[threadKey], '');
+            return;
+        }
+
+        box.innerHTML = '<div class="ai-declaration">घोषणा: NIELIT O-Level व्याख्या तैयार की जा रही है...</div>⏳ कृपया प्रतीक्षा करें...';
         if (btn) btn.disabled = true;
 
         const localFallback = item.exp
-            ? `${item.exp}\n\nसही उत्तर: ${correctText || 'उपलब्ध'}`
+            ? `सही उत्तर: ${correctText || 'उपलब्ध'}\n\n${item.exp}`
             : `सही उत्तर "${correctText || 'उपलब्ध'}" है। यह विकल्प इस प्रश्न के संदर्भ में सबसे उपयुक्त है।`;
 
         try {
@@ -661,11 +732,63 @@
             const data = await res.json();
             const reply = (data && data.explanation) ? data.explanation : localFallback;
             aiExplainCache[cacheKey] = reply;
-            box.innerHTML = `<strong>👨‍🏫 Rahul sir:</strong> ${escapeHtml(reply)}`;
+            aiThreads[threadKey] = [{ role: 'assistant', text: reply }];
+            renderAiBox(qIdx, aiThreads[threadKey], '');
         } catch {
-            box.innerHTML = `<strong>👨‍🏫 Rahul sir:</strong> ${escapeHtml(localFallback)}`;
+            aiThreads[threadKey] = [{ role: 'assistant', text: localFallback }];
+            renderAiBox(qIdx, aiThreads[threadKey], '');
         } finally {
             if (btn) btn.disabled = false;
+        }
+    }
+
+    async function sendFollowUpDoubt(qIdx) {
+        const item = activeTest?.questions?.[qIdx];
+        const input = document.getElementById(`ai-input-${qIdx}`);
+        const sendBtn = document.getElementById(`ai-send-${qIdx}`);
+        if (!item || !input) return;
+
+        const doubt = String(input.value || '').trim();
+        if (!doubt) return;
+
+        const threadKey = `${activeTestMeta.paper}_${activeTest.name || 'test'}_${qIdx}`;
+        if (!aiThreads[threadKey]) aiThreads[threadKey] = [];
+        const historySnapshot = aiThreads[threadKey].slice(-6);
+        aiThreads[threadKey].push({ role: 'user', text: doubt });
+        input.value = '';
+        renderAiBox(qIdx, aiThreads[threadKey], '⏳ स्पष्टीकरण तैयार किया जा रहा है...');
+        if (sendBtn) sendBtn.disabled = true;
+
+        const correctText = Number.isInteger(item.ans) ? (item.opts?.[item.ans] || '') : '';
+        try {
+            const res = await fetch(RESULT_SYNC_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                body: JSON.stringify({
+                    action: 'explain_question',
+                    paper: activeTestMeta.paper,
+                    question: item.q,
+                    options: item.opts || [],
+                    correctAnswer: correctText,
+                    baseExplanation: item.exp || '',
+                    followUpQuestion: doubt,
+                    history: historySnapshot
+                })
+            });
+            const data = await res.json();
+            const reply = (data && data.explanation)
+                ? data.explanation
+                : 'इस विषय से संबंधित उत्तर अभी उपलब्ध नहीं हो सका।';
+            aiThreads[threadKey].push({ role: 'assistant', text: reply });
+        } catch {
+            aiThreads[threadKey].push({
+                role: 'assistant',
+                text: 'नेटवर्क या सर्वर त्रुटि के कारण उत्तर प्राप्त नहीं हो सका। कृपया पुनः प्रयास करें।'
+            });
+        } finally {
+            renderAiBox(qIdx, aiThreads[threadKey], '');
+            const nextInput = document.getElementById(`ai-input-${qIdx}`);
+            if (nextInput) nextInput.focus();
         }
     }
 
