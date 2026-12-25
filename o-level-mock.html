@@ -394,6 +394,10 @@
 <script src="m4-ch4.js"></script><script src="m4-ch5.js"></script><script src="m4-ch6.js"></script>
 <script src="m4-ch1-imp.js"></script><script src="m4-ch2-imp.js"></script><script src="m4-ch3-imp.js"></script>
 <script src="m4-ch4-imp.js"></script><script src="m4-ch5-imp.js"></script><script src="m4-ch6-imp.js"></script>
+<script src="m4-pyq-jan24-100.js"></script>
+<script src="m4-pyq-july25-100.js"></script>
+<script src="m4-pyq-jan26-100.js"></script>
+<script src="m4-pyq-july26-100.js"></script>
 
 <script>
     const FACULTY_PASSCODE = "RAHUL@2026";
@@ -494,7 +498,11 @@
             { key: 'M4_CH5', file: 'm4-ch5.js' }, { key: 'M4_CH6', file: 'm4-ch6.js' },
             { key: 'M4_CH1_IMP', file: 'm4-ch1-imp.js' }, { key: 'M4_CH2_IMP', file: 'm4-ch2-imp.js' },
             { key: 'M4_CH3_IMP', file: 'm4-ch3-imp.js' }, { key: 'M4_CH4_IMP', file: 'm4-ch4-imp.js' },
-            { key: 'M4_CH5_IMP', file: 'm4-ch5-imp.js' }, { key: 'M4_CH6_IMP', file: 'm4-ch6-imp.js' }
+            { key: 'M4_CH5_IMP', file: 'm4-ch5-imp.js' }, { key: 'M4_CH6_IMP', file: 'm4-ch6-imp.js' },
+            { key: 'M4_PYQ_JAN24_100', file: 'm4-pyq-jan24-100.js' },
+            { key: 'M4_PYQ_JULY25_100', file: 'm4-pyq-july25-100.js' },
+            { key: 'M4_PYQ_JAN26_100', file: 'm4-pyq-jan26-100.js' },
+            { key: 'M4_PYQ_JULY26_100', file: 'm4-pyq-july26-100.js' }
         ]
     };
 
@@ -534,7 +542,14 @@
             title: "M4-R5: Internet of Things (IoT)",
             fullHeading: "🔥 Important Points & PYQ Sets (100 MCQs Each)",
             chapters: [window.M4_CH1, window.M4_CH2, window.M4_CH3, window.M4_CH4, window.M4_CH5, window.M4_CH6].filter(Boolean),
-            fullPapers: [window.M4_CH1_IMP, window.M4_CH2_IMP, window.M4_CH3_IMP, window.M4_CH4_IMP, window.M4_CH5_IMP, window.M4_CH6_IMP].filter(Boolean)
+            fullPapers: [
+                window.M4_CH1_IMP, window.M4_CH2_IMP, window.M4_CH3_IMP,
+                window.M4_CH4_IMP, window.M4_CH5_IMP, window.M4_CH6_IMP,
+                window.M4_PYQ_JAN24_100,
+                window.M4_PYQ_JULY25_100,
+                window.M4_PYQ_JAN26_100,
+                window.M4_PYQ_JULY26_100
+            ].filter(Boolean)
         }
     };
 
@@ -671,6 +686,10 @@
             `;
         }).join('');
 
+        document.querySelectorAll('.ai-ask-btn, .ai-answer-box, .exp-box').forEach(el => {
+            el.style.display = 'none';
+        });
+
         timeLeft = (Number(activeTest.timeMin) || 90) * 60;
         updateTimer();
         clearInterval(timer);
@@ -690,6 +709,7 @@
     }
 
     function renderAiBox(qIdx, thread, loadingText) {
+        if (!hasSubmittedCurrent) return;
         const box = document.getElementById(`ai-box-${qIdx}`);
         if (!box) return;
 
@@ -714,6 +734,7 @@
     }
 
     async function askAiForQuestion(qIdx) {
+        if (!hasSubmittedCurrent) return;
         const item = activeTest?.questions?.[qIdx];
         const box = document.getElementById(`ai-box-${qIdx}`);
         const btn = document.getElementById(`ai-btn-${qIdx}`);
@@ -773,6 +794,7 @@
     }
 
     async function sendFollowUpDoubt(qIdx) {
+        if (!hasSubmittedCurrent) return;
         const item = activeTest?.questions?.[qIdx];
         const input = document.getElementById(`ai-input-${qIdx}`);
         const sendBtn = document.getElementById(`ai-send-${qIdx}`);
